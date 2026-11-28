@@ -235,18 +235,26 @@
     });
 
     // =========================================================================
-    // 4. SWATCH INTERNET TIME & MOOD CYCLER
+    // 4. LIVE GERMAN CLOCK (Europe/Berlin) & MOOD CYCLER
     // =========================================================================
-    function updateBeats() {
-      const el = document.getElementById('beats-clock');
-      if (!el) return;
-      const now = new Date();
-      const bmtMs = now.getUTCHours() * 3600000 + now.getUTCMinutes() * 60000 + now.getUTCSeconds() * 1000 + now.getUTCMilliseconds() + 3600000;
-      const beats = (bmtMs / 86400) % 1000;
-      el.textContent = `@${String(Math.floor(beats)).padStart(3, '0')}.${String(Math.floor((beats % 1) * 100)).padStart(2, '0')}`;
+    const germanyClockFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Berlin',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZoneName: 'short',
+      hourCycle: 'h23'
+    });
+
+    function updateGermanClock() {
+      const germanTime = germanyClockFormatter.format(new Date());
+      const clockEl = document.getElementById('de-clock');
+      const nightEl = document.getElementById('night-de-time');
+      if (clockEl) clockEl.textContent = germanTime;
+      if (nightEl) nightEl.textContent = germanTime;
     }
-    setInterval(updateBeats, 1000);
-    updateBeats();
+
+    setInterval(updateGermanClock, 1000);
+    updateGermanClock();
 
     const moods = ['shipping', 'caffeinated', 'debugging', 'studying', 'vibing'];
     let moodIdx = 0;
@@ -903,17 +911,23 @@
         const saved = JSON.parse(localStorage.getItem('umang_gb') || 'null');
         if (Array.isArray(saved) && saved.length) notes = saved;
       } catch (e) {}
-      list.innerHTML = notes.map(n =>
-        `<div class="card" style="padding:8px 10px; margin-bottom:8px;"><strong>${n.name}</strong>: ${n.msg}</div>`
-      ).join('');
+      list.replaceChildren(...notes.map(note => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.cssText = 'padding:8px 10px; margin-bottom:8px;';
+        const name = document.createElement('strong');
+        name.textContent = String(note?.name ?? '');
+        card.append(name, document.createTextNode(`: ${String(note?.msg ?? '')}`));
+        return card;
+      }));
     }
 
     function addGuestNote(e) {
       e.preventDefault();
       const nameEl = document.getElementById('gb-name');
       const msgEl = document.getElementById('gb-msg');
-      const name = nameEl.value.trim().replace(/</g, '&lt;');
-      const msg = msgEl.value.trim().replace(/</g, '&lt;');
+      const name = nameEl.value.trim();
+      const msg = msgEl.value.trim();
       if (!name || !msg) return;
       let notes = [...defaultNotes];
       try {
