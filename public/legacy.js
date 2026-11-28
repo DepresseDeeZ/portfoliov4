@@ -72,7 +72,7 @@
       setTimeout(() => playTone(659.25, 0.07), 70);
       setTimeout(() => playTone(783.99, 0.12), 140);
       scr.classList.add('booted');
-      try { history.replaceState(null, '', '#/website/page'); } catch (e) {}
+      try { history.replaceState(null, '', '/homepage'); } catch (e) {}
       setTimeout(() => catReact('♥', 1500), 400);
     }
 
@@ -149,7 +149,7 @@
       'website/page/404': `
         <h2>🎋 hidden bamboo grove (404)</h2>
         <p>You wandered off the lantern-lit trail into a quiet spirit grove. Nothing is broken here, just a peaceful side quest in Paderborn.</p>
-        <p><a href="#/website/page" onclick="navigateRoute('website/page', event)">← warp back to umang's room (website/page)</a></p>
+        <p><a href="/homepage" onclick="navigateRoute('website/page', event)">← warp back to umang's room (website/page)</a></p>
       `
     };
 
@@ -167,6 +167,7 @@
 
     function navigateRoute(route, e) {
       if (e) e.preventDefault();
+      try { history.replaceState(null, '', '/homepage'); } catch (err) {}
       closeSitemap();
       closeIsoPops();
       playTone(587.33, 0.05);
@@ -177,14 +178,12 @@
       if (route === 'website/') {
         flat?.classList.remove('open');
         scr?.classList.remove('booted');
-        try { history.replaceState(null, '', '#/website/'); } catch (err) {}
         return;
       }
 
       if (route === 'website/page') {
         scr?.classList.add('booted');
         flat?.classList.remove('open');
-        try { history.replaceState(null, '', '#/website/page'); } catch (err) {}
         showToast('🏠 welcome back to website/page');
         return;
       }
@@ -202,7 +201,6 @@
         flat.classList.add('open');
         flat.scrollTop = 0;
       }
-      try { history.replaceState(null, '', `#/${route}`); } catch (err) {}
     }
 
     // =========================================================================
@@ -970,9 +968,4 @@
         }
       } catch (e) {}
 
-      // Support direct hash navigation for website/ and website/page/*
-      const initialHash = location.hash.replace(/^#\//, '');
-      if (initialHash && initialHash.startsWith('website/')) {
-        navigateRoute(initialHash);
-      }
     })();
