@@ -1,0 +1,599 @@
+
+
+  <!-- =========================================================================
+       1. START SCREEN
+       ========================================================================= -->
+  <div id="start-screen" role="dialog" aria-label="Start Screen">
+    <div class="logo-lockup">
+      <img src="/umang-homepage.png" alt="umang's HOMEPAGE" class="logo-full-img" loading="eager" fetchpriority="high" data-fallback="logo-fallback">
+
+      <div id="logo-fallback" aria-label="umang's HOMEPAGE">
+        <svg class="logo-star-tr" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <polygon points="8,1 10,6 15,6 11,9 12,15 8,11 4,15 5,9 1,6 6,6" fill="#ffffff"/>
+        </svg>
+
+        <div class="logo-umang-wrap">
+          <svg id="umang-pixel-svg" viewBox="0 0 92 32" shape-rendering="crispEdges" aria-label="umang's">
+            <defs>
+              <filter id="umang-px-outline" x="-12%" y="-18%" width="124%" height="145%">
+                <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="whiteBorder"/>
+                <feFlood flood-color="#ffffff" result="whiteColor"/>
+                <feComposite in="whiteColor" in2="whiteBorder" operator="in" result="whiteOutline"/>
+                <feMorphology in="whiteBorder" operator="dilate" radius="1" result="plumBorder"/>
+                <feFlood flood-color="#6b557a" result="plumColor"/>
+                <feComposite in="plumColor" in2="plumBorder" operator="in" result="plumOutline"/>
+                <feOffset in="plumOutline" dx="0" dy="1.8" result="dropShadow"/>
+                <feMerge>
+                  <feMergeNode in="dropShadow"/>
+                  <feMergeNode in="plumOutline"/>
+                  <feMergeNode in="whiteOutline"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <g filter="url(#umang-px-outline)">
+              <g fill="#f6c4d2" transform="translate(0,3) rotate(-6 9 14)">
+                <rect x="4" y="8" width="4" height="11"/>
+                <rect x="11" y="8" width="4" height="12"/>
+                <rect x="5" y="17" width="9" height="3"/>
+              </g>
+              <g fill="#c7f0ea" transform="translate(0,1) rotate(-3 24 14)">
+                <rect x="18" y="8" width="13" height="3"/>
+                <rect x="17" y="9" width="4" height="11"/>
+                <rect x="23" y="9" width="3" height="11"/>
+                <rect x="28" y="9" width="4" height="11"/>
+              </g>
+              <g fill="#dbc7f5">
+                <rect x="35" y="8" width="9" height="3"/>
+                <rect x="41" y="9" width="4" height="11"/>
+                <rect x="35" y="13" width="7" height="2"/>
+                <rect x="34" y="14" width="3" height="5"/>
+                <rect x="35" y="18" width="9" height="2"/>
+              </g>
+              <g fill="#f6c4d2">
+                <rect x="47" y="8" width="4" height="12"/>
+                <rect x="48" y="8" width="9" height="3"/>
+                <rect x="54" y="9" width="4" height="11"/>
+              </g>
+              <g fill="#c7f0ea" transform="translate(0,1) rotate(3 65 16)">
+                <rect x="61" y="8" width="9" height="3"/>
+                <rect x="60" y="9" width="4" height="9"/>
+                <rect x="67" y="9" width="4" height="15"/>
+                <rect x="61" y="16" width="7" height="3"/>
+                <rect x="61" y="22" width="9" height="3"/>
+                <rect x="60" y="21" width="3" height="3"/>
+              </g>
+              <g fill="#f6c4d2">
+                <rect x="73" y="3" width="4" height="3"/>
+                <rect x="74" y="6" width="3" height="3"/>
+              </g>
+              <g fill="#dbc7f5" transform="translate(0,3) rotate(6 82 14)">
+                <rect x="78" y="8" width="8" height="3"/>
+                <rect x="77" y="9" width="4" height="5"/>
+                <rect x="78" y="13" width="8" height="3"/>
+                <rect x="83" y="14" width="4" height="5"/>
+                <rect x="77" y="17" width="9" height="3"/>
+              </g>
+              <g fill="#ffffff">
+                <rect x="5" y="12" width="1" height="3"/>
+                <rect x="18" y="10" width="1" height="2"/>
+                <rect x="24" y="10" width="1" height="1"/>
+                <rect x="36" y="9" width="2" height="1"/>
+                <rect x="35" y="15" width="1" height="2"/>
+                <rect x="48" y="9" width="1" height="3"/>
+                <rect x="61" y="11" width="1" height="3"/>
+                <rect x="62" y="24" width="2" height="1"/>
+                <rect x="74" y="4" width="1" height="1"/>
+                <rect x="78" y="12" width="2" height="1"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="logo-block">Homepage</div>
+        <svg class="logo-star-bl" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <polygon points="8,1 10,6 15,6 11,9 12,15 8,11 4,15 5,9 1,6 6,6" fill="#ffffff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="start-center">
+      <button id="btn-start" onclick="bootOS()">
+        <span class="start-arrow">▶</span>
+        <span>START</span>
+      </button>
+
+      <div class="start-sprite-wrap">
+        <div class="start-sprite-bob">
+          <svg width="56" height="72" viewBox="0 0 24 32" shape-rendering="crispEdges">
+            <rect x="7" y="2" width="10" height="3" fill="#18151e"/>
+            <rect x="6" y="4" width="12" height="5" fill="#18151e"/>
+            <rect x="7" y="7" width="10" height="7" fill="#d99b6c"/>
+            <rect x="7" y="9" width="4" height="3" fill="#2a2433"/>
+            <rect x="13" y="9" width="4" height="3" fill="#2a2433"/>
+            <rect x="8" y="10" width="2" height="1" fill="#ffffff"/>
+            <rect x="14" y="10" width="2" height="1" fill="#ffffff"/>
+            <rect x="11" y="10" width="2" height="1" fill="#2a2433"/>
+            <rect x="6" y="14" width="12" height="9" fill="#d98b00"/>
+            <rect x="11" y="14" width="2" height="9" fill="#a86800"/>
+            <rect x="8" y="17" width="8" height="4" fill="#c77d00"/>
+            <rect x="7" y="23" width="4" height="5" fill="#3a3d5c"/>
+            <rect x="13" y="23" width="4" height="5" fill="#3a3d5c"/>
+            <rect x="6" y="28" width="5" height="2" fill="#ffffff"/>
+            <rect x="13" y="28" width="5" height="2" fill="#ffffff"/>
+            <rect x="5" y="31" width="14" height="1" fill="#7c738c"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="start-footer">
+      <a href="mailto:umangaraval@gmail.com">HI! UMANGARAVAL@GMAIL.COM</a>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. MAIN OS DESKTOP & ISOMETRIC PIXEL ROOM
+       ========================================================================= -->
+  <div id="os-desktop">
+
+    <!-- Night Mode Ambient Stars -->
+    <div id="night-stars" aria-hidden="true">
+      <span class="px-star" style="top:12%; left:10%;">✦</span>
+      <span class="px-star" style="top:18%; left:26%; animation-delay:0.6s;">+</span>
+      <span class="px-star" style="top:14%; right:20%; animation-delay:1.2s;">★</span>
+      <span class="px-star" style="top:32%; right:12%; animation-delay:0.4s;">✦</span>
+      <span class="px-star" style="bottom:28%; left:14%; animation-delay:1.5s;">★</span>
+      <span class="px-star" style="bottom:22%; right:16%; animation-delay:0.9s;">✦</span>
+    </div>
+
+    <!-- CENTERPIECE: ISOMETRIC 8-BIT ROOM STAGE -->
+    <div id="room-viewport">
+      <div class="room-stage" id="room-stage">
+
+        <!-- LEFT SKEWED WALL -->
+        <div class="leftwall">
+          <div class="wall-day-box">
+            <p><span class="htmltag">&lt;div </span><span class="att">class</span><span class="htmltag">=</span><span class="cls">"room"</span><span class="htmltag">&gt;</span></p>
+            <p><span class="htmltag">&lt;p&gt;</span>welcome to umang's corner of the web! building backend systems &amp; AI apps in paderborn ¯\_(ツ)_/¯<span class="htmltag">&lt;/p&gt;</span></p>
+            <p><span class="htmltag">&lt;p&gt;</span>click the floor to walk or poke around &lt;3<span class="htmltag">&lt;/p&gt;</span></p>
+          </div>
+          <div class="wall-night-box">
+            <p>&lt;p&gt;it's past midnight,&lt;/p&gt;</p>
+            <p>&lt;p&gt;umang is recharging. room wakes up in:&lt;/p&gt;</p>
+            <p class="sleep-countdown" id="sleep-countdown">05:00:00</p>
+            <button type="button" class="wall-lightswitch" onclick="wakeUpFromToggle(event)" title="flip lights on &amp; wake up umang" aria-label="Turn lights on and wake up"></button>
+          </div>
+        </div>
+
+        <!-- RIGHT SKEWED WALL -->
+        <div class="rightwall">
+          <div class="wall-status">
+            <span id="beats-clock" title="Swatch Internet Time">@000.00</span>
+            <button class="wall-chip" onclick="cycleMood()" id="mood-chip" title="click to change mood">mood: shipping</button>
+          </div>
+          <div class="wall-banner">umang's homepage ฅ^•ﻌ•^ฅ</div>
+          <p class="wall-dns">
+            loc: paderborn, de<br>
+            git: DepresseDeeZ<br>
+            $ curl umang.sh
+          </p>
+          <p class="wall-sleep-face">
+            (⸝⸝ᴗ.ᴗ⸝⸝)<br>
+            (⸝⸝ᴗ.ᴗ⸝⸝)<br>
+            (⸝⸝ᴗ.ᴗ⸝⸝)
+          </p>
+        </div>
+
+        <!-- ISOMETRIC 3D FLOOR DIAMOND -->
+        <div class="iso-floor-wrap" id="walk-zone" title="Click anywhere on the floor to walk!">
+          <svg width="400" height="250" viewBox="0 0 400 250" shape-rendering="crispEdges">
+            <polygon points="200,242 20,148 200,56 380,148" fill="rgba(47,42,53,0.12)" />
+            <polygon points="24,132 200,224 200,238 24,146" fill="#d3c0d1" />
+            <polygon points="376,132 200,224 200,238 376,146" fill="#b9a5ba" />
+            <polygon id="svg-floor" points="200,40 376,132 200,224 24,132" fill="#faeef2" stroke="#dcc9dc" stroke-width="2"/>
+            <line x1="112" y1="86" x2="288" y2="178" stroke="rgba(180,155,185,0.28)" stroke-width="1.5"/>
+            <line x1="288" y1="86" x2="112" y2="178" stroke="rgba(180,155,185,0.28)" stroke-width="1.5"/>
+            <line x1="68" y1="109" x2="244" y2="201" stroke="rgba(180,155,185,0.2)" stroke-width="1"/>
+            <line x1="156" y1="63" x2="332" y2="155" stroke="rgba(180,155,185,0.2)" stroke-width="1"/>
+            <line x1="244" y1="63" x2="68" y2="155" stroke="rgba(180,155,185,0.2)" stroke-width="1"/>
+            <line x1="332" y1="109" x2="156" y2="201" stroke="rgba(180,155,185,0.2)" stroke-width="1"/>
+            <polygon points="294,158 346,185 294,212 242,185" fill="#9a8b9e" />
+            <polygon points="242,185 294,212 294,224 242,197" fill="#77687b" />
+            <polygon points="346,185 294,212 294,224 346,197" fill="#635567" />
+          </svg>
+        </div>
+
+        <!-- SOLID ANIMATED 8-BIT ANIME SPIRIT LANTERN -->
+        <button id="obj-lantern" class="room-obj" onclick="openSitemap(event)" aria-label="Open Anime Spirit Realm Map">
+          <span class="obj-tip">🏮 spirit realm map</span>
+          <svg width="46" height="68" viewBox="0 0 24 36" shape-rendering="crispEdges">
+            <rect x="11" y="0" width="2" height="5" fill="#5e526d"/>
+            <rect x="7" y="5" width="10" height="3" fill="#231e2c"/>
+            <rect x="5" y="8" width="14" height="14" fill="#e86a58"/>
+            <rect x="4" y="10" width="16" height="10" fill="#ff9e7d"/>
+            <rect x="6" y="10" width="12" height="10" fill="#ffd28a"/>
+            <rect class="lantern-flame" x="8" y="12" width="8" height="6" fill="#fff7cc"/>
+            <rect x="11" y="12" width="2" height="6" fill="#c94b4b"/>
+            <rect x="9" y="14" width="6" height="1" fill="#c94b4b"/>
+            <rect x="7" y="22" width="10" height="3" fill="#231e2c"/>
+            <g class="lantern-tassel">
+              <rect x="10" y="25" width="4" height="3" fill="#d98b00"/>
+              <rect x="11" y="28" width="2" height="6" fill="#f4b7c9"/>
+            </g>
+          </svg>
+        </button>
+
+        <!-- SOLID ANIMATED 8-BIT DESK + LAPTOP (Opens Skewed Mini Browser) -->
+        <button id="obj-desk" class="room-obj" onclick="toggleIsoPop('pop-browser', 'r', event)" aria-label="Open Projects Browser">
+          <span class="obj-tip">💻 projects.app (6)</span>
+          <svg width="74" height="64" viewBox="0 0 40 34" shape-rendering="crispEdges">
+            <rect x="6" y="19" width="3" height="11" fill="#7b687f"/>
+            <rect x="29" y="19" width="3" height="11" fill="#635167"/>
+            <rect x="18" y="24" width="3" height="8" fill="#6d5a72"/>
+            <polygon points="20,9 36,17 20,25 4,17" fill="#e6d6c3"/>
+            <polygon points="4,17 20,25 20,28 4,20" fill="#c2b09c"/>
+            <polygon points="36,17 20,25 20,28 36,20" fill="#a89682"/>
+            <!-- Solid 8-bit Laptop -->
+            <polygon points="15,13 25,18 19,21 9,16" fill="#2f2a35"/>
+            <polygon points="15,4 25,9 25,18 15,13" fill="#1b1724"/>
+            <polygon points="16,6 24,10 24,16 16,12" fill="#3b82f6"/>
+            <rect class="laptop-line-1" x="17" y="8" width="5" height="2" fill="#ffffff"/>
+            <rect class="laptop-line-2" x="17" y="11" width="4" height="2" fill="#fde047"/>
+          </svg>
+        </button>
+
+        <!-- SOLID ANIMATED MASALA CHAI MUG (Opens Skewed Nutrition Card) -->
+        <button id="obj-chai" class="room-obj" onclick="toggleIsoPop('pop-chai', 'l', event)" aria-label="Open Chai Recipe">
+          <span class="obj-tip">☕ masala chai.txt</span>
+          <svg width="30" height="36" viewBox="0 0 16 20" shape-rendering="crispEdges">
+            <g class="chai-steam">
+              <rect x="5" y="1" width="2" height="3" fill="#d7c7f7"/>
+              <rect x="9" y="2" width="2" height="3" fill="#f4b7c9"/>
+            </g>
+            <rect x="3" y="6" width="10" height="11" fill="#2f2a35"/>
+            <rect x="4" y="7" width="8" height="9" fill="#ffffff"/>
+            <rect x="5" y="8" width="6" height="3" fill="#c97a34"/>
+            <rect x="13" y="8" width="2" height="6" fill="#2f2a35"/>
+            <rect x="12" y="9" width="2" height="4" fill="#ffffff"/>
+            <rect x="4" y="17" width="8" height="2" fill="rgba(47,42,53,0.2)"/>
+          </svg>
+        </button>
+
+        <!-- SOLID 3D ISOMETRIC BED + NIGHTTIME SLEEPING UMANG (Opens Skewed CV Pad) -->
+        <button id="obj-bed" class="room-obj" onclick="toggleIsoPop('pop-journey', 'l', event)" aria-label="Open Experience and Education">
+          <span class="obj-tip">🛏️ journey.log (CV)</span>
+          <svg width="106" height="84" viewBox="0 0 56 44" shape-rendering="crispEdges">
+            <polygon points="28,40 4,28 28,16 52,28" fill="rgba(47,42,53,0.16)"/>
+            <polygon points="28,4 48,14 48,24 28,14" fill="#8b6f5c"/>
+            <polygon points="28,4 48,14 48,16 28,6" fill="#a88872"/>
+            <polygon points="8,24 28,34 28,39 8,29" fill="#705746"/>
+            <polygon points="48,24 28,34 28,39 48,29" fill="#594335"/>
+            <polygon points="28,14 48,24 28,34 8,24" fill="#f7e5ee"/>
+            <polygon points="23,17 41,26 28,33 10,24" fill="#d7c7f7"/>
+            <polygon points="23,17 28,20 15,27 10,24" fill="#ffffff"/>
+            <polygon points="31,15 41,20 35,23 25,18" fill="#ffffff"/>
+            <rect x="46" y="14" width="3" height="7" fill="#2f2a35"/>
+            <polygon points="44,14 51,14 49,9 46,9" fill="#ffe082"/>
+            <circle class="bed-lamp-glow" cx="47.5" cy="12" r="8" fill="rgba(255, 224, 130, 0.35)"/>
+            <g class="bed-sleeper">
+              <rect x="29" y="15" width="7" height="5" fill="#18151e"/>
+              <rect x="28" y="17" width="6" height="4" fill="#d99b6c"/>
+              <rect x="29" y="19" width="2" height="1" fill="#2f2a35"/>
+              <rect x="32" y="19" width="2" height="1" fill="#2f2a35"/>
+            </g>
+          </svg>
+        </button>
+
+        <!-- Floating Zzz when sleeping -->
+        <div class="zzz-wrap" aria-hidden="true">
+          <span class="zzz">z</span>
+          <span class="zzz">Z</span>
+          <span class="zzz">z</span>
+        </div>
+
+        <!-- SOLID SPELLBOOK / SKILLS (Opens Skewed Open Book) -->
+        <button id="obj-book" class="room-obj" onclick="toggleIsoPop('pop-book', 'r', event)" aria-label="Open Technical Skills">
+          <span class="obj-tip">📘 skills.sys</span>
+          <svg width="46" height="36" viewBox="0 0 24 20" shape-rendering="crispEdges">
+            <polygon points="12,3 22,8 12,13 2,8" fill="#7aa6f5"/>
+            <polygon points="2,8 12,13 12,17 2,12" fill="#f7f2f8"/>
+            <polygon points="22,8 12,13 12,17 22,12" fill="#4f77c4"/>
+            <rect x="10" y="6" width="4" height="2" fill="#ffe082"/>
+            <rect x="15" y="13" width="2" height="5" fill="#f4b7c9"/>
+          </svg>
+        </button>
+
+        <!-- SOLID FOLDED HOODIE / CLOSET (Opens Skewed Sprue Outfit Rack) -->
+        <button id="obj-hoodie" class="room-obj" onclick="toggleIsoPop('pop-closet', 'r', event)" aria-label="Open Outfit Sprue Rack">
+          <span class="obj-tip">🧥 closet.fit (6)</span>
+          <svg width="54" height="42" viewBox="0 0 28 22" shape-rendering="crispEdges">
+            <polygon points="14,4 25,10 14,16 3,10" fill="#d98b00"/>
+            <polygon points="3,10 14,16 14,20 3,14" fill="#b87400"/>
+            <polygon points="25,10 14,16 14,20 25,14" fill="#996000"/>
+            <rect x="11" y="7" width="6" height="3" fill="#ffe082"/>
+          </svg>
+        </button>
+
+        <!-- SOLID MINI TERMINAL -->
+        <button id="obj-term" class="room-obj" onclick="openWindow('win-terminal')" aria-label="Open Terminal">
+          <span class="obj-tip">⌨️ umang.sh</span>
+          <svg width="48" height="42" viewBox="0 0 24 22" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="20" height="16" fill="#2f2a35"/>
+            <rect x="4" y="4" width="16" height="12" fill="#181421"/>
+            <rect class="laptop-line-1" x="6" y="6" width="4" height="2" fill="#7ee8fa"/>
+            <rect x="11" y="7" width="6" height="2" fill="#a7f3d0"/>
+            <rect class="laptop-line-2" x="6" y="11" width="8" height="2" fill="#fcd34d"/>
+            <rect x="8" y="18" width="8" height="3" fill="#6d627d"/>
+          </svg>
+        </button>
+
+        <!-- SOLID ANIMATED MAILBOX (Opens Skewed Speech Bubble) -->
+        <button id="obj-mailbox" class="room-obj" onclick="toggleIsoPop('pop-bubble', 'l', event)" aria-label="Open Contact Speech Bubble">
+          <span class="obj-tip">📮 contact.msg</span>
+          <svg width="44" height="62" viewBox="0 0 22 32" shape-rendering="crispEdges">
+            <rect x="9" y="15" width="4" height="15" fill="#7b718a"/>
+            <rect x="3" y="4" width="16" height="12" fill="#3a3245"/>
+            <rect x="4" y="5" width="14" height="10" fill="#ece5f5"/>
+            <rect x="6" y="7" width="6" height="4" fill="#2f2a35"/>
+            <rect class="mail-led" x="13" y="11" width="3" height="2" fill="#22c55e"/>
+            <rect x="16" y="2" width="3" height="7" fill="#ff5f57"/>
+          </svg>
+        </button>
+
+        <!-- SOLID ANIMATED CONSTRUCTION SIGN -->
+        <button id="obj-sign" class="room-obj" onclick="openCatIntro()" aria-label="About Umang">
+          <span class="obj-tip">🚧 about me</span>
+          <svg width="52" height="50" viewBox="0 0 26 26" shape-rendering="crispEdges">
+            <rect x="5" y="15" width="3" height="9" fill="#5b5166"/>
+            <rect x="18" y="15" width="3" height="9" fill="#5b5166"/>
+            <rect class="sign-lamp" x="5" y="3" width="4" height="3" fill="#ff7a00"/>
+            <rect class="sign-lamp" x="17" y="3" width="4" height="3" fill="#ff7a00"/>
+            <rect x="2" y="6" width="22" height="10" fill="#ffd447"/>
+            <polygon points="5,6 9,6 6,16 2,16" fill="#2f2a35"/>
+            <polygon points="13,6 17,6 14,16 10,16" fill="#2f2a35"/>
+            <polygon points="21,6 24,6 21,16 18,16" fill="#2f2a35"/>
+          </svg>
+        </button>
+
+        <!-- SOLID 8-BIT LO-FI POD -->
+        <button id="obj-music" class="room-obj" onclick="toggleMusic()" aria-label="Toggle 8-bit ambient synth">
+          <span class="obj-tip" id="music-tip">🎵 lo-fi pod (off)</span>
+          <svg width="32" height="36" viewBox="0 0 16 18" shape-rendering="crispEdges">
+            <rect x="2" y="1" width="12" height="16" fill="#2f2a35"/>
+            <rect x="3" y="2" width="10" height="14" fill="#ffffff"/>
+            <rect x="4" y="3" width="8" height="5" fill="#98e0eb"/>
+            <rect x="5" y="10" width="6" height="5" fill="#f4b7c9"/>
+            <rect x="7" y="12" width="2" height="1" fill="#ffffff"/>
+          </svg>
+        </button>
+
+        <!-- INTERACTIVE PIXEL GRASS -->
+        <div class="grass-patch" id="grass-patch" title="Brush the pixel grass"></div>
+
+        <!-- WALKING PIXEL AVATAR -->
+        <div id="avatar" aria-hidden="true"></div>
+
+        <!-- ===================================================================
+             ISOMETRIC SKEWED QUICK-LOOK POPUPS (elle's room style!)
+             =================================================================== -->
+
+        <!-- 1. MODEL-KIT SPRUE OUTFIT RACK -->
+        <div id="pop-closet" class="iso-pop" onclick="event.stopPropagation()">
+          <div class="sprue-rack">
+            <div class="sprue-tag">01 // UMANG'S FITS</div>
+            <div class="sprue-grid">
+              <button class="sprue-slot active" data-fit="nerd" onclick="equipOutfit('nerd')" title="Cool Dev Nerd">
+                <svg width="28" height="34" viewBox="0 0 16 20" shape-rendering="crispEdges">
+                  <rect x="3" y="3" width="10" height="10" fill="#d98b00"/>
+                  <rect x="1" y="5" width="3" height="6" fill="#b87400"/>
+                  <rect x="12" y="5" width="3" height="6" fill="#b87400"/>
+                  <rect x="7" y="3" width="2" height="10" fill="#a86800"/>
+                  <rect x="4" y="13" width="3" height="5" fill="#3a3d5c"/>
+                  <rect x="9" y="13" width="3" height="5" fill="#3a3d5c"/>
+                </svg>
+              </button>
+              <button class="sprue-slot" data-fit="rpg" onclick="equipOutfit('rpg')" title="RPG Fighter + Sword">
+                <svg width="28" height="34" viewBox="0 0 16 20" shape-rendering="crispEdges">
+                  <rect x="12" y="1" width="2" height="12" fill="#cbd5e1"/>
+                  <rect x="10" y="11" width="5" height="2" fill="#d98b00"/>
+                  <rect x="3" y="4" width="9" height="9" fill="#475569"/>
+                  <rect x="5" y="5" width="5" height="4" fill="#94a3b8"/>
+                  <rect x="3" y="10" width="9" height="2" fill="#ef4444"/>
+                  <rect x="4" y="13" width="3" height="5" fill="#1e293b"/>
+                  <rect x="8" y="13" width="3" height="5" fill="#1e293b"/>
+                </svg>
+              </button>
+              <button class="sprue-slot" data-fit="highschool" onclick="equipOutfit('highschool')" title="Anime Highschool">
+                <svg width="28" height="34" viewBox="0 0 16 20" shape-rendering="crispEdges">
+                  <rect x="3" y="3" width="10" height="10" fill="#1f2029"/>
+                  <rect x="6" y="3" width="4" height="2" fill="#ffffff"/>
+                  <rect x="7" y="6" width="2" height="2" fill="#facc15"/>
+                  <rect x="7" y="9" width="2" height="2" fill="#facc15"/>
+                  <rect x="4" y="13" width="3" height="5" fill="#1f2029"/>
+                  <rect x="9" y="13" width="3" height="5" fill="#1f2029"/>
+                </svg>
+              </button>
+              <button class="sprue-slot" data-fit="gym" onclick="equipOutfit('gym')" title="Gym Mode">
+                <svg width="28" height="34" viewBox="0 0 16 20" shape-rendering="crispEdges">
+                  <rect x="4" y="3" width="8" height="9" fill="#0f172a"/>
+                  <rect x="6" y="5" width="4" height="2" fill="#38bdf8"/>
+                  <rect x="12" y="7" width="3" height="2" fill="#475569"/>
+                  <rect x="4" y="12" width="3" height="5" fill="#475569"/>
+                  <rect x="9" y="12" width="3" height="5" fill="#475569"/>
+                </svg>
+              </button>
+              <button class="sprue-slot" data-fit="pool" onclick="equipOutfit('pool')" title="Pool & Shades">
+                <svg width="28" height="34" viewBox="0 0 16 20" shape-rendering="crispEdges">
+                  <rect x="3" y="3" width="10" height="3" fill="#0f172a"/>
+                  <rect x="4" y="4" width="3" height="1" fill="#38bdf8"/>
+                  <rect x="9" y="4" width="3" height="1" fill="#38bdf8"/>
+                  <rect x="2" y="8" width="12" height="4" fill="#ff7aa2"/>
+                  <rect x="5" y="8" width="3" height="4" fill="#ffffff"/>
+                  <rect x="4" y="12" width="8" height="5" fill="#0ea5e9"/>
+                </svg>
+              </button>
+              <button class="sprue-slot" data-fit="shinobi" onclick="equipOutfit('shinobi')" title="Shonen Shinobi">
+                <svg width="28" height="34" viewBox="0 0 16 20" shape-rendering="crispEdges">
+                  <rect x="3" y="3" width="10" height="10" fill="#2e5939"/>
+                  <rect x="7" y="3" width="2" height="10" fill="#1e293b"/>
+                  <rect x="4" y="13" width="3" height="5" fill="#1e293b"/>
+                  <rect x="9" y="13" width="3" height="5" fill="#1e293b"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SKEWED MINI BROWSER (PROJECTS) -->
+        <div id="pop-browser" class="iso-pop" onclick="event.stopPropagation()">
+          <div class="mini-bar">
+            <button class="mini-green" onclick="closeIsoPops(); openWindow('win-projects')" title="Expand full projects window">⤢</button>
+            <div class="mini-url">https://umang.dev/projects</div>
+          </div>
+          <div class="mini-page">
+            <h4>*౨ৎ umang's builds ౨ৎ*</h4>
+            <ul>
+              <li><strong>Arbeitslos</strong>: Next.js + Supabase</li>
+              <li><strong>NeuraNews</strong>: AI news platform</li>
+              <li><strong>InvoiceGuard AI</strong>: Azure + FastAPI</li>
+              <li><strong>ResuScan</strong>: LLM document pipeline</li>
+              <li><strong>VirtuConnect</strong>: WebRTC P2P chat</li>
+              <li><strong>Estate Hub</strong>: MERN + JWT</li>
+            </ul>
+            <button class="mini-expand-link" onclick="closeIsoPops(); openWindow('win-projects')">open full window ↗</button>
+          </div>
+        </div>
+
+        <!-- 3. SKEWED MAILBOX SPEECH BUBBLE -->
+        <div id="pop-bubble" class="iso-pop" onclick="event.stopPropagation()">
+          <p>📧 <strong>umangaraval@gmail.com</strong></p>
+          <p>🐙 <a href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github/DepresseDeeZ</a></p>
+          <p>💼 <a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></p>
+          <p>run <code>whoami</code> in umang.sh</p>
+          <button class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-contact')">📮 guestbook ↗</button>
+        </div>
+
+        <!-- 4. SKEWED CHAI NUTRITION CARD -->
+        <div id="pop-chai" class="iso-pop" onclick="event.stopPropagation()">
+          <h4>Masala Chai</h4>
+          <p style="margin:0 0 4px 0;"><strong>Fuel:</strong> 100% Paderborn dev</p>
+          <p style="margin:0;">Ginger + cardamom + Assam tea + hot milk.</p>
+          <button class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-chai')">🔍 full recipe</button>
+        </div>
+
+        <!-- 5. SKEWED OPEN SPELLBOOK -->
+        <div id="pop-book" class="iso-pop" onclick="event.stopPropagation()">
+          <div class="book-cols">
+            <div>
+              <strong>Stack</strong><br>
+              TS / Python<br>
+              Node / FastAPI<br>
+              React / Next.js
+            </div>
+            <div>
+              <strong>AI &amp; DB</strong><br>
+              Azure OpenAI<br>
+              PostgreSQL<br>
+              Web Security
+            </div>
+          </div>
+          <button class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-skills')">🔍 all skills</button>
+        </div>
+
+        <!-- 6. SKEWED CV NOTEPAD -->
+        <div id="pop-journey" class="iso-pop" onclick="event.stopPropagation()">
+          <strong>journey.log</strong><br>
+          • <strong>Myriad Solutionz</strong> (Intern, -60% manual ops)<br>
+          • <strong>Uni Paderborn</strong> M.Sc. CS<br>
+          • <strong>Ganpat Uni</strong> B.Tech (1.4)
+          <br>
+          <button class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-journey')">🔍 full CV</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         6. LIGHTWEIGHT ANIME FAST-TRAVEL MENU (Spirit Lantern)
+         ========================================================================= -->
+    <nav id="sitemap-overlay" aria-label="Umang's Fast Travel Menu" onclick="if(event.target === this) closeSitemap()">
+      <div id="maptrmnl" onclick="event.stopPropagation()">
+        <div class="realm-header">
+          <span class="realm-title">🏮 FAST TRAVEL</span>
+          <button id="closemap" type="button" onclick="closeSitemap()" aria-label="Close menu">CLOSE [×]</button>
+        </div>
+
+        <div class="realm-body">
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <span>UMANG RAVAL</span>
+              <span>LV.26</span>
+            </div>
+            <div>Backend &amp; AI Mage · Uni Paderborn (M.Sc.)</div>
+          </div>
+
+          <div class="warp-list">
+            <a class="warp-btn" href="#/website/" onclick="navigateRoute('website/', event)">
+              <span class="warp-name">⛩️ Torii Gate</span>
+              <span class="warp-sub">website/</span>
+            </a>
+            <a class="warp-btn" href="#/website/page" onclick="navigateRoute('website/page', event)">
+              <span class="warp-name">🏠 My Room</span>
+              <span class="warp-sub">website/page</span>
+            </a>
+            <a class="warp-btn" href="#/website/page/about" onclick="navigateRoute('website/page/about', event)">
+              <span class="warp-name">📜 Hero Lore</span>
+              <span class="warp-sub">about me</span>
+            </a>
+            <a class="warp-btn" href="#/website/page/now" onclick="navigateRoute('website/page/now', event)">
+              <span class="warp-name">⚡ Current Quest</span>
+              <span class="warp-sub">now log</span>
+            </a>
+            <a class="warp-btn" href="#/website/page/uses" onclick="navigateRoute('website/page/uses', event)">
+              <span class="warp-name">⚔️ Loadout</span>
+              <span class="warp-sub">tech &amp; uses</span>
+            </a>
+            <a class="warp-btn" href="#/website/page/links" onclick="navigateRoute('website/page/links', event)">
+              <span class="warp-name">🌀 Guild Links</span>
+              <span class="warp-sub">projects &amp; web</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =========================================================================
+         7. FLATLANDS READER (Clean Layout, No Top Navigation Bar)
+         ========================================================================= -->
+    <div id="flatlands-view" role="region" aria-label="Umang's Pages">
+      <div class="flat-inner">
+        <header class="flat-header">
+          <h1>*౨ৎ umang's homepage ౨ৎ*</h1>
+          <nav class="flat-nav" aria-label="Page sections">
+            <a href="#/website/page/now" data-route="website/page/now" onclick="navigateRoute('website/page/now', event)">now</a>
+            <a href="#/website/page/about" data-route="website/page/about" onclick="navigateRoute('website/page/about', event)">about</a>
+            <a href="#/website/page/uses" data-route="website/page/uses" onclick="navigateRoute('website/page/uses', event)">uses</a>
+            <a href="#/website/page/links" data-route="website/page/links" onclick="navigateRoute('website/page/links', event)">links</a>
+          </nav>
+        </header>
+
+        <main class="flat-content" id="flat-content"></main>
+
+        <footer class="flat-footer">
+          <span>ฅ^•ﻌ•^ฅ</span>
+          <span>|</span>
+          <a href="#/website/page" onclick="navigateRoute('website/page', event)">← 3d room (website/page)</a>
+          <span>|</span>
+          <a href="#/website/" onclick="navigateRoute('website/', event)">front gate (website/)</a>
+          <span>|</span>
+          <button type="button" onclick="openSitemap(event)">⛩️ spirit realm map</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  

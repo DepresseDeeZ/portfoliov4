@@ -1,0 +1,948 @@
+
+    // =========================================================================
+    // 1. AUDIO SYNTH
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq = 523.25, dur = 0.05, type = 'triangle', vol = 0.05) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    let musicInterval = null;
+    function toggleMusic() {
+      const tip = document.getElementById('music-tip');
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+        if (tip) tip.textContent = '🎵 lo-fi pod (off)';
+        showToast('🔇 8-bit lo-fi paused');
+        return;
+      }
+      const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23];
+      let step = 0;
+      playTone(notes[0], 0.16, 'sine', 0.035);
+      musicInterval = setInterval(() => {
+        step = (step + 1) % notes.length;
+        playTone(notes[step], 0.18, 'sine', 0.03);
+      }, 420);
+      if (tip) tip.textContent = '🎵 lo-fi pod (on)';
+      catReact('♪', 1400);
+      showToast('🎵 playing 8-bit lo-fi loop');
+    }
+
+    // =========================================================================
+    // 2. BOOT / START SCREEN & TOAST
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function bootOS() {
+      const scr = document.getElementById('start-screen');
+      if (!scr || scr.classList.contains('booted')) return;
+      playTone(523.25, 0.07);
+      setTimeout(() => playTone(659.25, 0.07), 70);
+      setTimeout(() => playTone(783.99, 0.12), 140);
+      scr.classList.add('booted');
+      try { history.replaceState(null, '', '#/website/page'); } catch (e) {}
+      setTimeout(() => catReact('♥', 1500), 400);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const scr = document.getElementById('start-screen');
+      if (scr && !scr.classList.contains('booted') && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        bootOS();
+      }
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.os-window.open').forEach(w => closeWindow(w.id));
+        closeIsoPops();
+        closeCatIntro();
+        closeSitemap();
+        document.getElementById('flatlands-view')?.classList.remove('open');
+      }
+    });
+
+    // =========================================================================
+    // 2B. ASCII SITEMAP & WEBSITE/ / WEBSITE/PAGE FLATLANDS ROUTER
+    // =========================================================================
+    const flatlandsPages = {
+      'website/page/now': `
+        <h2>now (Paderborn, Germany)</h2>
+        <p><em>Updated November 2026</em></p>
+        <p>I am currently studying for my <strong>M.Sc. in Informatik (Computer Science)</strong> at the <strong>University of Paderborn</strong>, focusing on Web Security, Software Engineering, and AI/ML.</p>
+        <ul>
+          <li>Working on <strong>Arbeitslos</strong>, a job search and application tracker for Germany that runs a 12-hour automated snapshot pipeline on Supabase with PostgreSQL RLS.</li>
+          <li>Improving <strong>NeuraNews</strong> (an AI news reader) and <strong>InvoiceGuard AI</strong> (Azure Document Intelligence paired with deterministic policy checks).</li>
+          <li>Making late-night masala chai, hitting the gym, watching anime, and tinkering with this 8-bit room.</li>
+        </ul>
+      `,
+      'website/page/about': `
+        <h2>about me</h2>
+        <p>Hi, I'm <strong>Umang Arvindbhai Raval</strong>, a software engineer and M.Sc. Computer Science student at the University of Paderborn, originally from Gujarat, India.</p>
+        <p>I enjoy building dependable backend services, full-stack web apps, and practical AI pipelines. I care about clean database design, solid web security, and deterministic validation rather than quick wrappers.</p>
+        <h2>experience &amp; education</h2>
+        <ul>
+          <li><strong>Web Developer Intern at Myriad Solutionz</strong> (01/2025 – 06/2025, Ahmedabad): Shipped REST APIs, RBAC, and PostgreSQL schemas across two production systems (Stars HRMS and Track &amp; Trace logistics) in a 20-person Agile team, cutting manual processing time by <strong>60%</strong>.</li>
+          <li><strong>M.Sc. Informatik at University of Paderborn</strong> (04/2026 – Present): Focused on Web Security, Software Engineering, and AI/ML.</li>
+          <li><strong>B.Tech. Computer Engineering at Ganpat University</strong> (2021 – 2025, GPA 1.4): Thesis on <em>Performance Tuning of Data-Intensive Web Application Tiers</em>.</li>
+        </ul>
+        <h2>languages</h2>
+        <p>English (C1 Professional) · German (B1) · Hindi (Native) · Gujarati (Native)</p>
+      `,
+      'website/page/uses': `
+        <h2>uses: my dev stack &amp; tools</h2>
+        <p>Here is what I reach for when building backend services, full-stack platforms, and AI pipelines:</p>
+        <ul>
+          <li><strong>Languages:</strong> TypeScript, JavaScript, Python, Java, C, C++, SQL</li>
+          <li><strong>Backend &amp; APIs:</strong> Node.js, Express.js, FastAPI, REST APIs, RBAC, JWT, HTTP-only Cookies</li>
+          <li><strong>Frontend:</strong> React.js, Next.js, HTML5, CSS3</li>
+          <li><strong>Databases:</strong> PostgreSQL, Supabase (with Row-Level Security), MongoDB, MySQL</li>
+          <li><strong>AI &amp; Document Pipelines:</strong> Azure AI Document Intelligence, Azure OpenAI, OpenAI API, structured JSON extraction &amp; prompt engineering</li>
+          <li><strong>Real-Time &amp; Security:</strong> WebRTC, Socket.io, HTTPS/TLS, XSS/CSRF mitigation, Burp Suite</li>
+          <li><strong>Environment &amp; Ops:</strong> Linux, Bash, Docker, Git, GitHub Actions, Azure Container Apps</li>
+        </ul>
+      `,
+      'website/page/links': `
+        <h2>links &amp; projects</h2>
+        <p>Places you can find me around the web and live builds you can explore:</p>
+        <ul class="flat-links-grid">
+          <li><strong>GitHub</strong><br><a href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github.com/DepresseDeeZ</a></li>
+          <li><strong>LinkedIn</strong><br><a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></li>
+          <li><strong>Email</strong><br><a href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a></li>
+          <li><strong>Arbeitslos (Live)</strong><br><a href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a></li>
+          <li><strong>NeuraNews</strong><br><a href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">DepresseDeeZ/neuranews</a></li>
+          <li><strong>InvoiceGuard AI</strong><br><a href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">DepresseDeeZ/InvoiceGuard</a></li>
+          <li><strong>ResuScan</strong><br><a href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">DepresseDeeZ/ResumeAnalyser</a></li>
+          <li><strong>VirtuConnect</strong><br><a href="https://github.com/DepresseDeeZ/VirtuConnect" target="_blank" rel="noopener">DepresseDeeZ/VirtuConnect</a></li>
+          <li><strong>Estate Hub</strong><br><a href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">DepresseDeeZ/realEstate</a></li>
+        </ul>
+      `,
+      'website/page/404': `
+        <h2>🎋 hidden bamboo grove (404)</h2>
+        <p>You wandered off the lantern-lit trail into a quiet spirit grove. Nothing is broken here, just a peaceful side quest in Paderborn.</p>
+        <p><a href="#/website/page" onclick="navigateRoute('website/page', event)">← warp back to umang's room (website/page)</a></p>
+      `
+    };
+
+    function openSitemap(e) {
+      if (e) e.stopPropagation();
+      closeIsoPops();
+      document.getElementById('sitemap-overlay')?.classList.add('visible');
+      playTone(698.46, 0.06);
+      catReact('🗺️', 1000);
+    }
+
+    function closeSitemap() {
+      document.getElementById('sitemap-overlay')?.classList.remove('visible');
+    }
+
+    function navigateRoute(route, e) {
+      if (e) e.preventDefault();
+      closeSitemap();
+      closeIsoPops();
+      playTone(587.33, 0.05);
+
+      const scr = document.getElementById('start-screen');
+      const flat = document.getElementById('flatlands-view');
+
+      if (route === 'website/') {
+        flat?.classList.remove('open');
+        scr?.classList.remove('booted');
+        try { history.replaceState(null, '', '#/website/'); } catch (err) {}
+        return;
+      }
+
+      if (route === 'website/page') {
+        scr?.classList.add('booted');
+        flat?.classList.remove('open');
+        try { history.replaceState(null, '', '#/website/page'); } catch (err) {}
+        showToast('🏠 welcome back to website/page');
+        return;
+      }
+
+      const html = flatlandsPages[route] || flatlandsPages['website/page/404'];
+      scr?.classList.add('booted');
+      const contentEl = document.getElementById('flat-content');
+      const pathEl = document.getElementById('flat-route-path');
+      if (contentEl) contentEl.innerHTML = html;
+      if (pathEl) pathEl.textContent = `route: ${route}`;
+      document.querySelectorAll('.flat-nav a').forEach(a => {
+        a.classList.toggle('active', a.dataset.route === route);
+      });
+      if (flat) {
+        flat.classList.add('open');
+        flat.scrollTop = 0;
+      }
+      try { history.replaceState(null, '', `#/${route}`); } catch (err) {}
+    }
+
+    // =========================================================================
+    // 3. ISOMETRIC SKEWED QUICK-LOOK POPUPS (elle's room style)
+    // =========================================================================
+    function closeIsoPops() {
+      document.querySelectorAll('.iso-pop').forEach(p => {
+        p.classList.remove('show-r', 'show-l');
+      });
+    }
+
+    function toggleIsoPop(id, dir = 'r', e) {
+      if (e) e.stopPropagation();
+      const target = document.getElementById(id);
+      if (!target) return;
+      const cls = dir === 'r' ? 'show-r' : 'show-l';
+      const isAlreadyOpen = target.classList.contains(cls);
+      closeIsoPops();
+      if (!isAlreadyOpen) {
+        target.classList.add(cls);
+        playTone(620, 0.05);
+        catReact('!', 900);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.iso-pop') && !e.target.closest('.room-obj')) {
+        closeIsoPops();
+      }
+    });
+
+    // =========================================================================
+    // 4. SWATCH INTERNET TIME & MOOD CYCLER
+    // =========================================================================
+    function updateBeats() {
+      const el = document.getElementById('beats-clock');
+      if (!el) return;
+      const now = new Date();
+      const bmtMs = now.getUTCHours() * 3600000 + now.getUTCMinutes() * 60000 + now.getUTCSeconds() * 1000 + now.getUTCMilliseconds() + 3600000;
+      const beats = (bmtMs / 86400) % 1000;
+      el.textContent = `@${String(Math.floor(beats)).padStart(3, '0')}.${String(Math.floor((beats % 1) * 100)).padStart(2, '0')}`;
+    }
+    setInterval(updateBeats, 1000);
+    updateBeats();
+
+    const moods = ['shipping', 'caffeinated', 'debugging', 'studying', 'vibing'];
+    let moodIdx = 0;
+    function cycleMood() {
+      moodIdx = (moodIdx + 1) % moods.length;
+      const chip = document.getElementById('mood-chip');
+      if (chip) chip.textContent = `mood: ${moods[moodIdx]}`;
+      playTone(620, 0.04);
+      catReact('!', 900);
+    }
+
+    // =========================================================================
+    // 5. DRAGGABLE WINDOWS MANAGER
+    // =========================================================================
+    let topZ = 110;
+    function openWindow(id) {
+      closeIsoPops();
+      const win = document.getElementById(id);
+      if (!win) return;
+      win.style.zIndex = ++topZ;
+      win.classList.add('open');
+      playTone(587.33, 0.05);
+      catReact('!', 1000);
+      if (id === 'win-terminal') {
+        setTimeout(() => document.getElementById('term-input')?.focus(), 80);
+      }
+    }
+
+    function closeWindow(id) {
+      const win = document.getElementById(id);
+      if (!win) return;
+      win.classList.remove('open', 'expanded');
+      playTone(392.0, 0.04);
+    }
+
+    function toggleExpand(id) {
+      const win = document.getElementById(id);
+      if (!win) return;
+      win.classList.toggle('expanded');
+      playTone(659.25, 0.04);
+    }
+
+    let dragEl = null, offsetX = 0, offsetY = 0;
+    document.querySelectorAll('.os-window').forEach((win) => {
+      win.addEventListener('mousedown', () => { win.style.zIndex = ++topZ; });
+      win.addEventListener('touchstart', () => { win.style.zIndex = ++topZ; }, { passive: true });
+      const header = win.querySelector('.win-header');
+      const controls = win.querySelector('.mac-controls');
+
+      if (controls) {
+        ['mousedown', 'touchstart'].forEach(ev =>
+          controls.addEventListener(ev, (e) => e.stopPropagation(), { passive: true })
+        );
+      }
+
+      if (header) {
+        const startDrag = (clientX, clientY, target) => {
+          if (target.closest('.mac-controls')) return;
+          dragEl = win;
+          const rect = win.getBoundingClientRect();
+          win.classList.add('dragged');
+          win.style.left = rect.left + 'px';
+          win.style.top = rect.top + 'px';
+          offsetX = clientX - rect.left;
+          offsetY = clientY - rect.top;
+          win.style.zIndex = ++topZ;
+        };
+
+        header.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY, e.target));
+        header.addEventListener('touchstart', (e) => {
+          const t = e.touches[0];
+          if (t) startDrag(t.clientX, t.clientY, e.target);
+        }, { passive: true });
+      }
+    });
+
+    const moveDrag = (clientX, clientY) => {
+      if (!dragEl) return;
+      const nx = Math.max(8, Math.min(window.innerWidth - 120, clientX - offsetX));
+      const ny = Math.max(12, Math.min(window.innerHeight - 80, clientY - offsetY));
+      dragEl.style.left = nx + 'px';
+      dragEl.style.top = ny + 'px';
+    };
+
+    window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('touchmove', (e) => {
+      if (!dragEl) return;
+      const t = e.touches[0];
+      if (t) moveDrag(t.clientX, t.clientY);
+    }, { passive: true });
+
+    window.addEventListener('mouseup', () => { dragEl = null; });
+    window.addEventListener('touchend', () => { dragEl = null; });
+
+    // =========================================================================
+    // 6. WALKING PIXEL AVATAR & 6 OUTFITS
+    // =========================================================================
+    const outfitConfigs = {
+      nerd: {
+        label: 'Cool Dev Nerd',
+        svg: `<svg width="48" height="64" viewBox="0 0 24 32" shape-rendering="crispEdges">
+          <ellipse cx="12" cy="30" rx="6" ry="2" fill="rgba(47,42,53,0.22)"/>
+          <rect x="7" y="2" width="10" height="3" fill="#18151e"/>
+          <rect x="6" y="4" width="12" height="5" fill="#18151e"/>
+          <rect x="7" y="7" width="10" height="7" fill="#d99b6c"/>
+          <rect x="7" y="9" width="4" height="3" fill="#2a2433"/><rect x="13" y="9" width="4" height="3" fill="#2a2433"/>
+          <rect x="8" y="10" width="2" height="1" fill="#fff"/><rect x="14" y="10" width="2" height="1" fill="#fff"/>
+          <rect x="11" y="10" width="2" height="1" fill="#2a2433"/>
+          <rect x="6" y="14" width="12" height="9" fill="#d98b00"/><rect x="11" y="14" width="2" height="9" fill="#a86800"/>
+          <rect x="7" y="23" width="4" height="5" fill="#3a3d5c"/><rect x="13" y="23" width="4" height="5" fill="#3a3d5c"/>
+          <rect x="6" y="28" width="5" height="2" fill="#fff"/><rect x="13" y="28" width="5" height="2" fill="#fff"/>
+        </svg>`
+      },
+      rpg: {
+        label: 'RPG Fighter',
+        svg: `<svg width="48" height="64" viewBox="0 0 24 32" shape-rendering="crispEdges">
+          <ellipse cx="12" cy="30" rx="6" ry="2" fill="rgba(47,42,53,0.22)"/>
+          <rect x="18" y="2" width="3" height="16" fill="#cbd5e1"/><rect x="19" y="2" width="1" height="15" fill="#ffffff"/>
+          <rect x="16" y="16" width="7" height="2" fill="#d98b00"/>
+          <rect x="7" y="2" width="10" height="3" fill="#18151e"/><rect x="6" y="4" width="12" height="4" fill="#18151e"/>
+          <rect x="6" y="6" width="12" height="2" fill="#ef4444"/>
+          <rect x="7" y="8" width="10" height="6" fill="#d99b6c"/>
+          <rect x="9" y="10" width="2" height="2" fill="#18151e"/><rect x="13" y="10" width="2" height="2" fill="#18151e"/>
+          <rect x="6" y="14" width="12" height="9" fill="#475569"/><rect x="8" y="15" width="8" height="4" fill="#94a3b8"/>
+          <rect x="6" y="20" width="12" height="2" fill="#92400e"/>
+          <rect x="7" y="23" width="4" height="5" fill="#1e293b"/><rect x="13" y="23" width="4" height="5" fill="#1e293b"/>
+          <rect x="6" y="28" width="5" height="2" fill="#78350f"/><rect x="13" y="28" width="5" height="2" fill="#78350f"/>
+        </svg>`
+      },
+      highschool: {
+        label: 'Anime Highschool',
+        svg: `<svg width="48" height="64" viewBox="0 0 24 32" shape-rendering="crispEdges">
+          <ellipse cx="12" cy="30" rx="6" ry="2" fill="rgba(47,42,53,0.22)"/>
+          <rect x="7" y="2" width="10" height="3" fill="#18151e"/><rect x="6" y="4" width="12" height="5" fill="#18151e"/>
+          <rect x="7" y="7" width="10" height="7" fill="#d99b6c"/>
+          <rect x="9" y="10" width="2" height="2" fill="#18151e"/><rect x="13" y="10" width="2" height="2" fill="#18151e"/>
+          <rect x="6" y="14" width="12" height="9" fill="#1f2029"/>
+          <rect x="10" y="14" width="4" height="1" fill="#ffffff"/>
+          <rect x="11" y="16" width="2" height="1" fill="#facc15"/><rect x="11" y="19" width="2" height="1" fill="#facc15"/>
+          <rect x="7" y="23" width="4" height="5" fill="#1f2029"/><rect x="13" y="23" width="4" height="5" fill="#1f2029"/>
+          <rect x="6" y="28" width="5" height="2" fill="#ffffff"/><rect x="13" y="28" width="5" height="2" fill="#ffffff"/>
+        </svg>`
+      },
+      gym: {
+        label: 'Gym Mode',
+        svg: `<svg width="48" height="64" viewBox="0 0 24 32" shape-rendering="crispEdges">
+          <ellipse cx="12" cy="30" rx="6" ry="2" fill="rgba(47,42,53,0.22)"/>
+          <rect x="7" y="2" width="10" height="3" fill="#18151e"/>
+          <rect x="6" y="5" width="12" height="2" fill="#38bdf8"/>
+          <rect x="7" y="7" width="10" height="7" fill="#d99b6c"/>
+          <rect x="9" y="10" width="2" height="2" fill="#18151e"/><rect x="13" y="10" width="2" height="2" fill="#18151e"/>
+          <rect x="4" y="15" width="3" height="6" fill="#d99b6c"/><rect x="17" y="15" width="3" height="6" fill="#d99b6c"/>
+          <rect x="19" y="18" width="4" height="2" fill="#334155"/><rect x="22" y="17" width="2" height="4" fill="#0f172a"/>
+          <rect x="7" y="14" width="10" height="8" fill="#0f172a"/><rect x="10" y="16" width="4" height="2" fill="#38bdf8"/>
+          <rect x="7" y="22" width="4" height="5" fill="#475569"/><rect x="13" y="22" width="4" height="5" fill="#475569"/>
+          <rect x="6" y="28" width="5" height="2" fill="#38bdf8"/><rect x="13" y="28" width="5" height="2" fill="#38bdf8"/>
+        </svg>`
+      },
+      pool: {
+        label: 'Pool & Shades',
+        svg: `<svg width="48" height="64" viewBox="0 0 24 32" shape-rendering="crispEdges">
+          <ellipse cx="12" cy="30" rx="6" ry="2" fill="rgba(47,42,53,0.22)"/>
+          <rect x="7" y="2" width="10" height="3" fill="#18151e"/><rect x="6" y="4" width="12" height="4" fill="#18151e"/>
+          <rect x="7" y="7" width="10" height="7" fill="#d99b6c"/>
+          <rect x="7" y="9" width="10" height="3" fill="#0f172a"/><rect x="8" y="10" width="3" height="1" fill="#38bdf8"/><rect x="13" y="10" width="3" height="1" fill="#38bdf8"/>
+          <rect x="7" y="14" width="10" height="5" fill="#d99b6c"/>
+          <rect x="4" y="18" width="16" height="4" rx="2" fill="#ff7aa2"/><rect x="7" y="18" width="4" height="4" fill="#fff"/>
+          <rect x="7" y="22" width="4" height="4" fill="#0ea5e9"/><rect x="13" y="22" width="4" height="4" fill="#0ea5e9"/>
+          <rect x="7" y="26" width="4" height="3" fill="#d99b6c"/><rect x="13" y="26" width="4" height="3" fill="#d99b6c"/>
+        </svg>`
+      },
+      shinobi: {
+        label: 'Shonen Shinobi',
+        svg: `<svg width="48" height="64" viewBox="0 0 24 32" shape-rendering="crispEdges">
+          <ellipse cx="12" cy="30" rx="6" ry="2" fill="rgba(47,42,53,0.22)"/>
+          <rect x="7" y="2" width="10" height="3" fill="#18151e"/>
+          <rect x="6" y="5" width="12" height="2" fill="#334155"/><rect x="9" y="5" width="6" height="2" fill="#cbd5e1"/>
+          <rect x="7" y="7" width="10" height="7" fill="#d99b6c"/>
+          <rect x="9" y="10" width="2" height="2" fill="#18151e"/><rect x="13" y="10" width="2" height="2" fill="#18151e"/>
+          <rect x="6" y="14" width="12" height="9" fill="#2e5939"/><rect x="11" y="14" width="2" height="9" fill="#1e293b"/>
+          <rect x="18" y="18" width="4" height="2" fill="#cbd5e1"/>
+          <rect x="7" y="23" width="4" height="5" fill="#1e293b"/><rect x="13" y="23" width="4" height="5" fill="#1e293b"/>
+          <rect x="6" y="28" width="5" height="2" fill="#0f172a"/><rect x="13" y="28" width="5" height="2" fill="#0f172a"/>
+        </svg>`
+      }
+    };
+
+    const avatarEl = document.getElementById('avatar');
+    let ax = 196, ay = 224, tx = 196, ty = 224, facingLeft = false;
+
+    function equipOutfit(key, silent = false) {
+      const cfg = outfitConfigs[key];
+      if (!cfg || !avatarEl) return;
+      avatarEl.innerHTML = cfg.svg;
+      document.querySelectorAll('.outfit-card, .sprue-slot').forEach(c =>
+        c.classList.toggle('active', c.dataset.fit === key)
+      );
+      try { localStorage.setItem('umang_outfit_key', key); } catch (e) {}
+      if (!silent) {
+        playTone(698.46, 0.06);
+        catReact('★', 1300);
+        showToast(`🧥 equipped: ${cfg.label}`);
+      }
+    }
+    equipOutfit('nerd', true);
+
+    function inDiamond(px, py) {
+      const cx = 220, cy = 286, rx = 148, ry = 76;
+      return Math.abs(px - cx) / rx + Math.abs(py - cy) / ry <= 1;
+    }
+
+    document.getElementById('walk-zone')?.addEventListener('click', (e) => {
+      if (document.body.classList.contains('night-mode')) {
+        showToast('💤 shh... umang is asleep! flip the wall switch to wake up');
+        return;
+      }
+      const stageRect = document.getElementById('room-stage').getBoundingClientRect();
+      const scale = stageRect.width / 440;
+      const rx = (e.clientX - stageRect.left) / scale;
+      const ry = (e.clientY - stageRect.top) / scale;
+      if (inDiamond(rx, ry)) {
+        tx = rx - 24;
+        ty = ry - 54;
+        playTone(440, 0.03, 'sine', 0.03);
+      }
+    });
+
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      keys[e.key.toLowerCase()] = true;
+    });
+    window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+
+    let walkFrame = null;
+    function walkLoop() {
+      walkFrame = null;
+      if (document.hidden) return;
+      if (!document.body.classList.contains('night-mode')) {
+        let kx = 0, ky = 0;
+        if (keys['arrowleft'] || keys['a']) kx -= 2.4;
+        if (keys['arrowright'] || keys['d']) kx += 2.4;
+        if (keys['arrowup'] || keys['w']) ky -= 1.8;
+        if (keys['arrowdown'] || keys['s']) ky += 1.8;
+
+        if (kx !== 0 || ky !== 0) {
+          const nx = ax + kx, ny = ay + ky;
+          if (inDiamond(nx + 24, ny + 54)) {
+            ax = tx = nx;
+            ay = ty = ny;
+          }
+          if (kx < 0) facingLeft = true;
+          if (kx > 0) facingLeft = false;
+          avatarEl.classList.add('walking');
+        } else {
+          const dx = tx - ax, dy = ty - ay;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 2) {
+            ax += (dx / dist) * 2.3;
+            ay += (dy / dist) * 2.3;
+            if (dx < -1) facingLeft = true;
+            if (dx > 1) facingLeft = false;
+            avatarEl.classList.add('walking');
+          } else {
+            avatarEl.classList.remove('walking');
+          }
+        }
+        avatarEl.style.left = ax + 'px';
+        avatarEl.style.top = ay + 'px';
+        avatarEl.style.transform = facingLeft ? 'scaleX(-1)' : 'scaleX(1)';
+      }
+      walkFrame = requestAnimationFrame(walkLoop);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (walkFrame !== null) cancelAnimationFrame(walkFrame);
+        walkFrame = null;
+      } else if (walkFrame === null) {
+        walkFrame = requestAnimationFrame(walkLoop);
+      }
+    });
+    if (!document.hidden) {
+      walkFrame = requestAnimationFrame(walkLoop);
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE PIXEL GRASS
+    // =========================================================================
+    (() => {
+      const patch = document.getElementById('grass-patch');
+      if (!patch) return;
+      const blades = [];
+      for (let i = 0; i < 42; i++) {
+        let x, y;
+        do {
+          x = Math.random() * 88;
+          y = Math.random() * 38;
+        } while (Math.abs(x - 44) / 44 + Math.abs(y - 19) / 19 > 1);
+        const b = document.createElement('div');
+        b.className = 'blade';
+        b.style.left = x + 'px';
+        b.style.top = y + 'px';
+        b.style.height = (8 + Math.random() * 5) + 'px';
+        b.style.background = `rgb(${145 + Math.random()*35}, ${155 + Math.random()*65}, ${205 + Math.random()*25})`;
+        b.dataset.base = (Math.random() * 14 - 7).toFixed(1);
+        b.style.transform = `rotate(${b.dataset.base}deg)`;
+        patch.appendChild(b);
+        blades.push(b);
+      }
+
+      const brushGrass = (clientX, clientY) => {
+        const rect = patch.getBoundingClientRect();
+        const mx = clientX - rect.left, my = clientY - rect.top;
+        blades.forEach(b => {
+          const bx = parseFloat(b.style.left), by = parseFloat(b.style.top);
+          const d = Math.hypot(mx - bx, my - by);
+          const base = parseFloat(b.dataset.base);
+          b.style.transform = d < 18
+            ? `rotate(${base + ((18 - d) / 18 * 55) * Math.sign(mx - bx)}deg)`
+            : `rotate(${base}deg)`;
+        });
+      };
+      patch.addEventListener('mousemove', (e) => brushGrass(e.clientX, e.clientY));
+      patch.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        if (t) brushGrass(t.clientX, t.clientY);
+      }, { passive: true });
+    })();
+
+    // =========================================================================
+    // 8. ANIMATED ANIME CAT (KURO-NEKO) + RPG-STYLE INBOX POPUP
+    // =========================================================================
+    const inboxMessages = [
+      {
+        subject: "★ [01] HELLO FROM UMANG",
+        text: "Hey! Welcome to umangOS. I'm Kuro, your guide around the room. Umang Arvindbhai Raval moved from Gujarat to Paderborn, Germany to study for his M.Sc. in Computer Science."
+      },
+      {
+        subject: "⚡ [02] WHAT HE BUILDS",
+        text: "He builds full-stack web apps and backend systems using TypeScript, Node.js, FastAPI, Next.js, and PostgreSQL, alongside AI document pipelines with Azure OpenAI and a strong focus on web security."
+      },
+      {
+        subject: "🗺️ [03] EXPLORE THE ROOM",
+        text: "Click the laptop to browse his projects, the folded hoodie to swap outfits (including RPG sword, Highschool, Gym, and Pool looks), the bed for his CV, or the mailbox to get in touch."
+      },
+      {
+        subject: "☾ [04] SECRET NIGHT MODE",
+        text: "Fun fact: after midnight in your local time, Umang automatically heads to bed with a wake-up countdown. Just flip the glowing wall switch whenever you want to wake him up."
+      }
+    ];
+
+    let inboxIdx = 0;
+    let typeTimer = null;
+    let isTyping = false;
+    let emoteTimer = null;
+
+    function catReact(symbol = '!', duration = 1100) {
+      const btn = document.getElementById('neko-btn');
+      const emote = document.getElementById('cat-emote');
+      if (!btn || !emote) return;
+      emote.textContent = symbol;
+      emote.classList.add('alert');
+      btn.classList.remove('hop');
+      void btn.offsetWidth;
+      btn.classList.add('hop');
+      clearTimeout(emoteTimer);
+      emoteTimer = setTimeout(() => {
+        emote.classList.remove('alert');
+        emote.textContent = document.body.classList.contains('night-mode') ? 'zZ' : '?';
+      }, duration);
+    }
+
+    function renderInboxMessage(idx) {
+      inboxIdx = (idx + inboxMessages.length) % inboxMessages.length;
+      const msg = inboxMessages[inboxIdx];
+      const subjectEl = document.getElementById('rpg-subject');
+      const textEl = document.getElementById('rpg-text');
+      const counterEl = document.getElementById('rpg-counter');
+
+      if (subjectEl) subjectEl.textContent = msg.subject;
+      if (counterEl) counterEl.textContent = `MSG ${inboxIdx + 1} / ${inboxMessages.length}`;
+
+      document.querySelectorAll('#rpg-tabs .rpg-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === inboxIdx);
+      });
+
+      clearInterval(typeTimer);
+      if (!textEl) return;
+      textEl.textContent = '';
+      isTyping = true;
+      let i = 0;
+      typeTimer = setInterval(() => {
+        textEl.textContent += msg.text.charAt(i);
+        if (i % 4 === 0) playTone(520 + (i % 3) * 45, 0.02, 'square', 0.015);
+        i++;
+        if (i >= msg.text.length) {
+          clearInterval(typeTimer);
+          isTyping = false;
+        }
+      }, 18);
+    }
+
+    function selectInboxMsg(idx) {
+      playTone(620, 0.04);
+      renderInboxMessage(idx);
+      catReact('★', 900);
+    }
+
+    function finishOrNextInbox() {
+      if (isTyping) {
+        clearInterval(typeTimer);
+        isTyping = false;
+        const textEl = document.getElementById('rpg-text');
+        if (textEl) textEl.textContent = inboxMessages[inboxIdx].text;
+        playTone(660, 0.03);
+      } else {
+        nextInboxMsg();
+      }
+    }
+
+    function openCatIntro() {
+      closeIsoPops();
+      const box = document.getElementById('rpg-inbox');
+      if (!box) return;
+      box.classList.add('show');
+      playTone(659.25, 0.06);
+      catReact('♥', 1500);
+      renderInboxMessage(0);
+    }
+
+    function nextInboxMsg() {
+      playTone(587.33, 0.05);
+      renderInboxMessage(inboxIdx + 1);
+      catReact('★', 900);
+    }
+
+    function prevInboxMsg() {
+      playTone(493.88, 0.05);
+      renderInboxMessage(inboxIdx - 1);
+      catReact('!', 900);
+    }
+
+    function closeCatIntro() {
+      clearInterval(typeTimer);
+      isTyping = false;
+      document.getElementById('rpg-inbox')?.classList.remove('show');
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      const pl = document.getElementById('neko-pupil-l');
+      const pr = document.getElementById('neko-pupil-r');
+      if (!pl || !pr) return;
+      const dx = (e.clientX / window.innerWidth - 0.15);
+      const dy = (e.clientY / window.innerHeight - 0.85);
+      const ox = dx < -0.05 ? -1 : dx > 0.2 ? 1 : 0;
+      const oy = dy < -0.25 ? -1 : dy > 0.05 ? 1 : 0;
+      pl.setAttribute('x', 10 + ox);
+      pr.setAttribute('x', 21 + ox);
+      pl.setAttribute('y', 15 + oy);
+      pr.setAttribute('y', 15 + oy);
+    });
+
+    // =========================================================================
+    // 9. AUTOMATIC CLOCK-BASED SLEEP NIGHT MODE, FILTERS, TERMINAL & GUESTBOOK
+    // =========================================================================
+    function toggleHud() {
+      const on = document.body.classList.toggle('hud-active');
+      playTone(on ? 783.99 : 440, 0.05);
+      catReact(on ? '★' : '?', 1000);
+      showToast(on ? '✨ showing all room labels' : 'labels hidden');
+    }
+
+    const germanyDateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Berlin',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    });
+
+    function getGermanyDateParts(date) {
+      return Object.fromEntries(
+        germanyDateTimeFormatter.formatToParts(date)
+          .filter(part => part.type !== 'literal')
+          .map(part => [part.type, Number(part.value)])
+      );
+    }
+
+    function germanyWallTimeToDate(parts) {
+      const target = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+      let timestamp = target;
+
+      // Resolve the Berlin UTC offset from the requested wall-clock time, including DST.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const local = getGermanyDateParts(new Date(timestamp));
+        timestamp += target - Date.UTC(local.year, local.month - 1, local.day, local.hour, local.minute, local.second);
+      }
+
+      return new Date(timestamp);
+    }
+
+    function getNextGermanyWake(now) {
+      const parts = getGermanyDateParts(now);
+      if (parts.hour >= 6) {
+        const nextDay = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + 1));
+        parts.year = nextDay.getUTCFullYear();
+        parts.month = nextDay.getUTCMonth() + 1;
+        parts.day = nextDay.getUTCDate();
+      }
+
+      return germanyWallTimeToDate({ ...parts, hour: 6, minute: 0, second: 0 });
+    }
+
+    let germanyWakeTarget = null;
+    function updateSleepCountdown() {
+      const el = document.getElementById('sleep-countdown');
+      if (!el) return;
+      const now = new Date();
+      if (!germanyWakeTarget || now >= germanyWakeTarget) {
+        germanyWakeTarget = getNextGermanyWake(now);
+      }
+      const diff = germanyWakeTarget - now;
+      const fmt = n => String(Math.floor(n)).padStart(2, '0');
+      el.textContent = `${fmt(diff / 3600000)}:${fmt((diff % 3600000) / 60000)}:${fmt((diff % 60000) / 1000)}`;
+    }
+    setInterval(updateSleepCountdown, 1000);
+    updateSleepCountdown();
+
+    let manualNightOverride = null;
+
+    function applyNightMode(isNight, silent = false) {
+      const wasNight = document.body.classList.contains('night-mode');
+      document.body.classList.toggle('night-mode', isNight);
+      const floor = document.getElementById('svg-floor');
+      if (floor) floor.setAttribute('fill', isNight ? '#3c344a' : '#faeef2');
+      const emote = document.getElementById('cat-emote');
+      if (emote && !emote.classList.contains('alert')) {
+        emote.textContent = isNight ? 'zZ' : '?';
+      }
+      if (!silent && wasNight !== isNight) {
+        playTone(isNight ? 330 : 587.33, 0.07);
+        catReact(isNight ? 'zZ' : '☀', 1400);
+        showToast(isNight ? '☾ night mode: umang is asleep in bed' : '☀ lights on, room is awake');
+      }
+    }
+
+    function syncClockNightMode() {
+      if (manualNightOverride !== null) return;
+      const hour = getGermanyDateParts(new Date()).hour;
+      const isAfterMidnight = hour >= 0 && hour < 6;
+      applyNightMode(isAfterMidnight, true);
+    }
+
+    function toggleNightMode() {
+      const next = !document.body.classList.contains('night-mode');
+      manualNightOverride = next;
+      applyNightMode(next, false);
+    }
+
+    function wakeUpFromToggle(e) {
+      if (e) e.stopPropagation();
+      manualNightOverride = false;
+      applyNightMode(false, false);
+      ax = tx = 196;
+      ay = ty = 224;
+      playTone(523.25, 0.06);
+      setTimeout(() => playTone(659.25, 0.06), 70);
+      setTimeout(() => playTone(783.99, 0.1), 140);
+      showToast('☀️ good morning! umang is awake');
+    }
+
+    setInterval(syncClockNightMode, 30000);
+
+    function filterProjects(cat, btn) {
+      document.querySelectorAll('#win-projects .pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.proj-item').forEach(card => {
+        const cats = card.dataset.cat || '';
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+      });
+      playTone(540, 0.04);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`📋 copied: ${text}`);
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function appendTerm(text, cls = '') {
+      const out = document.getElementById('term-out');
+      const div = document.createElement('div');
+      div.className = 'term-line ' + cls;
+      div.textContent = text;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function runTermCmd(e) {
+      e.preventDefault();
+      const input = document.getElementById('term-input');
+      const raw = input.value.trim();
+      if (!raw) return;
+      input.value = '';
+      appendTerm(`umang@paderborn:~$ ${raw}`, 'term-cmd');
+      const cmd = raw.toLowerCase();
+
+      if (cmd === 'help') {
+        appendTerm('commands: whoami | projects | skills | experience | education | contact | night | clear');
+      } else if (cmd === 'whoami') {
+        appendTerm('Umang Arvindbhai Raval | M.Sc. Computer Science at University of Paderborn. Full-stack & AI engineer (TypeScript, Node.js, Python, FastAPI, PostgreSQL, Azure OpenAI).');
+      } else if (cmd === 'projects') {
+        appendTerm('1. Arbeitslos (Next.js/Supabase)\n2. NeuraNews (TS/React/Node/AI)\n3. InvoiceGuard AI (Azure Doc Intelligence/FastAPI)\n4. ResuScan (LLM JSON Pipeline)\n5. VirtuConnect (WebRTC/Socket.io)\n6. Estate Hub (MERN/JWT)');
+      } else if (cmd === 'skills') {
+        appendTerm('Langs: TS, JS, Python, Java, C/C++, SQL | Stack: Node.js, FastAPI, React, Next.js, PostgreSQL, MongoDB, Docker, Linux, Web Security, Azure OpenAI.');
+      } else if (cmd === 'experience') {
+        appendTerm('Web Developer Intern at Myriad Solutionz (01/2025 - 06/2025): Built REST APIs, RBAC & PostgreSQL schemas across 2 production systems (-60% manual processing time).');
+      } else if (cmd === 'education') {
+        appendTerm('M.Sc. Informatik, University of Paderborn (04/2026 - Present)\nB.Tech. Computer Engineering, Ganpat University (2021 - 2025, GPA 1.4)');
+      } else if (cmd === 'contact') {
+        appendTerm('Email: umangaraval@gmail.com | GitHub: github.com/DepresseDeeZ | LinkedIn: linkedin.com/in/umangraval365');
+      } else if (cmd === 'night') {
+        toggleNightMode();
+        appendTerm('toggled sleep/night mode!', 'term-acc');
+      } else if (cmd === 'clear') {
+        document.getElementById('term-out').innerHTML = '';
+      } else {
+        appendTerm(`command not found: ${raw} (type 'help')`, 'term-err');
+      }
+    }
+
+    const defaultNotes = [
+      { name: 'Kuro-Neko', msg: 'welcome to umang\'s room! click the folded hoodie for the sprue outfit rack ⚔️' }
+    ];
+    function renderGuestbook() {
+      const list = document.getElementById('gb-list');
+      if (!list) return;
+      let notes = defaultNotes;
+      try {
+        const saved = JSON.parse(localStorage.getItem('umang_gb') || 'null');
+        if (Array.isArray(saved) && saved.length) notes = saved;
+      } catch (e) {}
+      list.innerHTML = notes.map(n =>
+        `<div class="card" style="padding:8px 10px; margin-bottom:8px;"><strong>${n.name}</strong>: ${n.msg}</div>`
+      ).join('');
+    }
+
+    function addGuestNote(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('gb-name');
+      const msgEl = document.getElementById('gb-msg');
+      const name = nameEl.value.trim().replace(/</g, '&lt;');
+      const msg = msgEl.value.trim().replace(/</g, '&lt;');
+      if (!name || !msg) return;
+      let notes = [...defaultNotes];
+      try {
+        const saved = JSON.parse(localStorage.getItem('umang_gb') || 'null');
+        if (Array.isArray(saved) && saved.length) notes = saved;
+      } catch (err) {}
+      notes.unshift({ name, msg });
+      try { localStorage.setItem('umang_gb', JSON.stringify(notes.slice(0, 20))); } catch (err) {}
+      nameEl.value = '';
+      msgEl.value = '';
+      renderGuestbook();
+      playTone(740, 0.06);
+      catReact('♥', 1200);
+      showToast('✨ note added to guestbook!');
+    }
+
+    (() => {
+      syncClockNightMode();
+      renderGuestbook();
+      try {
+        const savedKey = localStorage.getItem('umang_outfit_key');
+        if (savedKey && outfitConfigs[savedKey]) {
+          equipOutfit(savedKey, true);
+        }
+      } catch (e) {}
+
+      // Support direct hash navigation for website/ and website/page/*
+      const initialHash = location.hash.replace(/^#\//, '');
+      if (initialHash && initialHash.startsWith('website/')) {
+        navigateRoute(initialHash);
+      }
+    })();
