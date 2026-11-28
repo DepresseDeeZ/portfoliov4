@@ -72,7 +72,7 @@
       setTimeout(() => playTone(659.25, 0.07), 70);
       setTimeout(() => playTone(783.99, 0.12), 140);
       scr.classList.add('booted');
-      try { history.replaceState(null, '', '/homepage'); } catch (e) {}
+      try { history.replaceState(null, '', '/website/page'); } catch (e) {}
       setTimeout(() => catReact('♥', 1500), 400);
     }
 
@@ -149,7 +149,7 @@
       'website/page/404': `
         <h2>🎋 hidden bamboo grove (404)</h2>
         <p>You wandered off the lantern-lit trail into a quiet spirit grove. Nothing is broken here, just a peaceful side quest in Paderborn.</p>
-        <p><a href="/homepage" onclick="navigateRoute('website/page', event)">← warp back to umang's room (website/page)</a></p>
+        <p><a href="/website/page" onclick="navigateRoute('website/page', event)">← warp back to umang's room (website/page)</a></p>
       `
     };
 
@@ -165,13 +165,7 @@
       document.getElementById('sitemap-overlay')?.classList.remove('visible');
     }
 
-    function navigateRoute(route, e) {
-      if (e) e.preventDefault();
-      try { history.replaceState(null, '', '/homepage'); } catch (err) {}
-      closeSitemap();
-      closeIsoPops();
-      playTone(587.33, 0.05);
-
+    function renderRoute(route) {
       const scr = document.getElementById('start-screen');
       const flat = document.getElementById('flatlands-view');
 
@@ -202,6 +196,30 @@
         flat.scrollTop = 0;
       }
     }
+
+    function routeFromPath(pathname) {
+      const path = decodeURIComponent(pathname).replace(/^\/+|\/+$/g, '');
+      if (path === 'homepage') return 'website/page';
+      if (path === 'website') return 'website/';
+      return path;
+    }
+
+    function syncRouteFromPath() {
+      const route = routeFromPath(window.location.pathname);
+      if (route) renderRoute(route);
+    }
+
+    function navigateRoute(route, e) {
+      if (e) e.preventDefault();
+      try { history.replaceState(null, '', `/${route}`); } catch (err) {}
+      closeSitemap();
+      closeIsoPops();
+      playTone(587.33, 0.05);
+      renderRoute(route);
+    }
+
+    window.addEventListener('popstate', syncRouteFromPath);
+    syncRouteFromPath();
 
     // =========================================================================
     // 3. ISOMETRIC SKEWED QUICK-LOOK POPUPS (elle's room style)

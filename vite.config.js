@@ -3,27 +3,36 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-function homepageRoute() {
+function staticRoutes() {
   let outDir;
+  const routes = [
+    'homepage',
+    'website',
+    'website/page',
+    'website/page/about',
+    'website/page/now',
+    'website/page/uses',
+    'website/page/links',
+  ];
 
   return {
-    name: 'homepage-route',
+    name: 'static-routes',
     apply: 'build',
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
     },
     async closeBundle() {
-      const homepageDir = resolve(outDir, 'homepage');
-      await mkdir(homepageDir, { recursive: true });
-      await copyFile(
-        resolve(outDir, 'index.html'),
-        resolve(homepageDir, 'index.html'),
-      );
+      const indexFile = resolve(outDir, 'index.html');
+      for (const route of routes) {
+        const routeDir = resolve(outDir, route);
+        await mkdir(routeDir, { recursive: true });
+        await copyFile(indexFile, resolve(routeDir, 'index.html'));
+      }
     },
   };
 }
 
 export default defineConfig({
   base: '/',
-  plugins: [react(), homepageRoute()],
+  plugins: [react(), staticRoutes()],
 });
