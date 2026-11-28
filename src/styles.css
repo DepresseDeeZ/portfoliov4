@@ -319,6 +319,7 @@
 
     .room-stage {
       position: relative;
+      flex-shrink: 0;
       width: 440px;
       height: 490px;
       transform-origin: center center;
@@ -326,14 +327,10 @@
       transition: transform 0.25s ease;
     }
 
-    @media (max-width: 520px) {
-      .room-stage { transform: scale(0.82); }
-    }
-    @media (max-height: 640px) {
-      .room-stage { transform: scale(0.82); }
-    }
-    @media (max-width: 380px) and (max-height: 640px) {
-      .room-stage { transform: scale(0.72); }
+    @media (max-width: 600px), (max-height: 640px) {
+      .room-stage {
+        transform: scale(min(1.05, calc((100vw - 24px) / 440px), calc((100dvh - 92px) / 490px)));
+      }
     }
 
     /* Skewed Isometric Walls */
@@ -971,6 +968,8 @@
       opacity: 0;
       transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    #win-chai { width: min(90vw, 400px); }
 
     body.night-mode .os-window {
       background: #2b2538;
@@ -1808,6 +1807,13 @@
     }
 
     @media (max-width: 600px) {
+      .os-window,
+      .os-window.expanded {
+        top: 8px;
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 92px);
+      }
+      #win-chai { width: calc(100vw - 16px); }
       #neko-btn { left: 10px; bottom: 68px; transform: scale(0.92); z-index: 230; }
       #dock { bottom: 8px; padding: 6px 8px; gap: 5px; z-index: 225; }
       .dock-btn { padding: 7px 9px; font-size: 0.78rem; }
