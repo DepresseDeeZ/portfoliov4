@@ -72,7 +72,7 @@
       setTimeout(() => playTone(659.25, 0.07), 70);
       setTimeout(() => playTone(783.99, 0.12), 140);
       scr.classList.add('booted');
-      try { history.replaceState(null, '', '/website/page'); } catch (e) {}
+      try { history.replaceState(null, '', '/page'); } catch (e) {}
       setTimeout(() => catReact('♥', 1500), 400);
     }
 
@@ -92,10 +92,10 @@
     });
 
     // =========================================================================
-    // 2B. ASCII SITEMAP & WEBSITE/ / WEBSITE/PAGE FLATLANDS ROUTER
+    // 2B. ASCII SITEMAP & FLATLANDS ROUTER
     // =========================================================================
     const flatlandsPages = {
-      'website/page/now': `
+      'page/now': `
         <h2>now (Paderborn, Germany)</h2>
         <p><em>Updated November 2026</em></p>
         <p>I am currently studying for my <strong>M.Sc. in Informatik (Computer Science)</strong> at the <strong>University of Paderborn</strong>, focusing on Web Security, Software Engineering, and AI/ML.</p>
@@ -105,7 +105,7 @@
           <li>Making late-night masala chai, hitting the gym, watching anime, and tinkering with this 8-bit room.</li>
         </ul>
       `,
-      'website/page/about': `
+      'page/about': `
         <h2>about me</h2>
         <p>Hi, I'm <strong>Umang Arvindbhai Raval</strong>, a software engineer and M.Sc. Computer Science student at the University of Paderborn, originally from Gujarat, India.</p>
         <p>I enjoy building dependable backend services, full-stack web apps, and practical AI pipelines. I care about clean database design, solid web security, and deterministic validation rather than quick wrappers.</p>
@@ -118,7 +118,7 @@
         <h2>languages</h2>
         <p>English (C1 Professional) · German (B1) · Hindi (Native) · Gujarati (Native)</p>
       `,
-      'website/page/uses': `
+      'page/uses': `
         <h2>uses: my dev stack &amp; tools</h2>
         <p>Here is what I reach for when building backend services, full-stack platforms, and AI pipelines:</p>
         <ul>
@@ -131,7 +131,7 @@
           <li><strong>Environment &amp; Ops:</strong> Linux, Bash, Docker, Git, GitHub Actions, Azure Container Apps</li>
         </ul>
       `,
-      'website/page/links': `
+      'page/links': `
         <h2>links &amp; projects</h2>
         <p>Places you can find me around the web and live builds you can explore:</p>
         <ul class="flat-links-grid">
@@ -146,10 +146,10 @@
           <li><strong>Estate Hub</strong><br><a href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">DepresseDeeZ/realEstate</a></li>
         </ul>
       `,
-      'website/page/404': `
+      'page/404': `
         <h2>🎋 hidden bamboo grove (404)</h2>
         <p>You wandered off the lantern-lit trail into a quiet spirit grove. Nothing is broken here, just a peaceful side quest in Paderborn.</p>
-        <p><a href="/website/page" onclick="navigateRoute('website/page', event)">← warp back to umang's room (website/page)</a></p>
+        <p><a href="/page" onclick="navigateRoute('page', event)">← warp back to umang's room (/page)</a></p>
       `
     };
 
@@ -169,20 +169,20 @@
       const scr = document.getElementById('start-screen');
       const flat = document.getElementById('flatlands-view');
 
-      if (route === 'website/') {
+      if (route === 'home') {
         flat?.classList.remove('open');
         scr?.classList.remove('booted');
         return;
       }
 
-      if (route === 'website/page') {
+      if (route === 'page') {
         scr?.classList.add('booted');
         flat?.classList.remove('open');
-        showToast('🏠 welcome back to website/page');
+        showToast('🏠 welcome back to /page');
         return;
       }
 
-      const html = flatlandsPages[route] || flatlandsPages['website/page/404'];
+      const html = flatlandsPages[route] || flatlandsPages['page/404'];
       scr?.classList.add('booted');
       const contentEl = document.getElementById('flat-content');
       const pathEl = document.getElementById('flat-route-path');
@@ -198,10 +198,7 @@
     }
 
     function routeFromPath(pathname) {
-      const path = decodeURIComponent(pathname).replace(/^\/+|\/+$/g, '');
-      if (path === 'homepage') return 'website/page';
-      if (path === 'website') return 'website/';
-      return path;
+      return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, '') || 'home';
     }
 
     function syncRouteFromPath() {
@@ -211,7 +208,9 @@
 
     function navigateRoute(route, e) {
       if (e) e.preventDefault();
-      try { history.replaceState(null, '', `/${route}`); } catch (err) {}
+      try {
+        history.replaceState(null, '', route === 'home' ? '/' : `/${route}`);
+      } catch (err) {}
       closeSitemap();
       closeIsoPops();
       playTone(587.33, 0.05);

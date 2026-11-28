@@ -6,13 +6,11 @@ import react from '@vitejs/plugin-react';
 function staticRoutes() {
   let outDir;
   const routes = [
-    'homepage',
-    'website',
-    'website/page',
-    'website/page/about',
-    'website/page/now',
-    'website/page/uses',
-    'website/page/links',
+    'page',
+    'page/about',
+    'page/now',
+    'page/uses',
+    'page/links',
   ];
 
   return {
