@@ -147,6 +147,24 @@
       <span class="px-star" style="bottom:22%; right:16%; animation-delay:0.9s;">✦</span>
     </div>
 
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      type="button"
+      onclick="toggleNightMode()"
+      aria-label="Toggle dark mode"
+      aria-pressed="false"
+      title="Turn dark mode on"
+    >
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+        <path class="antique-glass" d="M16 2h4v1h3v2h2v3h2v6h-2v3h-2v2h-2v3h-1v2H12v-2h-1v-3H9v-2H7v-3H5V8h2V5h2V3h3V2h4z" fill="#f3d390" stroke="#483747" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M12 12h2l2 5 2-5h2" fill="none" stroke="#80512f" stroke-width="1.5" stroke-linecap="square"/>
+        <path d="M14 17v3m4-3v3" fill="none" stroke="#80512f" stroke-width="1.5"/>
+        <path d="M12 23h8v2h-8zm1 3h6v2h-6zm2 3h2v1h-2z" fill="#a16b3d" stroke="#483747" stroke-width="0.7"/>
+        <path d="M10 7h2M9 9v2" stroke="#fff4d5" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+
     <!-- CENTERPIECE: ISOMETRIC 8-BIT ROOM STAGE -->
     <div id="room-viewport">
       <div class="room-stage" id="room-stage">

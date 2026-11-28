@@ -467,7 +467,7 @@
     }
 
     document.getElementById('walk-zone')?.addEventListener('click', (e) => {
-      if (document.body.classList.contains('night-mode')) {
+      if (document.body.classList.contains('sleeping')) {
         showToast('💤 shh... umang is asleep! flip the wall switch to wake up');
         return;
       }
@@ -493,7 +493,7 @@
     function walkLoop() {
       walkFrame = null;
       if (document.hidden) return;
-      if (!document.body.classList.contains('night-mode')) {
+      if (!document.body.classList.contains('sleeping')) {
         let kx = 0, ky = 0;
         if (keys['arrowleft'] || keys['a']) kx -= 2.4;
         if (keys['arrowright'] || keys['d']) kx += 2.4;
@@ -624,7 +624,9 @@
       clearTimeout(emoteTimer);
       emoteTimer = setTimeout(() => {
         emote.classList.remove('alert');
-        emote.textContent = document.body.classList.contains('night-mode') ? 'zZ' : '?';
+        emote.textContent = document.body.classList.contains('sleeping')
+          ? 'zZ'
+          : document.body.classList.contains('night-mode') ? '☾' : '?';
       }, duration);
     }
 
@@ -787,41 +789,55 @@
     setInterval(updateSleepCountdown, 1000);
     updateSleepCountdown();
 
-    let manualNightOverride = null;
+    let manualThemeOverride = null;
+    let manualSleepOverride = null;
 
-    function applyNightMode(isNight, silent = false) {
+    function applyNightMode(isNight, silent = false, isSleeping = false) {
       const wasNight = document.body.classList.contains('night-mode');
       document.body.classList.toggle('night-mode', isNight);
+      document.body.classList.toggle('sleeping', isSleeping);
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.setAttribute('aria-pressed', String(isNight));
+        themeToggle.title = isNight ? 'Turn light mode on' : 'Turn dark mode on';
+      }
       const floor = document.getElementById('svg-floor');
       if (floor) floor.setAttribute('fill', isNight ? '#3c344a' : '#faeef2');
       const emote = document.getElementById('cat-emote');
       if (emote && !emote.classList.contains('alert')) {
-        emote.textContent = isNight ? 'zZ' : '?';
+        emote.textContent = isSleeping ? 'zZ' : isNight ? '☾' : '?';
       }
       if (!silent && wasNight !== isNight) {
         playTone(isNight ? 330 : 587.33, 0.07);
-        catReact(isNight ? 'zZ' : '☀', 1400);
-        showToast(isNight ? '☾ night mode: umang is asleep in bed' : '☀ lights on, room is awake');
+        catReact(isSleeping ? 'zZ' : isNight ? '☾' : '☀', 1400);
+        showToast(isNight
+          ? isSleeping ? '☾ dark mode: umang is asleep in bed' : '☾ dark mode on, room is awake'
+          : '☀ lights on, room is awake');
       }
     }
 
     function syncClockNightMode() {
-      if (manualNightOverride !== null) return;
       const hour = getGermanyDateParts(new Date()).hour;
       const isAfterMidnight = hour >= 0 && hour < 6;
-      applyNightMode(isAfterMidnight, true);
+      if (!isAfterMidnight) manualSleepOverride = null;
+      const isDark = manualThemeOverride ?? isAfterMidnight;
+      const isSleeping = isAfterMidnight && manualSleepOverride !== false;
+      applyNightMode(isDark, true, isSleeping);
     }
 
     function toggleNightMode() {
       const next = !document.body.classList.contains('night-mode');
-      manualNightOverride = next;
-      applyNightMode(next, false);
+      const hour = getGermanyDateParts(new Date()).hour;
+      manualThemeOverride = next;
+      if (hour >= 0 && hour < 6) manualSleepOverride = false;
+      applyNightMode(next, false, false);
     }
 
     function wakeUpFromToggle(e) {
       if (e) e.stopPropagation();
-      manualNightOverride = false;
-      applyNightMode(false, false);
+      manualThemeOverride = false;
+      manualSleepOverride = false;
+      applyNightMode(false, false, false);
       ax = tx = 196;
       ay = ty = 224;
       playTone(523.25, 0.06);
