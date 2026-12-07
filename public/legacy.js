@@ -36,8 +36,8 @@
       if (musicInterval) {
         clearInterval(musicInterval);
         musicInterval = null;
-        if (tip) tip.textContent = '🎵 lo-fi pod (off)';
-        showToast('🔇 8-bit lo-fi paused');
+        if (tip) tip.textContent = 'lo-fi pod (off)';
+        showToast('8-bit lo-fi paused');
         return;
       }
       const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23];
@@ -47,9 +47,9 @@
         step = (step + 1) % notes.length;
         playTone(notes[step], 0.18, 'sine', 0.03);
       }, 420);
-      if (tip) tip.textContent = '🎵 lo-fi pod (on)';
+      if (tip) tip.textContent = 'lo-fi pod (on)';
       catReact('♪', 1400);
-      showToast('🎵 playing 8-bit lo-fi loop');
+      showToast('playing 8-bit lo-fi loop');
     }
 
     // =========================================================================
@@ -79,8 +79,11 @@
     window.addEventListener('keydown', (e) => {
       const scr = document.getElementById('start-screen');
       if (scr && !scr.classList.contains('booted') && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        bootOS();
+        const interactive = e.target && e.target.closest ? e.target.closest('a, button') : null;
+        if (!interactive || interactive.id === 'btn-start') {
+          e.preventDefault();
+          bootOS();
+        }
       }
       if (e.key === 'Escape') {
         document.querySelectorAll('.os-window.open').forEach(w => closeWindow(w.id));
@@ -153,16 +156,25 @@
       `
     };
 
+    let lastTriggerEl = null;
     function openSitemap(e) {
       if (e) e.stopPropagation();
+      lastTriggerEl = document.activeElement;
       closeIsoPops();
       document.getElementById('sitemap-overlay')?.classList.add('visible');
       playTone(698.46, 0.06);
-      catReact('🗺️', 1000);
+      catReact('!', 1000);
+      setTimeout(() => document.getElementById('closemap')?.focus(), 40);
     }
 
     function closeSitemap() {
-      document.getElementById('sitemap-overlay')?.classList.remove('visible');
+      const overlay = document.getElementById('sitemap-overlay');
+      if (!overlay?.classList.contains('visible')) return;
+      overlay.classList.remove('visible');
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
+      lastTriggerEl = null;
     }
 
     function renderRoute(route) {
@@ -178,7 +190,7 @@
       if (route === 'page') {
         scr?.classList.add('booted');
         flat?.classList.remove('open');
-        showToast('🏠 welcome back to /page');
+        showToast('Entered Quest Room (/page)');
         return;
       }
 
@@ -203,6 +215,9 @@
 
     function syncRouteFromPath() {
       const route = routeFromPath(window.location.pathname);
+      if (route === 'v3' || route.startsWith('v3/') || route === 'v5' || route.startsWith('v5/')) {
+        return;
+      }
       if (route) renderRoute(route);
     }
 
@@ -289,19 +304,26 @@
       closeIsoPops();
       const win = document.getElementById(id);
       if (!win) return;
+      win.classList.remove('dragged');
+      win.style.left = '';
+      win.style.top = '';
       win.style.zIndex = ++topZ;
       win.classList.add('open');
       playTone(587.33, 0.05);
       catReact('!', 1000);
       if (id === 'win-terminal') {
         setTimeout(() => document.getElementById('term-input')?.focus(), 80);
+      } else {
+        setTimeout(() => win.querySelector('.mac-dot.close')?.focus(), 80);
       }
     }
 
     function closeWindow(id) {
       const win = document.getElementById(id);
       if (!win) return;
-      win.classList.remove('open', 'expanded');
+      win.classList.remove('open', 'expanded', 'dragged');
+      win.style.left = '';
+      win.style.top = '';
       playTone(392.0, 0.04);
     }
 
@@ -605,20 +627,20 @@
     // =========================================================================
     const inboxMessages = [
       {
-        subject: "★ [01] HELLO FROM UMANG",
-        text: "Hey! Welcome to umangOS. I'm Kuro, your guide around the room. Umang Arvindbhai Raval moved from Gujarat to Paderborn, Germany to study for his M.Sc. in Computer Science."
+        subject: "[01] HELLO FROM UMANG",
+        text: "Hey! Welcome to Quest Room (umangOS). I'm Kuro, your guide around the room. Umang Arvindbhai Raval moved from Gujarat to Paderborn, Germany to study for his M.Sc. in Computer Science."
       },
       {
-        subject: "⚡ [02] WHAT HE BUILDS",
+        subject: "[02] WHAT HE BUILDS",
         text: "He builds full-stack web apps and backend systems using TypeScript, Node.js, FastAPI, Next.js, and PostgreSQL, alongside AI document pipelines with Azure OpenAI and a strong focus on web security."
       },
       {
-        subject: "🗺️ [03] EXPLORE THE ROOM",
-        text: "Click the laptop to browse his projects, the folded hoodie to swap outfits (including RPG sword, Highschool, Gym, and Pool looks), the bed for his CV, or the mailbox to get in touch."
+        subject: "[03] EXPLORE THE REALMS",
+        text: "Click room objects to inspect builds, swap outfits, read his CV, or check out Realm I (Armory 3D) and Realm III (Lore Codex) from Fast Travel or the bottom dock."
       },
       {
-        subject: "☾ [04] SECRET NIGHT MODE",
-        text: "Fun fact: after midnight in your local time, Umang automatically heads to bed with a wake-up countdown. Just flip the glowing wall switch whenever you want to wake him up."
+        subject: "[04] SECRET NIGHT MODE",
+        text: "Fun fact: after midnight in your local time, Umang automatically heads to bed with a wake-up countdown. Flip the glowing wall switch whenever you want to wake him up."
       }
     ];
 
@@ -866,14 +888,29 @@
     function filterProjects(cat, btn) {
       document.querySelectorAll('#win-projects .pill-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      let shown = 0;
       document.querySelectorAll('.proj-item').forEach(card => {
         const cats = card.dataset.cat || '';
-        card.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+        const visible = cat === 'all' || cats.includes(cat);
+        card.style.display = visible ? 'block' : 'none';
+        if (visible) shown++;
       });
+      const emptyEl = document.getElementById('proj-empty');
+      if (emptyEl) emptyEl.hidden = shown > 0;
       playTone(540, 0.04);
     }
 
     function copyText(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`copied: ${text}`);
+        }).catch(() => fallbackCopyText(text));
+        return;
+      }
+      fallbackCopyText(text);
+    }
+
+    function fallbackCopyText(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -882,7 +919,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(`📋 copied: ${text}`);
+        showToast(`copied: ${text}`);
       } catch (e) {
         showToast('Could not copy automatically');
       }
@@ -908,7 +945,13 @@
       const cmd = raw.toLowerCase();
 
       if (cmd === 'help') {
-        appendTerm('commands: whoami | projects | skills | experience | education | contact | night | clear');
+        appendTerm('commands: whoami | projects | skills | experience | education | contact | night | armory | codex | clear');
+      } else if (cmd === 'armory' || cmd === 'v3') {
+        appendTerm('warping to Realm I: Armory 3D (/v3/)...', 'term-acc');
+        window.location.href = '/v3/';
+      } else if (cmd === 'codex' || cmd === 'v5') {
+        appendTerm('warping to Realm III: Lore Codex (/v5/)...', 'term-acc');
+        window.location.href = '/v5/';
       } else if (cmd === 'whoami') {
         appendTerm('Umang Arvindbhai Raval | M.Sc. Computer Science at University of Paderborn. Full-stack & AI engineer (TypeScript, Node.js, Python, FastAPI, PostgreSQL, Azure OpenAI).');
       } else if (cmd === 'projects') {
@@ -932,7 +975,7 @@
     }
 
     const defaultNotes = [
-      { name: 'Kuro-Neko', msg: 'welcome to umang\'s room! click the folded hoodie for the sprue outfit rack ⚔️' }
+      { name: 'Kuro-Neko', msg: 'welcome to Quest Room! click the folded hoodie for the sprue outfit rack.' }
     ];
     function renderGuestbook() {
       const list = document.getElementById('gb-list');
@@ -940,8 +983,15 @@
       let notes = defaultNotes;
       try {
         const saved = JSON.parse(localStorage.getItem('umang_gb') || 'null');
-        if (Array.isArray(saved) && saved.length) notes = saved;
+        if (Array.isArray(saved)) notes = saved;
       } catch (e) {}
+      if (!notes.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty-note';
+        empty.textContent = 'No guestbook notes yet. Leave the first message above.';
+        list.replaceChildren(empty);
+        return;
+      }
       list.replaceChildren(...notes.map(note => {
         const card = document.createElement('div');
         card.className = 'card';
@@ -972,7 +1022,7 @@
       renderGuestbook();
       playTone(740, 0.06);
       catReact('♥', 1200);
-      showToast('✨ note added to guestbook!');
+      showToast('note added to guestbook');
     }
 
     (() => {

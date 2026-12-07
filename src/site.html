@@ -5,7 +5,7 @@
        ========================================================================= -->
   <div id="start-screen" role="dialog" aria-label="Start Screen">
     <div class="logo-lockup">
-      <img src="/umang-homepage.png" alt="umang's HOMEPAGE" class="logo-full-img" loading="eager" fetchpriority="high" data-fallback="logo-fallback">
+      <img src="/umang-homepage.png" alt="umang's HOMEPAGE" class="logo-full-img" width="2172" height="724" loading="eager" fetchpriority="high" data-fallback="logo-fallback">
 
       <div id="logo-fallback" aria-label="umang's HOMEPAGE">
         <svg class="logo-star-tr" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
@@ -98,10 +98,15 @@
     </div>
 
     <div class="start-center">
-      <button id="btn-start" onclick="bootOS()">
-        <span class="start-arrow">▶</span>
-        <span>START</span>
+      <button id="btn-start" type="button" onclick="bootOS()">
+        <span class="start-arrow" aria-hidden="true">▶</span>
+        <span>ENTER QUEST ROOM</span>
       </button>
+
+      <div class="start-versions" aria-label="Switch portfolio realms">
+        <a class="start-ver-btn" href="/v3/">Realm I · Armory 3D</a>
+        <a class="start-ver-btn" href="/v5/">Realm III · Lore Codex</a>
+      </div>
 
       <div class="start-sprite-wrap">
         <div class="start-sprite-bob">
@@ -166,7 +171,7 @@
     </button>
 
     <!-- CENTERPIECE: ISOMETRIC 8-BIT ROOM STAGE -->
-    <div id="room-viewport">
+    <main id="room-viewport" aria-label="Quest Room Interactive Stage">
       <div class="room-stage" id="room-stage">
 
         <!-- LEFT SKEWED WALL -->
@@ -223,8 +228,8 @@
         </div>
 
         <!-- SOLID ANIMATED 8-BIT ANIME SPIRIT LANTERN -->
-        <button id="obj-lantern" class="room-obj" onclick="openSitemap(event)" aria-label="Open Anime Spirit Realm Map">
-          <span class="obj-tip">🏮 spirit realm map</span>
+        <button id="obj-lantern" type="button" class="room-obj" onclick="openSitemap(event)" aria-label="Open Fast Travel Menu">
+          <span class="obj-tip">fast travel map</span>
           <svg width="46" height="68" viewBox="0 0 24 36" shape-rendering="crispEdges">
             <rect x="11" y="0" width="2" height="5" fill="#5e526d"/>
             <rect x="7" y="5" width="10" height="3" fill="#231e2c"/>
@@ -243,8 +248,8 @@
         </button>
 
         <!-- SOLID ANIMATED 8-BIT DESK + LAPTOP (Opens Skewed Mini Browser) -->
-        <button id="obj-desk" class="room-obj" onclick="toggleIsoPop('pop-browser', 'r', event)" aria-label="Open Projects Browser">
-          <span class="obj-tip">💻 projects.app (6)</span>
+        <button id="obj-desk" type="button" class="room-obj" onclick="toggleIsoPop('pop-browser', 'r', event)" aria-label="Open Projects Browser">
+          <span class="obj-tip">projects.app (6)</span>
           <svg width="74" height="64" viewBox="0 0 40 34" shape-rendering="crispEdges">
             <rect x="6" y="19" width="3" height="11" fill="#7b687f"/>
             <rect x="29" y="19" width="3" height="11" fill="#635167"/>
@@ -262,8 +267,8 @@
         </button>
 
         <!-- SOLID ANIMATED MASALA CHAI MUG (Opens Skewed Nutrition Card) -->
-        <button id="obj-chai" class="room-obj" onclick="toggleIsoPop('pop-chai', 'l', event)" aria-label="Open Chai Recipe">
-          <span class="obj-tip">☕ masala chai.txt</span>
+        <button id="obj-chai" type="button" class="room-obj" onclick="toggleIsoPop('pop-chai', 'l', event)" aria-label="Open Chai Recipe">
+          <span class="obj-tip">masala_chai.txt</span>
           <svg width="30" height="36" viewBox="0 0 16 20" shape-rendering="crispEdges">
             <g class="chai-steam">
               <rect x="5" y="1" width="2" height="3" fill="#d7c7f7"/>
@@ -279,8 +284,8 @@
         </button>
 
         <!-- SOLID 3D ISOMETRIC BED + NIGHTTIME SLEEPING UMANG (Opens Skewed CV Pad) -->
-        <button id="obj-bed" class="room-obj" onclick="toggleIsoPop('pop-journey', 'l', event)" aria-label="Open Experience and Education">
-          <span class="obj-tip">🛏️ journey.log (CV)</span>
+        <button id="obj-bed" type="button" class="room-obj" onclick="toggleIsoPop('pop-journey', 'l', event)" aria-label="Open Experience and Education">
+          <span class="obj-tip">journey.log (CV)</span>
           <svg width="106" height="84" viewBox="0 0 56 44" shape-rendering="crispEdges">
             <polygon points="28,40 4,28 28,16 52,28" fill="rgba(47,42,53,0.16)"/>
             <polygon points="28,4 48,14 48,24 28,14" fill="#8b6f5c"/>
@@ -311,8 +316,8 @@
         </div>
 
         <!-- SOLID SPELLBOOK / SKILLS (Opens Skewed Open Book) -->
-        <button id="obj-book" class="room-obj" onclick="toggleIsoPop('pop-book', 'r', event)" aria-label="Open Technical Skills">
-          <span class="obj-tip">📘 skills.sys</span>
+        <button id="obj-book" type="button" class="room-obj" onclick="toggleIsoPop('pop-book', 'r', event)" aria-label="Open Technical Skills">
+          <span class="obj-tip">skills.sys</span>
           <svg width="46" height="36" viewBox="0 0 24 20" shape-rendering="crispEdges">
             <polygon points="12,3 22,8 12,13 2,8" fill="#7aa6f5"/>
             <polygon points="2,8 12,13 12,17 2,12" fill="#f7f2f8"/>
@@ -323,8 +328,8 @@
         </button>
 
         <!-- SOLID FOLDED HOODIE / CLOSET (Opens Skewed Sprue Outfit Rack) -->
-        <button id="obj-hoodie" class="room-obj" onclick="toggleIsoPop('pop-closet', 'r', event)" aria-label="Open Outfit Sprue Rack">
-          <span class="obj-tip">🧥 closet.fit (6)</span>
+        <button id="obj-hoodie" type="button" class="room-obj" onclick="toggleIsoPop('pop-closet', 'r', event)" aria-label="Open Outfit Sprue Rack">
+          <span class="obj-tip">closet.fit (6)</span>
           <svg width="54" height="42" viewBox="0 0 28 22" shape-rendering="crispEdges">
             <polygon points="14,4 25,10 14,16 3,10" fill="#d98b00"/>
             <polygon points="3,10 14,16 14,20 3,14" fill="#b87400"/>
@@ -334,8 +339,8 @@
         </button>
 
         <!-- SOLID MINI TERMINAL -->
-        <button id="obj-term" class="room-obj" onclick="openWindow('win-terminal')" aria-label="Open Terminal">
-          <span class="obj-tip">⌨️ umang.sh</span>
+        <button id="obj-term" type="button" class="room-obj" onclick="openWindow('win-terminal')" aria-label="Open Terminal">
+          <span class="obj-tip">umang.sh</span>
           <svg width="48" height="42" viewBox="0 0 24 22" shape-rendering="crispEdges">
             <rect x="2" y="2" width="20" height="16" fill="#2f2a35"/>
             <rect x="4" y="4" width="16" height="12" fill="#181421"/>
@@ -347,8 +352,8 @@
         </button>
 
         <!-- SOLID ANIMATED MAILBOX (Opens Skewed Speech Bubble) -->
-        <button id="obj-mailbox" class="room-obj" onclick="toggleIsoPop('pop-bubble', 'l', event)" aria-label="Open Contact Speech Bubble">
-          <span class="obj-tip">📮 contact.msg</span>
+        <button id="obj-mailbox" type="button" class="room-obj" onclick="toggleIsoPop('pop-bubble', 'l', event)" aria-label="Open Contact Speech Bubble">
+          <span class="obj-tip">contact.msg</span>
           <svg width="44" height="62" viewBox="0 0 22 32" shape-rendering="crispEdges">
             <rect x="9" y="15" width="4" height="15" fill="#7b718a"/>
             <rect x="3" y="4" width="16" height="12" fill="#3a3245"/>
@@ -360,8 +365,8 @@
         </button>
 
         <!-- SOLID ANIMATED CONSTRUCTION SIGN -->
-        <button id="obj-sign" class="room-obj" onclick="openCatIntro()" aria-label="About Umang">
-          <span class="obj-tip">🚧 about me</span>
+        <button id="obj-sign" type="button" class="room-obj" onclick="openCatIntro()" aria-label="About Umang">
+          <span class="obj-tip">about me</span>
           <svg width="52" height="50" viewBox="0 0 26 26" shape-rendering="crispEdges">
             <rect x="5" y="15" width="3" height="9" fill="#5b5166"/>
             <rect x="18" y="15" width="3" height="9" fill="#5b5166"/>
@@ -375,8 +380,8 @@
         </button>
 
         <!-- SOLID 8-BIT LO-FI POD -->
-        <button id="obj-music" class="room-obj" onclick="toggleMusic()" aria-label="Toggle 8-bit ambient synth">
-          <span class="obj-tip" id="music-tip">🎵 lo-fi pod (off)</span>
+        <button id="obj-music" type="button" class="room-obj" onclick="toggleMusic()" aria-label="Toggle 8-bit ambient synth">
+          <span class="obj-tip" id="music-tip">lo-fi pod (off)</span>
           <svg width="32" height="36" viewBox="0 0 16 18" shape-rendering="crispEdges">
             <rect x="2" y="1" width="12" height="16" fill="#2f2a35"/>
             <rect x="3" y="2" width="10" height="14" fill="#ffffff"/>
@@ -479,17 +484,17 @@
               <li><strong>VirtuConnect</strong>: WebRTC P2P chat</li>
               <li><strong>Estate Hub</strong>: MERN + JWT</li>
             </ul>
-            <button class="mini-expand-link" onclick="closeIsoPops(); openWindow('win-projects')">open full window ↗</button>
+            <button type="button" class="mini-expand-link" onclick="closeIsoPops(); openWindow('win-projects')">open full window</button>
           </div>
         </div>
 
         <!-- 3. SKEWED MAILBOX SPEECH BUBBLE -->
         <div id="pop-bubble" class="iso-pop" onclick="event.stopPropagation()">
-          <p>📧 <strong>umangaraval@gmail.com</strong></p>
-          <p>🐙 <a href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github/DepresseDeeZ</a></p>
-          <p>💼 <a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></p>
+          <p><strong>umangaraval@gmail.com</strong></p>
+          <p><a href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github/DepresseDeeZ</a></p>
+          <p><a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></p>
           <p>run <code>whoami</code> in umang.sh</p>
-          <button class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-contact')">📮 guestbook ↗</button>
+          <button type="button" class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-contact')">open guestbook</button>
         </div>
 
         <!-- 4. SKEWED CHAI NUTRITION CARD -->
@@ -497,7 +502,7 @@
           <h4>Masala Chai</h4>
           <p style="margin:0 0 4px 0;"><strong>Fuel:</strong> 100% Paderborn dev</p>
           <p style="margin:0;">Ginger + cardamom + Assam tea + hot milk.</p>
-          <button class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-chai')">🔍 full recipe</button>
+          <button type="button" class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-chai')">full recipe</button>
         </div>
 
         <!-- 5. SKEWED OPEN SPELLBOOK -->
@@ -516,7 +521,7 @@
               Web Security
             </div>
           </div>
-          <button class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-skills')">🔍 all skills</button>
+          <button type="button" class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-skills')">all skills</button>
         </div>
 
         <!-- 6. SKEWED CV NOTEPAD -->
@@ -526,11 +531,11 @@
           • <strong>Uni Paderborn</strong> M.Sc. CS<br>
           • <strong>Ganpat Uni</strong> B.Tech (1.4)
           <br>
-          <button class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-journey')">🔍 full CV</button>
+          <button type="button" class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-journey')">full CV</button>
         </div>
 
       </div>
-    </div>
+    </main>
 
     <!-- =========================================================================
          3. DRAGGABLE RETRO OS WINDOWS (macOS Traffic-Light Controls)
@@ -544,14 +549,14 @@
           <button class="mac-dot min" onclick="closeWindow('win-projects')" aria-label="Minimize">−</button>
           <button class="mac-dot expand" onclick="toggleExpand('win-projects')" aria-label="Expand">+</button>
         </div>
-        <div class="win-title">💻 projects.app (selected builds)</div>
+        <div class="win-title">projects.app (selected builds)</div>
       </div>
       <div class="win-body">
         <div class="filter-row">
-          <button class="pill-btn active" onclick="filterProjects('all', this)">All (6)</button>
-          <button class="pill-btn" onclick="filterProjects('ai', this)">AI &amp; LLMs</button>
-          <button class="pill-btn" onclick="filterProjects('fullstack', this)">Full-Stack</button>
-          <button class="pill-btn" onclick="filterProjects('realtime', this)">Real-Time / Security</button>
+          <button type="button" class="pill-btn active" onclick="filterProjects('all', this)">All (6)</button>
+          <button type="button" class="pill-btn" onclick="filterProjects('ai', this)">AI &amp; LLMs</button>
+          <button type="button" class="pill-btn" onclick="filterProjects('fullstack', this)">Full-Stack</button>
+          <button type="button" class="pill-btn" onclick="filterProjects('realtime', this)">Real-Time / Security</button>
         </div>
 
         <div class="card proj-item" data-cat="fullstack">
@@ -565,38 +570,38 @@
             <li>Automated 12-hour scraper pipeline publishing validated, compressed snapshots to Supabase Storage with API caching and stale-data fallback.</li>
             <li>Google sign-in via Supabase Auth with private saved jobs and application tracking protected by PostgreSQL Row-Level Security (RLS).</li>
           </ul>
-          <a class="card-link" href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">↗ arbeitslos.netlify.app</a>
+          <a class="card-link" href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a>
         </div>
 
         <div class="card proj-item" data-cat="ai fullstack">
           <div class="card-head">
-            <span class="card-title">NeuraNews: AI-Powered News Intelligence Platform</span>
+            <span class="card-title">NeuraNews: Automated News Intelligence Platform</span>
             <span class="card-date">09/2026</span>
           </div>
           <div class="card-tech">TypeScript · React.js · Node.js · AI APIs</div>
           <ul>
-            <li>Full-stack news intelligence platform combining automated AI processing with a clean web UI to organize structured news insights.</li>
-            <li>Modular TypeScript/React frontend and Node.js backend focused on scalable API integration and maintainable design.</li>
+            <li>Full-stack news processing platform combining LLM summarization with a structured reader interface to organize daily digests.</li>
+            <li>Modular TypeScript/React frontend and Node.js backend built for reliable API integration and clear data contracts.</li>
           </ul>
-          <a class="card-link" href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">↗ github.com/DepresseDeeZ/neuranews</a>
+          <a class="card-link" href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">github.com/DepresseDeeZ/neuranews</a>
         </div>
 
         <div class="card proj-item" data-cat="ai fullstack">
           <div class="card-head">
-            <span class="card-title">InvoiceGuard AI: Intelligent Invoice &amp; Receipt Review</span>
+            <span class="card-title">InvoiceGuard AI: Automated Invoice &amp; Receipt Review</span>
             <span class="card-date">09/2026</span>
           </div>
           <div class="card-tech">Azure Document Intelligence · Azure OpenAI · FastAPI · React · Azure Container Apps</div>
           <ul>
-            <li>Hybrid AI document review system pairing Azure AI Document Intelligence and Azure OpenAI with deterministic business-rule validation.</li>
+            <li>Hybrid document review system pairing Azure AI Document Intelligence and Azure OpenAI with deterministic business-rule validation.</li>
             <li>Built FastAPI backend and React frontend for uploads, policy checks, and human-in-the-loop finance approval workflows.</li>
           </ul>
-          <a class="card-link" href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">↗ github.com/DepresseDeeZ/InvoiceGuard</a>
+          <a class="card-link" href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">github.com/DepresseDeeZ/InvoiceGuard</a>
         </div>
 
         <div class="card proj-item" data-cat="ai">
           <div class="card-head">
-            <span class="card-title">ResuScan: LLM-Powered Document Processing Pipeline</span>
+            <span class="card-title">ResuScan: Structured LLM Document Pipeline</span>
             <span class="card-date">10/2025</span>
           </div>
           <div class="card-tech">React.js · Node.js · TypeScript · OpenAI API</div>
@@ -604,7 +609,7 @@
             <li>Asynchronous LLM pipeline extracting validated, structured JSON from unstructured documents using prompt engineering and backend schema checks.</li>
             <li>Engineered reusable modular components with thorough functional testing and defect analysis.</li>
           </ul>
-          <a class="card-link" href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">↗ github.com/DepresseDeeZ/ResumeAnalyser</a>
+          <a class="card-link" href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">github.com/DepresseDeeZ/ResumeAnalyser</a>
         </div>
 
         <div class="card proj-item" data-cat="realtime">
@@ -617,21 +622,22 @@
             <li>Encrypted peer-to-peer collaboration platform built with WebRTC and Socket.io featuring resilient synchronization.</li>
             <li>Analyzed and documented system behavior under packet loss and unstable network conditions.</li>
           </ul>
-          <a class="card-link" href="https://github.com/DepresseDeeZ/VirtuConnect" target="_blank" rel="noopener">↗ github.com/DepresseDeeZ/VirtuConnect</a>
+          <a class="card-link" href="https://github.com/DepresseDeeZ/VirtuConnect" target="_blank" rel="noopener">github.com/DepresseDeeZ/VirtuConnect</a>
         </div>
 
         <div class="card proj-item" data-cat="fullstack realtime">
           <div class="card-head">
-            <span class="card-title">Estate Hub: Secure Full-Stack Property Platform</span>
-            <span class="card-date">07/2024 – 09/2024</span>
+            <span class="card-title">Estate Hub: Full-Stack Property Platform</span>
+            <span class="card-date">07/2024 - 09/2024</span>
           </div>
           <div class="card-tech">React.js · Node.js · Express.js · MongoDB · JWT · HTTP-only Cookies</div>
           <ul>
             <li>Architected RESTful property management services with role-based authorization, JWT auth via HTTP-only cookies, and strict backend input validation.</li>
             <li>Optimized MongoDB access patterns and queries to speed up backend responses.</li>
           </ul>
-          <a class="card-link" href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">↗ github.com/DepresseDeeZ/realEstate</a>
+          <a class="card-link" href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">github.com/DepresseDeeZ/realEstate</a>
         </div>
+        <p id="proj-empty" class="empty-note" hidden>No projects match this filter yet.</p>
       </div>
     </section>
 
@@ -643,13 +649,13 @@
           <button class="mac-dot min" onclick="closeWindow('win-journey')" aria-label="Minimize">−</button>
           <button class="mac-dot expand" onclick="toggleExpand('win-journey')" aria-label="Expand">+</button>
         </div>
-        <div class="win-title">🛏️ journey.log (experience &amp; education)</div>
+        <div class="win-title">journey.log (experience &amp; education)</div>
       </div>
       <div class="win-body">
         <div class="card">
           <div class="card-head">
             <span class="card-title">Web Developer Intern, Myriad Solutionz</span>
-            <span class="card-date">01/2025 – 06/2025</span>
+            <span class="card-date">01/2025 - 06/2025</span>
           </div>
           <div class="card-tech">Ahmedabad, India · 20-person Agile Engineering Team</div>
           <ul>
@@ -662,7 +668,7 @@
         <div class="card">
           <div class="card-head">
             <span class="card-title">University of Paderborn: M.Sc. Informatik</span>
-            <span class="card-date">04/2026 – Present</span>
+            <span class="card-date">04/2026 - Present</span>
           </div>
           <div class="card-tech">Paderborn, Germany</div>
           <p style="margin:4px 0 0 0;"><strong>Focus:</strong> Web Security, Software Engineering, Artificial Intelligence &amp; Machine Learning.</p>
@@ -671,7 +677,7 @@
         <div class="card">
           <div class="card-head">
             <span class="card-title">Ganpat University: B.Tech. Computer Engineering</span>
-            <span class="card-date">2021 – 2025</span>
+            <span class="card-date">2021 - 2025</span>
           </div>
           <div class="card-tech">India · German Equivalent GPA: 1.4</div>
           <p style="margin:4px 0 0 0;"><strong>Thesis:</strong> Performance Tuning of Data-Intensive Web Application Tiers.</p>
@@ -687,7 +693,7 @@
           <button class="mac-dot min" onclick="closeWindow('win-skills')" aria-label="Minimize">−</button>
           <button class="mac-dot expand" onclick="toggleExpand('win-skills')" aria-label="Expand">+</button>
         </div>
-        <div class="win-title">📘 skills.sys (tech stack &amp; languages)</div>
+        <div class="win-title">skills.sys (tech stack &amp; languages)</div>
       </div>
       <div class="win-body">
         <div class="skills-grid">
@@ -735,33 +741,33 @@
           <button class="mac-dot min" onclick="closeWindow('win-closet')" aria-label="Minimize">−</button>
           <button class="mac-dot expand" onclick="toggleExpand('win-closet')" aria-label="Expand">+</button>
         </div>
-        <div class="win-title">🧥 closet.fit (equip avatar outfit)</div>
+        <div class="win-title">closet.fit (equip avatar outfit)</div>
       </div>
       <div class="win-body">
         <p style="margin-top:0;">Pick a look for Umang's room sprite (saved automatically):</p>
         <div class="closet-grid" id="closet-grid">
-          <button class="outfit-card active" data-fit="nerd" onclick="equipOutfit('nerd')">
-            <span class="outfit-name">🤓 Cool Dev Nerd</span>
+          <button type="button" class="outfit-card active" data-fit="nerd" onclick="equipOutfit('nerd')">
+            <span class="outfit-name">Cool Dev Nerd</span>
             <span class="outfit-desc">Gold hoodie + glasses</span>
           </button>
-          <button class="outfit-card" data-fit="rpg" onclick="equipOutfit('rpg')">
-            <span class="outfit-name">⚔️ RPG Fighter</span>
+          <button type="button" class="outfit-card" data-fit="rpg" onclick="equipOutfit('rpg')">
+            <span class="outfit-name">RPG Fighter</span>
             <span class="outfit-desc">Greatsword + headband</span>
           </button>
-          <button class="outfit-card" data-fit="highschool" onclick="equipOutfit('highschool')">
-            <span class="outfit-name">🎌 Anime Highschool</span>
+          <button type="button" class="outfit-card" data-fit="highschool" onclick="equipOutfit('highschool')">
+            <span class="outfit-name">Anime Highschool</span>
             <span class="outfit-desc">Black gakuran + gold buttons</span>
           </button>
-          <button class="outfit-card" data-fit="gym" onclick="equipOutfit('gym')">
-            <span class="outfit-name">🏋️ Gym Mode</span>
+          <button type="button" class="outfit-card" data-fit="gym" onclick="equipOutfit('gym')">
+            <span class="outfit-name">Gym Mode</span>
             <span class="outfit-desc">Tank top + sweatband + iron</span>
           </button>
-          <button class="outfit-card" data-fit="pool" onclick="equipOutfit('pool')">
-            <span class="outfit-name">🏖️ Pool &amp; Shades</span>
+          <button type="button" class="outfit-card" data-fit="pool" onclick="equipOutfit('pool')">
+            <span class="outfit-name">Pool &amp; Shades</span>
             <span class="outfit-desc">Cool shades + swim ring</span>
           </button>
-          <button class="outfit-card" data-fit="shinobi" onclick="equipOutfit('shinobi')">
-            <span class="outfit-name">🥷 Shonen Shinobi</span>
+          <button type="button" class="outfit-card" data-fit="shinobi" onclick="equipOutfit('shinobi')">
+            <span class="outfit-name">Shonen Shinobi</span>
             <span class="outfit-desc">Flak vest + kunai blade</span>
           </button>
         </div>
@@ -776,7 +782,7 @@
           <button class="mac-dot min" onclick="closeWindow('win-chai')" aria-label="Minimize">−</button>
           <button class="mac-dot expand" onclick="toggleExpand('win-chai')" aria-label="Expand">+</button>
         </div>
-        <div class="win-title">☕ masala_chai.txt</div>
+        <div class="win-title">masala_chai.txt</div>
       </div>
       <div class="win-body" style="font-family:var(--serif-font);">
         <h3 style="margin:0 0 6px 0; border-bottom:3px solid var(--ink); padding-bottom:4px;">Late-Night Debugging Masala Chai</h3>
@@ -798,14 +804,15 @@
           <button class="mac-dot min" onclick="closeWindow('win-terminal')" aria-label="Minimize">−</button>
           <button class="mac-dot expand" onclick="toggleExpand('win-terminal')" aria-label="Expand">+</button>
         </div>
-        <div class="win-title">⌨️ umang.sh (interactive cli)</div>
+        <div class="win-title">umang.sh (interactive cli)</div>
       </div>
       <div class="term-wrap" id="term-out">
         <div class="term-line term-acc">umangOS v2.6, Paderborn, DE (type 'help' to see commands)</div>
       </div>
       <form class="term-input-row" onsubmit="runTermCmd(event)">
-        <span class="term-prompt">umang@paderborn:~$</span>
-        <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="try: whoami, projects, night..." />
+        <label for="term-input" class="sr-only">Terminal command</label>
+        <span class="term-prompt" aria-hidden="true">umang@paderborn:~$</span>
+        <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="try: whoami, armory, codex..." />
       </form>
     </section>
 
@@ -817,27 +824,29 @@
           <button class="mac-dot min" onclick="closeWindow('win-contact')" aria-label="Minimize">−</button>
           <button class="mac-dot expand" onclick="toggleExpand('win-contact')" aria-label="Expand">+</button>
         </div>
-        <div class="win-title">📮 contact.msg &amp; guestbook</div>
+        <div class="win-title">contact.msg &amp; guestbook</div>
       </div>
       <div class="win-body">
         <div class="contact-row">
-          <span>📧 <strong>umangaraval@gmail.com</strong></span>
-          <button class="copy-btn" onclick="copyText('umangaraval@gmail.com')">Copy</button>
+          <span>Email: <strong>umangaraval@gmail.com</strong></span>
+          <button type="button" class="copy-btn" onclick="copyText('umangaraval@gmail.com')">Copy</button>
         </div>
         <div class="contact-row">
-          <span>📱 <strong>+49 1551 0572164</strong></span>
-          <button class="copy-btn" onclick="copyText('+49 1551 0572164')">Copy</button>
+          <span>Phone: <strong>+49 1551 0572164</strong></span>
+          <button type="button" class="copy-btn" onclick="copyText('+49 1551 0572164')">Copy</button>
         </div>
         <div class="contact-row">
-          <span>🐙 <a class="card-link" href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github.com/DepresseDeeZ</a></span>
-          <span>💼 <a class="card-link" href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">linkedin.com/in/umangraval365</a></span>
+          <span>GitHub: <a class="card-link" href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github.com/DepresseDeeZ</a></span>
+          <span>LinkedIn: <a class="card-link" href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">linkedin.com/in/umangraval365</a></span>
         </div>
 
         <hr style="border:none; border-top:1.5px dashed #c8bcd9; margin:14px 0;">
-        <strong style="font-family:var(--pixel-font); font-size:0.92rem;">✨ Leave a note in the room guestbook:</strong>
+        <strong style="font-family:var(--pixel-font); font-size:0.92rem;">Leave a note in the room guestbook:</strong>
         <form class="gb-form" onsubmit="addGuestNote(event)">
-          <input id="gb-name" class="gb-input" type="text" maxlength="28" placeholder="your name or handle" required />
-          <input id="gb-msg" class="gb-input" type="text" maxlength="120" placeholder="say hi to umang!" required />
+          <label for="gb-name" class="sr-only">Your name or handle</label>
+          <input id="gb-name" class="gb-input" type="text" maxlength="28" placeholder="Your name or handle" required />
+          <label for="gb-msg" class="sr-only">Note message</label>
+          <input id="gb-msg" class="gb-input" type="text" maxlength="120" placeholder="Leave a note in the room..." required />
           <button type="submit" class="pill-btn active" style="align-self:flex-start;">Post Note</button>
         </form>
         <div id="gb-list" style="margin-top:12px;"></div>
@@ -909,12 +918,12 @@
           <span class="rpg-speaker-tag">KURO · GUIDE</span>
         </div>
 
-        <div class="rpg-msg-area" onclick="finishOrNextInbox()" title="Click to skip typing or read next">
+        <button class="rpg-msg-area" type="button" onclick="finishOrNextInbox()" aria-label="Skip typing animation or advance to next message">
           <div>
             <div class="rpg-subject" id="rpg-subject"></div>
             <p class="rpg-text" id="rpg-text"></p>
           </div>
-        </div>
+        </button>
       </div>
 
       <div class="rpg-footer">
@@ -931,22 +940,24 @@
          5. FLOATING APP DOCK
          ========================================================================= -->
     <nav id="dock" aria-label="Quick Apps">
-      <button class="dock-btn" onclick="openWindow('win-projects')">💻 projects</button>
-      <button class="dock-btn" onclick="openWindow('win-journey')">🛏️ journey</button>
-      <button class="dock-btn" onclick="openWindow('win-skills')">📘 skills</button>
-      <button class="dock-btn" onclick="openWindow('win-closet')">🧥 closet</button>
-      <button class="dock-btn" onclick="openWindow('win-terminal')">⌨️ umang.sh</button>
-      <button class="dock-btn" onclick="openWindow('win-contact')">📮 contact</button>
-      <button class="dock-btn" onclick="openSitemap(event)">🏮 travel</button>
+      <button type="button" class="dock-btn" onclick="openWindow('win-projects')">projects</button>
+      <button type="button" class="dock-btn" onclick="openWindow('win-journey')">journey</button>
+      <button type="button" class="dock-btn" onclick="openWindow('win-skills')">skills</button>
+      <button type="button" class="dock-btn" onclick="openWindow('win-closet')">closet</button>
+      <button type="button" class="dock-btn" onclick="openWindow('win-terminal')">umang.sh</button>
+      <button type="button" class="dock-btn" onclick="openWindow('win-contact')">contact</button>
+      <button type="button" class="dock-btn" onclick="openSitemap(event)">travel</button>
+      <a class="dock-btn dock-btn--realm" href="/v3/" title="Enter Realm I: Armory 3D (3D Mech &amp; Stats)">Armory 3D</a>
+      <a class="dock-btn dock-btn--realm" href="/v5/" title="Enter Realm III: Lore Codex (Editorial Dossier)">Lore Codex</a>
     </nav>
 
     <!-- =========================================================================
          6. LIGHTWEIGHT ANIME FAST-TRAVEL MENU (Spirit Lantern)
          ========================================================================= -->
-    <nav id="sitemap-overlay" aria-label="Umang's Fast Travel Menu" onclick="if(event.target === this) closeSitemap()">
+    <nav id="sitemap-overlay" role="dialog" aria-modal="true" aria-label="Umang's Fast Travel Menu" onclick="if(event.target === this) closeSitemap()">
       <div id="maptrmnl" onclick="event.stopPropagation()">
         <div class="realm-header">
-          <span class="realm-title">🏮 FAST TRAVEL</span>
+          <span class="realm-title">FAST TRAVEL REALMS</span>
           <button id="closemap" type="button" onclick="closeSitemap()" aria-label="Close menu">CLOSE [×]</button>
         </div>
 
@@ -961,27 +972,35 @@
 
           <div class="warp-list">
             <a class="warp-btn" href="/" onclick="navigateRoute('home', event)">
-              <span class="warp-name">⛩️ Torii Gate</span>
-              <span class="warp-sub">/</span>
+              <span class="warp-name">Torii Gate</span>
+              <span class="warp-sub">title screen (/)</span>
             </a>
             <a class="warp-btn" href="/page" onclick="navigateRoute('page', event)">
-              <span class="warp-name">🏠 My Room</span>
-              <span class="warp-sub">/page</span>
+              <span class="warp-name">Quest Room</span>
+              <span class="warp-sub">Realm II · 8-Bit OS</span>
+            </a>
+            <a class="warp-btn warp-btn--portal" href="/v3/">
+              <span class="warp-name">Armory 3D</span>
+              <span class="warp-sub">Realm I · 3D Mech HUD</span>
+            </a>
+            <a class="warp-btn warp-btn--portal" href="/v5/">
+              <span class="warp-name">Lore Codex</span>
+              <span class="warp-sub">Realm III · Editorial Dossier</span>
             </a>
             <a class="warp-btn" href="/page/about" onclick="navigateRoute('page/about', event)">
-              <span class="warp-name">📜 Hero Lore</span>
+              <span class="warp-name">Hero Lore</span>
               <span class="warp-sub">about me</span>
             </a>
             <a class="warp-btn" href="/page/now" onclick="navigateRoute('page/now', event)">
-              <span class="warp-name">⚡ Current Quest</span>
+              <span class="warp-name">Current Quest</span>
               <span class="warp-sub">now log</span>
             </a>
             <a class="warp-btn" href="/page/uses" onclick="navigateRoute('page/uses', event)">
-              <span class="warp-name">⚔️ Loadout</span>
+              <span class="warp-name">Loadout</span>
               <span class="warp-sub">tech &amp; uses</span>
             </a>
             <a class="warp-btn" href="/page/links" onclick="navigateRoute('page/links', event)">
-              <span class="warp-name">🌀 Guild Links</span>
+              <span class="warp-name">Guild Links</span>
               <span class="warp-sub">projects &amp; web</span>
             </a>
           </div>
@@ -1004,16 +1023,20 @@
           </nav>
         </header>
 
-        <main class="flat-content" id="flat-content"></main>
+        <article class="flat-content" id="flat-content"></article>
 
         <footer class="flat-footer">
           <span>ฅ^•ﻌ•^ฅ</span>
           <span>|</span>
-          <a href="/page" onclick="navigateRoute('page', event)">← 3d room (/page)</a>
+          <a href="/page" onclick="navigateRoute('page', event)">Quest Room (/page)</a>
           <span>|</span>
-          <a href="/" onclick="navigateRoute('home', event)">front gate (/)</a>
+          <a href="/v3/">Armory 3D</a>
           <span>|</span>
-          <button type="button" onclick="openSitemap(event)">⛩️ spirit realm map</button>
+          <a href="/v5/">Lore Codex</a>
+          <span>|</span>
+          <a href="/" onclick="navigateRoute('home', event)">Torii Gate (/)</a>
+          <span>|</span>
+          <button type="button" onclick="openSitemap(event)">Fast Travel Map</button>
         </footer>
       </div>
     </div>

@@ -3,7 +3,9 @@ import parse, { attributesToProps, domToReact } from 'html-react-parser';
 import siteMarkup from './site.html?raw';
 import './styles.css';
 
-const bodyMarkup = siteMarkup.replace(/^\s*<body>\s*|\s*<\/body>\s*$/gi, '');
+const bodyMarkup = siteMarkup
+  .replace(/\r\n?/g, '\n')
+  .replace(/^\s*<body>\s*|\s*<\/body>\s*$/gi, '');
 
 function parseArguments(source, event) {
   if (!source.trim()) return [];
