@@ -5,7 +5,26 @@
        ========================================================================= -->
   <div id="start-screen" role="dialog" aria-label="Start Screen">
     <div class="logo-lockup">
-      <img src="/umang-homepage.png" alt="umang's HOMEPAGE" class="logo-full-img" width="2172" height="724" loading="eager" fetchpriority="high" data-fallback="logo-fallback">
+      <div class="logo-lqip-frame" id="logo-frame">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/umang-homepage-560.webp 560w, /umang-homepage-1120.webp 1120w"
+            sizes="(max-width: 608px) 92vw, 560px"
+          />
+          <img
+            src="/umang-homepage.png"
+            alt="umang's HOMEPAGE"
+            class="logo-full-img"
+            width="1120"
+            height="373"
+            decoding="async"
+            fetchpriority="high"
+            data-lqip="logo-frame"
+            data-fallback="logo-fallback"
+          />
+        </picture>
+      </div>
 
       <div id="logo-fallback" aria-label="umang's HOMEPAGE">
         <svg class="logo-star-tr" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
@@ -584,8 +603,6 @@
             <li>Interactive broadsheet web reader with search, reader drawer, bookmarks, digest preview, and profile studio.</li>
           </ul>
           <a class="card-link" href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a>
-          &nbsp;·&nbsp;
-          <a class="card-link" href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">GitHub</a>
         </div>
 
         <div class="card proj-item" data-cat="ai fullstack">
@@ -599,8 +616,6 @@
             <li>Split-screen React workbench with PDF/PNG preview, field provenance, GL catalog assignment, and correction email drafting.</li>
           </ul>
           <a class="card-link" href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a>
-          &nbsp;·&nbsp;
-          <a class="card-link" href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">GitHub</a>
         </div>
 
         <div class="card proj-item" data-cat="ai">
@@ -613,7 +628,7 @@
             <li>Asynchronous LLM pipeline extracting validated, structured JSON from unstructured documents using prompt engineering and backend schema checks.</li>
             <li>Engineered reusable modular components with thorough functional testing and defect analysis.</li>
           </ul>
-          <a class="card-link" href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">github.com/DepresseDeeZ/ResumeAnalyser</a>
+          <a class="card-link" href="https://resuscan-nine.vercel.app/" target="_blank" rel="noopener">resuscan-nine.vercel.app</a>
         </div>
 
         <div class="card proj-item" data-cat="realtime">
@@ -626,7 +641,7 @@
             <li>Encrypted peer-to-peer collaboration platform built with WebRTC and Socket.io featuring resilient synchronization.</li>
             <li>Analyzed and documented system behavior under packet loss and unstable network conditions.</li>
           </ul>
-          <a class="card-link" href="https://github.com/DepresseDeeZ/VirtuConnect" target="_blank" rel="noopener">github.com/DepresseDeeZ/VirtuConnect</a>
+          <a class="card-link" href="https://virtu-connect-ivory.vercel.app/" target="_blank" rel="noopener">virtu-connect-ivory.vercel.app</a>
         </div>
 
         <div class="card proj-item" data-cat="fullstack realtime">
@@ -639,7 +654,7 @@
             <li>Architected RESTful property management services with role-based authorization, JWT auth via HTTP-only cookies, and strict backend input validation.</li>
             <li>Optimized MongoDB access patterns and queries to speed up backend responses.</li>
           </ul>
-          <a class="card-link" href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">github.com/DepresseDeeZ/realEstate</a>
+          <a class="card-link" href="https://real-estate-omega-five-23.vercel.app/" target="_blank" rel="noopener">real-estate-omega-five-23.vercel.app</a>
         </div>
         <p id="proj-empty" class="empty-note" hidden>No projects match this filter yet.</p>
       </div>
@@ -990,14 +1005,6 @@
             <a class="warp-btn warp-btn--portal" href="/v5/">
               <span class="warp-name">Lore Codex</span>
               <span class="warp-sub">Realm III · Editorial Dossier</span>
-            </a>
-            <a class="warp-btn warp-btn--portal" href="/neuranews/">
-              <span class="warp-name">NeuraNews</span>
-              <span class="warp-sub">Live App · AI News Reader</span>
-            </a>
-            <a class="warp-btn warp-btn--portal" href="/invoiceguard/">
-              <span class="warp-name">InvoiceGuard</span>
-              <span class="warp-sub">Live App · Document AI</span>
             </a>
             <a class="warp-btn" href="/page/about" onclick="navigateRoute('page/about', event)">
               <span class="warp-name">Hero Lore</span>

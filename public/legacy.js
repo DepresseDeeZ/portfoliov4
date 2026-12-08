@@ -110,8 +110,25 @@
       `,
       'page/about': `
         <h2>about me</h2>
-        <p>Hi, I'm <strong>Umang Arvindbhai Raval</strong>, a software engineer and M.Sc. Computer Science student at the University of Paderborn, originally from Gujarat, India.</p>
-        <p>I enjoy building dependable backend services, full-stack web apps, and practical AI pipelines. I care about clean database design, solid web security, and deterministic validation rather than quick wrappers.</p>
+        <div class="flat-about-hero">
+          <figure class="flat-ascii-card">
+            <pre class="flat-ascii-art" role="img" aria-label="ASCII portrait of Umang Raval wearing glasses">    .-----------.
+   /  /////////  \\
+  |  |  _   _  |  |
+  |  | [o]-[o] |  |
+  |  |    ^    |  |
+  |   \\  '-'  /   |
+   \\   '-----'   /
+  .-'-----------'-.
+ /   // umang //   \\
+ '-----------------'</pre>
+            <figcaption class="flat-ascii-cap">umang.ascii · paderborn</figcaption>
+          </figure>
+          <div class="flat-about-intro">
+            <p>Hi, I'm <strong>Umang Arvindbhai Raval</strong>, a software engineer and M.Sc. Computer Science student at the University of Paderborn, originally from Gujarat, India.</p>
+            <p>I enjoy building dependable backend services, full-stack web apps, and practical AI pipelines. I care about clean database design, solid web security, and deterministic validation rather than quick wrappers.</p>
+          </div>
+        </div>
         <h2>experience &amp; education</h2>
         <ul>
           <li><strong>Web Developer Intern at Myriad Solutionz</strong> (01/2025 – 06/2025, Ahmedabad): Shipped REST APIs, RBAC, and PostgreSQL schemas across two production systems (Stars HRMS and Track &amp; Trace logistics) in a 20-person Agile team, cutting manual processing time by <strong>60%</strong>.</li>
@@ -142,11 +159,11 @@
           <li><strong>LinkedIn</strong><br><a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></li>
           <li><strong>Email</strong><br><a href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a></li>
           <li><strong>Arbeitslos (Live)</strong><br><a href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a></li>
-          <li><strong>NeuraNews (Live)</strong><br><a href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a> · <a href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">GitHub</a></li>
-          <li><strong>InvoiceGuard AI (Live)</strong><br><a href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a> · <a href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">GitHub</a></li>
-          <li><strong>ResuScan</strong><br><a href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">DepresseDeeZ/ResumeAnalyser</a></li>
-          <li><strong>VirtuConnect</strong><br><a href="https://github.com/DepresseDeeZ/VirtuConnect" target="_blank" rel="noopener">DepresseDeeZ/VirtuConnect</a></li>
-          <li><strong>Estate Hub</strong><br><a href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">DepresseDeeZ/realEstate</a></li>
+          <li><strong>NeuraNews (Live)</strong><br><a href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a></li>
+          <li><strong>InvoiceGuard AI (Live)</strong><br><a href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a></li>
+          <li><strong>ResuScan (Live)</strong><br><a href="https://resuscan-nine.vercel.app/" target="_blank" rel="noopener">resuscan-nine.vercel.app</a></li>
+          <li><strong>VirtuConnect (Live)</strong><br><a href="https://virtu-connect-ivory.vercel.app/" target="_blank" rel="noopener">virtu-connect-ivory.vercel.app</a></li>
+          <li><strong>Estate Hub (Live)</strong><br><a href="https://real-estate-omega-five-23.vercel.app/" target="_blank" rel="noopener">real-estate-omega-five-23.vercel.app</a></li>
         </ul>
       `,
       'page/404': `
