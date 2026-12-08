@@ -142,8 +142,8 @@
           <li><strong>LinkedIn</strong><br><a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></li>
           <li><strong>Email</strong><br><a href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a></li>
           <li><strong>Arbeitslos (Live)</strong><br><a href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a></li>
-          <li><strong>NeuraNews</strong><br><a href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">DepresseDeeZ/neuranews</a></li>
-          <li><strong>InvoiceGuard AI</strong><br><a href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">DepresseDeeZ/InvoiceGuard</a></li>
+          <li><strong>NeuraNews (Live)</strong><br><a href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a> · <a href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">GitHub</a></li>
+          <li><strong>InvoiceGuard AI (Live)</strong><br><a href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a> · <a href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">GitHub</a></li>
           <li><strong>ResuScan</strong><br><a href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">DepresseDeeZ/ResumeAnalyser</a></li>
           <li><strong>VirtuConnect</strong><br><a href="https://github.com/DepresseDeeZ/VirtuConnect" target="_blank" rel="noopener">DepresseDeeZ/VirtuConnect</a></li>
           <li><strong>Estate Hub</strong><br><a href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">DepresseDeeZ/realEstate</a></li>
@@ -215,7 +215,8 @@
 
     function syncRouteFromPath() {
       const route = routeFromPath(window.location.pathname);
-      if (route === 'v3' || route.startsWith('v3/') || route === 'v5' || route.startsWith('v5/')) {
+      const staticSubpaths = ['v3', 'v5', 'neuranews', 'invoiceguard', 'guardai'];
+      if (staticSubpaths.some(p => route === p || route.startsWith(`${p}/`))) {
         return;
       }
       if (route) renderRoute(route);
@@ -955,7 +956,7 @@
       } else if (cmd === 'whoami') {
         appendTerm('Umang Arvindbhai Raval | M.Sc. Computer Science at University of Paderborn. Full-stack & AI engineer (TypeScript, Node.js, Python, FastAPI, PostgreSQL, Azure OpenAI).');
       } else if (cmd === 'projects') {
-        appendTerm('1. Arbeitslos (Next.js/Supabase)\n2. NeuraNews (TS/React/Node/AI)\n3. InvoiceGuard AI (Azure Doc Intelligence/FastAPI)\n4. ResuScan (LLM JSON Pipeline)\n5. VirtuConnect (WebRTC/Socket.io)\n6. Estate Hub (MERN/JWT)');
+        appendTerm('1. Arbeitslos (Next.js/Supabase)\n2. NeuraNews (FastAPI/React/OpenAI)\n3. InvoiceGuard AI (Azure DI/FastAPI/React)\n4. ResuScan (LLM JSON Pipeline)\n5. VirtuConnect (WebRTC/Socket.io)\n6. Estate Hub (MERN/JWT)');
       } else if (cmd === 'skills') {
         appendTerm('Langs: TS, JS, Python, Java, C/C++, SQL | Stack: Node.js, FastAPI, React, Next.js, PostgreSQL, MongoDB, Docker, Linux, Web Security, Azure OpenAI.');
       } else if (cmd === 'experience') {
