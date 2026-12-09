@@ -158,6 +158,7 @@
           <li><strong>GitHub</strong><br><a href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github.com/DepresseDeeZ</a></li>
           <li><strong>LinkedIn</strong><br><a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></li>
           <li><strong>Email</strong><br><a href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a></li>
+          <li><strong>SPURFRAME (Live)</strong><br><a href="https://spurframe.umangraval.me/" target="_blank" rel="noopener">spurframe.umangraval.me</a></li>
           <li><strong>Arbeitslos (Live)</strong><br><a href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a></li>
           <li><strong>NeuraNews (Live)</strong><br><a href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a></li>
           <li><strong>InvoiceGuard AI (Live)</strong><br><a href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a></li>
@@ -232,7 +233,7 @@
 
     function syncRouteFromPath() {
       const route = routeFromPath(window.location.pathname);
-      const staticSubpaths = ['v3', 'v5', 'neuranews', 'invoiceguard', 'guardai'];
+      const staticSubpaths = ['v3', 'v5', 'neuranews', 'invoiceguard', 'guardai', 'spurframe'];
       if (staticSubpaths.some(p => route === p || route.startsWith(`${p}/`))) {
         return;
       }
@@ -973,7 +974,7 @@
       } else if (cmd === 'whoami') {
         appendTerm('Umang Arvindbhai Raval | M.Sc. Computer Science at University of Paderborn. Full-stack & AI engineer (TypeScript, Node.js, Python, FastAPI, PostgreSQL, Azure OpenAI).');
       } else if (cmd === 'projects') {
-        appendTerm('1. Arbeitslos (Next.js/Supabase)\n2. NeuraNews (FastAPI/React/OpenAI)\n3. InvoiceGuard AI (Azure DI/FastAPI/React)\n4. ResuScan (LLM JSON Pipeline)\n5. VirtuConnect (WebRTC/Socket.io)\n6. Estate Hub (MERN/JWT)');
+        appendTerm('1. SPURFRAME (Next.js/WebCrypto/523 Tools)\n2. Arbeitslos (Next.js/Supabase)\n3. NeuraNews (FastAPI/React/OpenAI)\n4. InvoiceGuard AI (Azure DI/FastAPI/React)\n5. ResuScan (LLM JSON Pipeline)\n6. VirtuConnect (WebRTC/Socket.io)\n7. Estate Hub (MERN/JWT)');
       } else if (cmd === 'skills') {
         appendTerm('Langs: TS, JS, Python, Java, C/C++, SQL | Stack: Node.js, FastAPI, React, Next.js, PostgreSQL, MongoDB, Docker, Linux, Web Security, Azure OpenAI.');
       } else if (cmd === 'experience') {

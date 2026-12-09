@@ -268,7 +268,7 @@
 
         <!-- SOLID ANIMATED 8-BIT DESK + LAPTOP (Opens Skewed Mini Browser) -->
         <button id="obj-desk" type="button" class="room-obj" onclick="toggleIsoPop('pop-browser', 'r', event)" aria-label="Open Projects Browser">
-          <span class="obj-tip">projects.app (6)</span>
+          <span class="obj-tip">projects.app (7)</span>
           <svg width="74" height="64" viewBox="0 0 40 34" shape-rendering="crispEdges">
             <rect x="6" y="19" width="3" height="11" fill="#7b687f"/>
             <rect x="29" y="19" width="3" height="11" fill="#635167"/>
@@ -496,6 +496,7 @@
           <div class="mini-page">
             <h4>*౨ৎ umang's builds ౨ৎ*</h4>
             <ul>
+              <li><strong>SPURFRAME</strong>: 523-tool privacy-first browser studio</li>
               <li><strong>Arbeitslos</strong>: Next.js + Supabase</li>
               <li><strong>NeuraNews</strong>: AI news platform</li>
               <li><strong>InvoiceGuard AI</strong>: Azure + FastAPI</li>
@@ -572,10 +573,23 @@
       </div>
       <div class="win-body">
         <div class="filter-row">
-          <button type="button" class="pill-btn active" onclick="filterProjects('all', this)">All (6)</button>
+          <button type="button" class="pill-btn active" onclick="filterProjects('all', this)">All (7)</button>
           <button type="button" class="pill-btn" onclick="filterProjects('ai', this)">AI &amp; LLMs</button>
           <button type="button" class="pill-btn" onclick="filterProjects('fullstack', this)">Full-Stack</button>
           <button type="button" class="pill-btn" onclick="filterProjects('realtime', this)">Real-Time / Security</button>
+        </div>
+
+        <div class="card proj-item" data-cat="fullstack realtime">
+          <div class="card-head">
+            <span class="card-title">SPURFRAME: 523-Tool Privacy Browser Studio</span>
+            <span class="card-date">12/2026</span>
+          </div>
+          <div class="card-tech">Next.js · TypeScript · Tailwind CSS · GSAP · PDF-lib · WebCrypto · FastAPI</div>
+          <ul>
+            <li>Statically exported Next.js creative toolbox shipping 523 image, PDF, CSV/JSON/SQL, dev, design, security, and audio/media tools running 100% in browser memory.</li>
+            <li>Paired with an optional local-only Python/FastAPI + yt-dlp + FFmpeg Link Studio companion for 480p-4K media inspection without public server proxying.</li>
+          </ul>
+          <a class="card-link" href="https://spurframe.umangraval.me/" target="_blank" rel="noopener">spurframe.umangraval.me</a>
         </div>
 
         <div class="card proj-item" data-cat="fullstack">
