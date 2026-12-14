@@ -65,6 +65,18 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
+    function syncLayerInert() {
+      if (!('inert' in HTMLElement.prototype)) return;
+      const scr = document.getElementById('start-screen');
+      const desktop = document.getElementById('os-desktop');
+      const flat = document.getElementById('flatlands-view');
+      const isBooted = Boolean(scr?.classList.contains('booted'));
+      const isFlatOpen = Boolean(flat?.classList.contains('open'));
+      if (scr) scr.inert = isBooted;
+      if (desktop) desktop.inert = !isBooted;
+      if (flat) flat.inert = !isFlatOpen;
+    }
+
     function bootOS() {
       const scr = document.getElementById('start-screen');
       if (!scr || scr.classList.contains('booted')) return;
@@ -72,8 +84,19 @@
       setTimeout(() => playTone(659.25, 0.07), 70);
       setTimeout(() => playTone(783.99, 0.12), 140);
       scr.classList.add('booted');
-      try { history.replaceState(null, '', '/page'); } catch (e) {}
+      if (typeof startParticlesController !== 'undefined') startParticlesController.stop();
+      syncLayerInert();
+      try {
+        if (window.location.pathname !== '/page') {
+          history.pushState(null, '', '/page');
+        }
+      } catch (e) {}
       setTimeout(() => catReact('♥', 1500), 400);
+    }
+
+    function bootAndOpen(winId) {
+      bootOS();
+      setTimeout(() => openWindow(winId), 120);
     }
 
     window.addEventListener('keydown', (e) => {
@@ -99,34 +122,69 @@
     // =========================================================================
     const flatlandsPages = {
       'page/now': `
-        <h2>now (Paderborn, Germany)</h2>
-        <p><em>Updated November 2026</em></p>
+        <h1>now (Paderborn, Germany)</h1>
+        <p><em>Updated December 2026</em></p>
         <p>I am currently studying for my <strong>M.Sc. in Informatik (Computer Science)</strong> at the <strong>University of Paderborn</strong>, focusing on Web Security, Software Engineering, and AI/ML.</p>
         <ul>
+          <li>Shipped <strong>SPURFRAME</strong>, a privacy-first browser studio with 523+ client-side tools across 12 disciplines plus a local Link Studio companion.</li>
           <li>Working on <strong>Arbeitslos</strong>, a job search and application tracker for Germany that runs a 12-hour automated snapshot pipeline on Supabase with PostgreSQL RLS.</li>
           <li>Improving <strong>NeuraNews</strong> (an AI news reader) and <strong>InvoiceGuard AI</strong> (Azure Document Intelligence paired with deterministic policy checks).</li>
           <li>Making late-night masala chai, hitting the gym, watching anime, and tinkering with this 8-bit room.</li>
         </ul>
       `,
       'page/about': `
-        <h2>about me</h2>
+        <h1>about me</h1>
         <div class="flat-about-hero">
           <figure class="flat-ascii-card">
-            <pre class="flat-ascii-art" role="img" aria-label="ASCII portrait of Umang Raval wearing glasses">    .-----------.
-   /  /////////  \\
-  |  |  _   _  |  |
-  |  | [o]-[o] |  |
-  |  |    ^    |  |
-  |   \\  '-'  /   |
-   \\   '-----'   /
-  .-'-----------'-.
- /   // umang //   \\
- '-----------------'</pre>
-            <figcaption class="flat-ascii-cap">umang.ascii · paderborn</figcaption>
+            <pre class="flat-ascii-art" role="img" aria-label="ASCII portrait of Umang Raval">    .                                                      .:+++++:     
+                                ..:.. ....                   .::::...   
+    .                   .:+:::+++++++++++:.:             .    ..::...   
+    ...              .:++++++++#########++++:..        .....         .  
+  .. .         ...:::+++++###############+++:::.                .   .   
+   ::         .::+++++++###################+++.                   : ... 
+    :.      ..++++++++++#####++############+::.                      . .
+    . :    .++++++++++++++++#########+#####++::                      .  
+    ...    +#++++++++++++++#############+#+++::.                        
+:    :    :##++++####+#+++++++++::+++:+###++++++:                   .   
+ #    :.. #++++++####+++:..             .:+++++++++:                .   
+  :   .. .:.    .:+++++:.            .      :++++++++.              :   
+  #                ::++:            +%#+     .::::::+:.             :   
+  #                  .:                    .:..  .....              .   
+:    .               :.                              .              .   
+                    +++                        .:::+++:                 
+                   ++##:                  :::++++++++++.      :+##+##   
+    +             +###+#+                 ++++++++++++++    ..:...   %  
+  + .:          .++###++++               +########+++++:   ....:##:. :@ 
+  %  .          ++#####++++            .+############+++.  :   :##+:+:% 
+  %            .:++++::+###+    .....:+#############+++::  +: . +##+++@ 
+  %    .      .           :: .+:+##################+++++:::#+:##++#++%  
+  %    ##+++::.       ++:   ++#++++##############+++++:++:++:#%#++++#   
+  %    ###+:.      .. ::.::+++################+#+++++++++:+:+###+:++.   
+  %    +++:..::.. ... .::.::::::+++##########+#+++++++++::+:+##+:+:     
+  %    .++:::.. ..:::.:::++++:::+::++########+++++++++++::.######.  .   
+  %     +++:   ..          .::  .:::++##+++:+++++++++++:.. +####+   .   
+  #     +++..    .:++:++++::.      ::+##++++++++++++++::                
+        :++     ::.::..:::+++++++:..++#++++++++++++++:.     .           
+        .+:. .::.        ..:++++++++:++++++++++++++::..  ::::           
+         ++. :::.       .:+++++::::::::::+++:+++::::.   .:+++           
+         .+   ...:.:+++++++++++:::+:::::::::+:.:..     .:++++           
+          ::  .::.::++:+++++++:+++:+:: :...:...       .::++++           
+           .+:   .:+:. .:::...+:+::.:.               .::++##+           
+             ::    :::  ...   .:.                   ::::+++#+++:.       
+            .. .                                  ...:::+++#+:  .:++:   
+         :+                                      ...:::+++##++      +#  
+       :#:        +.                             ::::+++++##+#       :  
+      +#:        .++:                   ..::....:+:++:++#+#+++.         
+     +#+.        :+::.                .:..:.::..+:++:++++++++++      .  
+                 :++:.:             . .......::::++++#+#++++++::     :  
+                  ++:...             . ...::++++++####+#+++++++:    .+  
+         .         :+:..              .:::++++++++####++++++++:.   .++  
+         :           .:.....   .    ..::++++++++####+++++++++:.    +:+  </pre>
           </figure>
           <div class="flat-about-intro">
             <p>Hi, I'm <strong>Umang Arvindbhai Raval</strong>, a software engineer and M.Sc. Computer Science student at the University of Paderborn, originally from Gujarat, India.</p>
             <p>I enjoy building dependable backend services, full-stack web apps, and practical AI pipelines. I care about clean database design, solid web security, and deterministic validation rather than quick wrappers.</p>
+            <p><a class="cv-download-btn" href="/Umang-Raval-CV.pdf" target="_blank" rel="noopener" download="Umang-Raval-CV.pdf">Download CV (PDF)</a></p>
           </div>
         </div>
         <h2>experience &amp; education</h2>
@@ -139,36 +197,37 @@
         <p>English (C1 Professional) · German (B1) · Hindi (Native) · Gujarati (Native)</p>
       `,
       'page/uses': `
-        <h2>uses: my dev stack &amp; tools</h2>
+        <h1>uses: my dev stack &amp; tools</h1>
         <p>Here is what I reach for when building backend services, full-stack platforms, and AI pipelines:</p>
         <ul>
           <li><strong>Languages:</strong> TypeScript, JavaScript, Python, Java, C, C++, SQL</li>
           <li><strong>Backend &amp; APIs:</strong> Node.js, Express.js, FastAPI, REST APIs, RBAC, JWT, HTTP-only Cookies</li>
-          <li><strong>Frontend:</strong> React.js, Next.js, HTML5, CSS3</li>
-          <li><strong>Databases:</strong> PostgreSQL, Supabase (with Row-Level Security), MongoDB, MySQL</li>
+          <li><strong>Frontend:</strong> React.js, Next.js, HTML5, CSS3, HTML5 Canvas, IndexedDB</li>
+          <li><strong>Databases:</strong> PostgreSQL, Supabase (with Row-Level Security), MongoDB, MySQL, Data Modeling</li>
           <li><strong>AI &amp; Document Pipelines:</strong> Azure AI Document Intelligence, Azure OpenAI, OpenAI API, structured JSON extraction &amp; prompt engineering</li>
-          <li><strong>Real-Time &amp; Security:</strong> WebRTC, Socket.io, HTTPS/TLS, XSS/CSRF mitigation, Burp Suite</li>
+          <li><strong>Real-Time &amp; Security:</strong> WebRTC, Socket.io, HTTPS/TLS, XSS/CSRF mitigation, Input Validation, Burp Suite</li>
           <li><strong>Environment &amp; Ops:</strong> Linux, Bash, Docker, Git, GitHub Actions, Azure Container Apps</li>
         </ul>
       `,
       'page/links': `
-        <h2>links &amp; projects</h2>
+        <h1>links &amp; projects</h1>
         <p>Places you can find me around the web and live builds you can explore:</p>
         <ul class="flat-links-grid">
+          <li><strong>Curriculum Vitae (PDF)</strong><br><a href="/Umang-Raval-CV.pdf" target="_blank" rel="noopener">Umang-Raval-CV.pdf</a></li>
           <li><strong>GitHub</strong><br><a href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github.com/DepresseDeeZ</a></li>
           <li><strong>LinkedIn</strong><br><a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></li>
           <li><strong>Email</strong><br><a href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a></li>
           <li><strong>SPURFRAME (Live)</strong><br><a href="https://spurframe.umangraval.me/" target="_blank" rel="noopener">spurframe.umangraval.me</a></li>
           <li><strong>Arbeitslos (Live)</strong><br><a href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a></li>
-          <li><strong>NeuraNews (Live)</strong><br><a href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a></li>
-          <li><strong>InvoiceGuard AI (Live)</strong><br><a href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a></li>
-          <li><strong>ResuScan (Live)</strong><br><a href="https://resuscan-nine.vercel.app/" target="_blank" rel="noopener">resuscan-nine.vercel.app</a></li>
-          <li><strong>VirtuConnect (Live)</strong><br><a href="https://virtu-connect-ivory.vercel.app/" target="_blank" rel="noopener">virtu-connect-ivory.vercel.app</a></li>
-          <li><strong>Estate Hub (Live)</strong><br><a href="https://real-estate-omega-five-23.vercel.app/" target="_blank" rel="noopener">real-estate-omega-five-23.vercel.app</a></li>
+          <li><strong>InvoiceGuard AI (Live)</strong><br><a href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a> · <a href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">GitHub</a></li>
+          <li><strong>NeuraNews (Live)</strong><br><a href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a> · <a href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">GitHub</a></li>
+          <li><strong>ResuScan (Live)</strong><br><a href="https://resuscan-nine.vercel.app/" target="_blank" rel="noopener">resuscan-nine.vercel.app</a> · <a href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">GitHub</a></li>
+          <li><strong>VirtuConnect (Live)</strong><br><a href="https://virtu-connect-ivory.vercel.app/" target="_blank" rel="noopener">virtu-connect-ivory.vercel.app</a> · <a href="https://github.com/DepresseDeeZ/VirtuConnect" target="_blank" rel="noopener">GitHub</a></li>
+          <li><strong>Estate Hub (Live)</strong><br><a href="https://real-estate-omega-five-23.vercel.app/" target="_blank" rel="noopener">real-estate-omega-five-23.vercel.app</a> · <a href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       `,
       'page/404': `
-        <h2>🎋 hidden bamboo grove (404)</h2>
+        <h1>🎋 hidden bamboo grove (404)</h1>
         <p>You wandered off the lantern-lit trail into a quiet spirit grove. Nothing is broken here, just a peaceful side quest in Paderborn.</p>
         <p><a href="/page" onclick="navigateRoute('page', event)">← warp back to umang's room (/page)</a></p>
       `
@@ -202,22 +261,25 @@
       if (route === 'home') {
         flat?.classList.remove('open');
         scr?.classList.remove('booted');
+        syncLayerInert();
+        if (typeof startParticlesController !== 'undefined') startParticlesController.start();
         return;
       }
 
       if (route === 'page') {
         scr?.classList.add('booted');
         flat?.classList.remove('open');
+        syncLayerInert();
+        if (typeof startParticlesController !== 'undefined') startParticlesController.stop();
         showToast('Entered Quest Room (/page)');
         return;
       }
 
-      const html = flatlandsPages[route] || flatlandsPages['page/404'];
+      const html = Object.hasOwn(flatlandsPages, route) ? flatlandsPages[route] : flatlandsPages['page/404'];
       scr?.classList.add('booted');
+      if (typeof startParticlesController !== 'undefined') startParticlesController.stop();
       const contentEl = document.getElementById('flat-content');
-      const pathEl = document.getElementById('flat-route-path');
       if (contentEl) contentEl.innerHTML = html;
-      if (pathEl) pathEl.textContent = `route: ${route}`;
       document.querySelectorAll('.flat-nav a').forEach(a => {
         a.classList.toggle('active', a.dataset.route === route);
       });
@@ -225,10 +287,15 @@
         flat.classList.add('open');
         flat.scrollTop = 0;
       }
+      syncLayerInert();
     }
 
     function routeFromPath(pathname) {
-      return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, '') || 'home';
+      try {
+        return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, '') || 'home';
+      } catch (e) {
+        return 'page/404';
+      }
     }
 
     function syncRouteFromPath() {
@@ -242,8 +309,11 @@
 
     function navigateRoute(route, e) {
       if (e) e.preventDefault();
+      const targetPath = route === 'home' ? '/' : `/${route}`;
       try {
-        history.replaceState(null, '', route === 'home' ? '/' : `/${route}`);
+        if (window.location.pathname !== targetPath) {
+          history.pushState(null, '', targetPath);
+        }
       } catch (err) {}
       closeSitemap();
       closeIsoPops();
@@ -252,7 +322,6 @@
     }
 
     window.addEventListener('popstate', syncRouteFromPath);
-    syncRouteFromPath();
 
     // =========================================================================
     // 3. ISOMETRIC SKEWED QUICK-LOOK POPUPS (elle's room style)
@@ -305,12 +374,12 @@
     setInterval(updateGermanClock, 1000);
     updateGermanClock();
 
-    const moods = ['shipping', 'caffeinated', 'debugging', 'studying', 'vibing'];
+    const moods = ['building', 'shipping', 'debugging', 'researching', 'caffeinated'];
     let moodIdx = 0;
     function cycleMood() {
       moodIdx = (moodIdx + 1) % moods.length;
       const chip = document.getElementById('mood-chip');
-      if (chip) chip.textContent = `mood: ${moods[moodIdx]}`;
+      if (chip) chip.textContent = `status: ${moods[moodIdx]}`;
       playTone(620, 0.04);
       catReact('!', 900);
     }
@@ -318,11 +387,13 @@
     // =========================================================================
     // 5. DRAGGABLE WINDOWS MANAGER
     // =========================================================================
-    let topZ = 110;
+    let topZ = 300;
+    let lastWindowTrigger = null;
     function openWindow(id) {
       closeIsoPops();
       const win = document.getElementById(id);
       if (!win) return;
+      lastWindowTrigger = document.activeElement;
       win.classList.remove('dragged');
       win.style.left = '';
       win.style.top = '';
@@ -344,6 +415,10 @@
       win.style.left = '';
       win.style.top = '';
       playTone(392.0, 0.04);
+      if (lastWindowTrigger && typeof lastWindowTrigger.focus === 'function') {
+        lastWindowTrigger.focus();
+      }
+      lastWindowTrigger = null;
     }
 
     function toggleExpand(id) {
@@ -502,7 +577,7 @@
     let ax = 196, ay = 224, tx = 196, ty = 224, facingLeft = false;
 
     function equipOutfit(key, silent = false) {
-      const cfg = outfitConfigs[key];
+      const cfg = Object.hasOwn(outfitConfigs, key) ? outfitConfigs[key] : null;
       if (!cfg || !avatarEl) return;
       avatarEl.innerHTML = cfg.svg;
       document.querySelectorAll('.outfit-card, .sprue-slot').forEach(c =>
@@ -522,6 +597,12 @@
       return Math.abs(px - cx) / rx + Math.abs(py - cy) / ry <= 1;
     }
 
+    function startWalkLoop() {
+      if (walkFrame === null && !document.hidden) {
+        walkFrame = requestAnimationFrame(walkLoop);
+      }
+    }
+
     document.getElementById('walk-zone')?.addEventListener('click', (e) => {
       if (document.body.classList.contains('sleeping')) {
         showToast('💤 shh... umang is asleep! flip the wall switch to wake up');
@@ -534,6 +615,15 @@
       if (inDiamond(rx, ry)) {
         tx = rx - 24;
         ty = ry - 54;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          ax = tx;
+          ay = ty;
+          facingLeft = tx < ax;
+          avatarEl.style.left = ax + 'px';
+          avatarEl.style.top = ay + 'px';
+        } else {
+          startWalkLoop();
+        }
         playTone(440, 0.03, 'sine', 0.03);
       }
     });
@@ -541,7 +631,11 @@
     const keys = {};
     window.addEventListener('keydown', (e) => {
       if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-      keys[e.key.toLowerCase()] = true;
+      const k = e.key.toLowerCase();
+      keys[k] = true;
+      if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 'd', 'w', 's'].includes(k)) {
+        startWalkLoop();
+      }
     });
     window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
@@ -549,6 +643,7 @@
     function walkLoop() {
       walkFrame = null;
       if (document.hidden) return;
+      let keepWalking = false;
       if (!document.body.classList.contains('sleeping')) {
         let kx = 0, ky = 0;
         if (keys['arrowleft'] || keys['a']) kx -= 2.4;
@@ -565,6 +660,7 @@
           if (kx < 0) facingLeft = true;
           if (kx > 0) facingLeft = false;
           avatarEl.classList.add('walking');
+          keepWalking = true;
         } else {
           const dx = tx - ax, dy = ty - ay;
           const dist = Math.hypot(dx, dy);
@@ -574,6 +670,7 @@
             if (dx < -1) facingLeft = true;
             if (dx > 1) facingLeft = false;
             avatarEl.classList.add('walking');
+            keepWalking = true;
           } else {
             avatarEl.classList.remove('walking');
           }
@@ -582,20 +679,19 @@
         avatarEl.style.top = ay + 'px';
         avatarEl.style.transform = facingLeft ? 'scaleX(-1)' : 'scaleX(1)';
       }
-      walkFrame = requestAnimationFrame(walkLoop);
+      if (keepWalking) {
+        walkFrame = requestAnimationFrame(walkLoop);
+      }
     }
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         if (walkFrame !== null) cancelAnimationFrame(walkFrame);
         walkFrame = null;
-      } else if (walkFrame === null) {
-        walkFrame = requestAnimationFrame(walkLoop);
+      } else if (Math.hypot(tx - ax, ty - ay) > 2) {
+        startWalkLoop();
       }
     });
-    if (!document.hidden) {
-      walkFrame = requestAnimationFrame(walkLoop);
-    }
 
     // =========================================================================
     // 7. INTERACTIVE PIXEL GRASS
@@ -659,7 +755,7 @@
       },
       {
         subject: "[04] SECRET NIGHT MODE",
-        text: "Fun fact: after midnight in your local time, Umang automatically heads to bed with a wake-up countdown. Flip the glowing wall switch whenever you want to wake him up."
+        text: "Fun fact: after midnight in Paderborn (CET/CEST), Umang automatically heads to bed with a wake-up countdown. Flip the glowing wall switch whenever you want to wake him up."
       }
     ];
 
@@ -734,14 +830,17 @@
       }
     }
 
+    let lastCatTrigger = null;
     function openCatIntro() {
       closeIsoPops();
       const box = document.getElementById('rpg-inbox');
       if (!box) return;
+      lastCatTrigger = document.activeElement;
       box.classList.add('show');
       playTone(659.25, 0.06);
       catReact('♥', 1500);
       renderInboxMessage(0);
+      setTimeout(() => box.querySelector('.rpg-tab.active')?.focus(), 60);
     }
 
     function nextInboxMsg() {
@@ -759,7 +858,13 @@
     function closeCatIntro() {
       clearInterval(typeTimer);
       isTyping = false;
-      document.getElementById('rpg-inbox')?.classList.remove('show');
+      const box = document.getElementById('rpg-inbox');
+      if (!box?.classList.contains('show')) return;
+      box.classList.remove('show');
+      if (lastCatTrigger && typeof lastCatTrigger.focus === 'function') {
+        lastCatTrigger.focus();
+      }
+      lastCatTrigger = null;
     }
 
     window.addEventListener('mousemove', (e) => {
@@ -781,6 +886,7 @@
     // =========================================================================
     function toggleHud() {
       const on = document.body.classList.toggle('hud-active');
+      document.getElementById('hud-toggle')?.setAttribute('aria-pressed', String(on));
       playTone(on ? 783.99 : 440, 0.05);
       catReact(on ? '★' : '?', 1000);
       showToast(on ? '✨ showing all room labels' : 'labels hidden');
@@ -850,15 +956,25 @@
 
     function applyNightMode(isNight, silent = false, isSleeping = false) {
       const wasNight = document.body.classList.contains('night-mode');
+      document.documentElement.classList.toggle('night-mode', isNight);
       document.body.classList.toggle('night-mode', isNight);
       document.body.classList.toggle('sleeping', isSleeping);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        const onStartScreen = !document.getElementById('start-screen')?.classList.contains('booted');
+        themeMeta.setAttribute('content', onStartScreen ? '#0d0e11' : (isNight ? '#101115' : '#f5f2ec'));
+      }
       const themeToggle = document.getElementById('theme-toggle');
       if (themeToggle) {
         themeToggle.setAttribute('aria-pressed', String(isNight));
         themeToggle.title = isNight ? 'Turn light mode on' : 'Turn dark mode on';
       }
       const floor = document.getElementById('svg-floor');
-      if (floor) floor.setAttribute('fill', isNight ? '#3c344a' : '#faeef2');
+      if (floor) floor.setAttribute('fill', isNight ? '#1e2129' : '#fcfaf6');
+      const floorLeft = document.getElementById('svg-floor-left');
+      if (floorLeft) floorLeft.setAttribute('fill', isNight ? '#303440' : '#ddd5c7');
+      const floorRight = document.getElementById('svg-floor-right');
+      if (floorRight) floorRight.setAttribute('fill', isNight ? '#252833' : '#c5bcb0');
       const emote = document.getElementById('cat-emote');
       if (emote && !emote.classList.contains('alert')) {
         emote.textContent = isSleeping ? 'zZ' : isNight ? '☾' : '?';
@@ -964,7 +1080,10 @@
       const cmd = raw.toLowerCase();
 
       if (cmd === 'help') {
-        appendTerm('commands: whoami | projects | skills | experience | education | contact | night | armory | codex | clear');
+        appendTerm('commands: whoami | cv | projects | skills | experience | education | contact | night | armory | codex | clear');
+      } else if (cmd === 'cv' || cmd === 'resume') {
+        appendTerm('opening /Umang-Raval-CV.pdf — M.Sc. CS @ Uni Paderborn | Backend, Full-Stack & AI | EN C1 / DE B1', 'term-acc');
+        window.open('/Umang-Raval-CV.pdf', '_blank', 'noopener');
       } else if (cmd === 'armory' || cmd === 'v3') {
         appendTerm('warping to Realm I: Armory 3D (/v3/)...', 'term-acc');
         window.location.href = '/v3/';
@@ -972,9 +1091,9 @@
         appendTerm('warping to Realm III: Lore Codex (/v5/)...', 'term-acc');
         window.location.href = '/v5/';
       } else if (cmd === 'whoami') {
-        appendTerm('Umang Arvindbhai Raval | M.Sc. Computer Science at University of Paderborn. Full-stack & AI engineer (TypeScript, Node.js, Python, FastAPI, PostgreSQL, Azure OpenAI).');
+        appendTerm('Umang Arvindbhai Raval | Software Engineer & AI Developer | M.Sc. Computer Science, University of Paderborn.');
       } else if (cmd === 'projects') {
-        appendTerm('1. SPURFRAME (Next.js/WebCrypto/523 Tools)\n2. Arbeitslos (Next.js/Supabase)\n3. NeuraNews (FastAPI/React/OpenAI)\n4. InvoiceGuard AI (Azure DI/FastAPI/React)\n5. ResuScan (LLM JSON Pipeline)\n6. VirtuConnect (WebRTC/Socket.io)\n7. Estate Hub (MERN/JWT)');
+        appendTerm('1. SPURFRAME (Next.js/WebCrypto/523+ Tools)\n2. Arbeitslos (Next.js/Supabase RLS)\n3. InvoiceGuard AI (Azure DI/FastAPI/React)\n4. NeuraNews (TypeScript/React/Node.js)\n5. ResuScan (LLM JSON Pipeline)\n6. VirtuConnect (WebRTC/Socket.io)\n7. Estate Hub (MERN/JWT)');
       } else if (cmd === 'skills') {
         appendTerm('Langs: TS, JS, Python, Java, C/C++, SQL | Stack: Node.js, FastAPI, React, Next.js, PostgreSQL, MongoDB, Docker, Linux, Web Security, Azure OpenAI.');
       } else if (cmd === 'experience') {
@@ -1044,12 +1163,170 @@
       showToast('note added to guestbook');
     }
 
+    // =========================================================================
+    // 10. HOMEPAGE-ONLY INTERACTIVE MOUSE PARTICLE FIELD
+    // =========================================================================
+    const startParticlesController = (() => {
+      const canvas = document.getElementById('start-particles');
+      const screen = document.getElementById('start-screen');
+      if (!canvas || !screen) return { start() {}, stop() {} };
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return { start() {}, stop() {} };
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let rafId = null;
+      let particles = [];
+      const mouse = { x: -9999, y: -9999, active: false };
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function initParticles() {
+        const count = Math.min(62, Math.max(28, Math.round((width * height) / 22000)));
+        particles = Array.from({ length: count }, () => {
+          const isGold = Math.random() < 0.34;
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.32,
+            vy: (Math.random() - 0.5) * 0.32,
+            r: 1 + Math.random() * 1.8,
+            gold: isGold,
+            alpha: 0.25 + Math.random() * 0.45
+          };
+        });
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = screen.clientWidth || window.innerWidth;
+        height = screen.clientHeight || window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initParticles();
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        if (mouse.active) {
+          const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 200);
+          glow.addColorStop(0, 'rgba(229, 169, 60, 0.14)');
+          glow.addColorStop(0.55, 'rgba(245, 243, 239, 0.04)');
+          glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (!reducedMotion) {
+            if (mouse.active) {
+              const dx = p.x - mouse.x;
+              const dy = p.y - mouse.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist > 4 && dist < 135) {
+                const force = (135 - dist) / 135;
+                p.vx += (dx / dist) * force * 0.09;
+                p.vy += (dy / dist) * force * 0.09;
+              }
+            }
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+            if (p.y < -10) p.y = height + 10;
+            if (p.y > height + 10) p.y = -10;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(229, 169, 60, ${p.alpha})`
+            : `rgba(245, 243, 239, ${p.alpha * 0.72})`;
+          ctx.fill();
+
+          if (mouse.active) {
+            const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (md < 140) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(229, 169, 60, ${(1 - md / 140) * 0.24})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function loop() {
+        rafId = null;
+        if (document.hidden || screen.classList.contains('booted')) return;
+        drawFrame();
+        if (!reducedMotion) {
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function start() {
+        if (screen.classList.contains('booted')) return;
+        if (!width || !height) resize();
+        drawFrame();
+        if (!reducedMotion && rafId === null && !document.hidden) {
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function stop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      screen.addEventListener('mousemove', (e) => {
+        const rect = screen.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+        if (reducedMotion) drawFrame();
+      });
+
+      screen.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!screen.classList.contains('booted')) {
+          resize();
+          if (reducedMotion) drawFrame();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else if (!screen.classList.contains('booted')) start();
+      });
+
+      resize();
+      return { start, stop };
+    })();
+
     (() => {
       syncClockNightMode();
       renderGuestbook();
+      syncRouteFromPath();
+      syncLayerInert();
+      if (!document.getElementById('start-screen')?.classList.contains('booted')) {
+        startParticlesController.start();
+      }
       try {
         const savedKey = localStorage.getItem('umang_outfit_key');
-        if (savedKey && outfitConfigs[savedKey]) {
+        if (savedKey && Object.hasOwn(outfitConfigs, savedKey)) {
           equipOutfit(savedKey, true);
         }
       } catch (e) {}

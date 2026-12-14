@@ -3,117 +3,26 @@
   <!-- =========================================================================
        1. START SCREEN
        ========================================================================= -->
-  <div id="start-screen" role="dialog" aria-label="Start Screen">
+  <div id="start-screen" role="dialog" aria-modal="true" aria-label="Start Screen">
+    <canvas id="start-particles" aria-hidden="true"></canvas>
     <div class="logo-lockup">
-      <div class="logo-lqip-frame" id="logo-frame">
-        <picture>
-          <source
-            type="image/webp"
-            srcset="/umang-homepage-560.webp 560w, /umang-homepage-1120.webp 1120w"
-            sizes="(max-width: 608px) 92vw, 560px"
-          />
-          <img
-            src="/umang-homepage.png"
-            alt="umang's HOMEPAGE"
-            class="logo-full-img"
-            width="1120"
-            height="373"
-            decoding="async"
-            fetchpriority="high"
-            data-lqip="logo-frame"
-            data-fallback="logo-fallback"
-          />
-        </picture>
-      </div>
-
-      <div id="logo-fallback" aria-label="umang's HOMEPAGE">
+      <div class="logo-text-lockup" aria-label="umang's HOMEPAGE">
         <svg class="logo-star-tr" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <polygon points="8,1 10,6 15,6 11,9 12,15 8,11 4,15 5,9 1,6 6,6" fill="#ffffff"/>
+          <polygon points="8,1 10,6 15,6 11,9 12,15 8,11 4,15 5,9 1,6 6,6" fill="#e5a93c"/>
         </svg>
-
-        <div class="logo-umang-wrap">
-          <svg id="umang-pixel-svg" viewBox="0 0 92 32" shape-rendering="crispEdges" aria-label="umang's">
-            <defs>
-              <filter id="umang-px-outline" x="-12%" y="-18%" width="124%" height="145%">
-                <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="whiteBorder"/>
-                <feFlood flood-color="#ffffff" result="whiteColor"/>
-                <feComposite in="whiteColor" in2="whiteBorder" operator="in" result="whiteOutline"/>
-                <feMorphology in="whiteBorder" operator="dilate" radius="1" result="plumBorder"/>
-                <feFlood flood-color="#6b557a" result="plumColor"/>
-                <feComposite in="plumColor" in2="plumBorder" operator="in" result="plumOutline"/>
-                <feOffset in="plumOutline" dx="0" dy="1.8" result="dropShadow"/>
-                <feMerge>
-                  <feMergeNode in="dropShadow"/>
-                  <feMergeNode in="plumOutline"/>
-                  <feMergeNode in="whiteOutline"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <g filter="url(#umang-px-outline)">
-              <g fill="#f6c4d2" transform="translate(0,3) rotate(-6 9 14)">
-                <rect x="4" y="8" width="4" height="11"/>
-                <rect x="11" y="8" width="4" height="12"/>
-                <rect x="5" y="17" width="9" height="3"/>
-              </g>
-              <g fill="#c7f0ea" transform="translate(0,1) rotate(-3 24 14)">
-                <rect x="18" y="8" width="13" height="3"/>
-                <rect x="17" y="9" width="4" height="11"/>
-                <rect x="23" y="9" width="3" height="11"/>
-                <rect x="28" y="9" width="4" height="11"/>
-              </g>
-              <g fill="#dbc7f5">
-                <rect x="35" y="8" width="9" height="3"/>
-                <rect x="41" y="9" width="4" height="11"/>
-                <rect x="35" y="13" width="7" height="2"/>
-                <rect x="34" y="14" width="3" height="5"/>
-                <rect x="35" y="18" width="9" height="2"/>
-              </g>
-              <g fill="#f6c4d2">
-                <rect x="47" y="8" width="4" height="12"/>
-                <rect x="48" y="8" width="9" height="3"/>
-                <rect x="54" y="9" width="4" height="11"/>
-              </g>
-              <g fill="#c7f0ea" transform="translate(0,1) rotate(3 65 16)">
-                <rect x="61" y="8" width="9" height="3"/>
-                <rect x="60" y="9" width="4" height="9"/>
-                <rect x="67" y="9" width="4" height="15"/>
-                <rect x="61" y="16" width="7" height="3"/>
-                <rect x="61" y="22" width="9" height="3"/>
-                <rect x="60" y="21" width="3" height="3"/>
-              </g>
-              <g fill="#f6c4d2">
-                <rect x="73" y="3" width="4" height="3"/>
-                <rect x="74" y="6" width="3" height="3"/>
-              </g>
-              <g fill="#dbc7f5" transform="translate(0,3) rotate(6 82 14)">
-                <rect x="78" y="8" width="8" height="3"/>
-                <rect x="77" y="9" width="4" height="5"/>
-                <rect x="78" y="13" width="8" height="3"/>
-                <rect x="83" y="14" width="4" height="5"/>
-                <rect x="77" y="17" width="9" height="3"/>
-              </g>
-              <g fill="#ffffff">
-                <rect x="5" y="12" width="1" height="3"/>
-                <rect x="18" y="10" width="1" height="2"/>
-                <rect x="24" y="10" width="1" height="1"/>
-                <rect x="36" y="9" width="2" height="1"/>
-                <rect x="35" y="15" width="1" height="2"/>
-                <rect x="48" y="9" width="1" height="3"/>
-                <rect x="61" y="11" width="1" height="3"/>
-                <rect x="62" y="24" width="2" height="1"/>
-                <rect x="74" y="4" width="1" height="1"/>
-                <rect x="78" y="12" width="2" height="1"/>
-              </g>
-            </g>
-          </svg>
+        <div class="logo-script" aria-hidden="true">
+          <span class="ls-1">u</span><span class="ls-2">m</span><span class="ls-3">a</span><span class="ls-4">n</span><span class="ls-5">g</span><span class="ls-6">'</span><span class="ls-7">s</span>
         </div>
-
-        <div class="logo-block">Homepage</div>
+        <div class="logo-block" aria-hidden="true">HOMEPAGE</div>
         <svg class="logo-star-bl" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <polygon points="8,1 10,6 15,6 11,9 12,15 8,11 4,15 5,9 1,6 6,6" fill="#ffffff"/>
+          <polygon points="8,1 10,6 15,6 11,9 12,15 8,11 4,15 5,9 1,6 6,6" fill="#f5f3ef"/>
         </svg>
       </div>
+    </div>
+
+    <div class="start-intro">
+      <h1 class="start-headline">Software Engineer &amp; AI Developer</h1>
+      <p class="start-subline">Umang Raval · M.Sc. Computer Science, University of Paderborn</p>
     </div>
 
     <div class="start-center">
@@ -122,9 +31,10 @@
         <span>ENTER QUEST ROOM</span>
       </button>
 
-      <div class="start-versions" aria-label="Switch portfolio realms">
-        <a class="start-ver-btn" href="/v3/">Realm I · Armory 3D</a>
-        <a class="start-ver-btn" href="/v5/">Realm III · Lore Codex</a>
+      <div class="start-quick-links" aria-label="Quick shortcuts">
+        <button type="button" class="start-pill" onclick="bootAndOpen('win-projects')">Projects (7)</button>
+        <a class="start-pill start-pill--cv" href="/Umang-Raval-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="start-pill" href="/page/about" onclick="navigateRoute('page/about', event)">Quick Read</a>
       </div>
 
       <div class="start-sprite-wrap">
@@ -152,7 +62,11 @@
     </div>
 
     <div class="start-footer">
-      <a href="mailto:umangaraval@gmail.com">HI! UMANGARAVAL@GMAIL.COM</a>
+      <a href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a>
+      <span class="start-sep" aria-hidden="true">·</span>
+      <a href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github</a>
+      <span class="start-sep" aria-hidden="true">·</span>
+      <a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">linkedin</a>
     </div>
   </div>
 
@@ -170,6 +84,18 @@
       <span class="px-star" style="bottom:28%; left:14%; animation-delay:1.5s;">★</span>
       <span class="px-star" style="bottom:22%; right:16%; animation-delay:0.9s;">✦</span>
     </div>
+
+    <button
+      id="hud-toggle"
+      class="hud-toggle"
+      type="button"
+      onclick="toggleHud()"
+      aria-pressed="false"
+      title="Show or hide all room object labels"
+    >
+      <span class="hud-dot" aria-hidden="true"></span>
+      <span>labels</span>
+    </button>
 
     <button
       id="theme-toggle"
@@ -196,9 +122,9 @@
         <!-- LEFT SKEWED WALL -->
         <div class="leftwall">
           <div class="wall-day-box">
-            <p><span class="htmltag">&lt;div </span><span class="att">class</span><span class="htmltag">=</span><span class="cls">"room"</span><span class="htmltag">&gt;</span></p>
-            <p><span class="htmltag">&lt;p&gt;</span>welcome to umang's corner of the web! building backend systems &amp; AI apps in paderborn ¯\_(ツ)_/¯<span class="htmltag">&lt;/p&gt;</span></p>
-            <p><span class="htmltag">&lt;p&gt;</span>click the floor to walk or poke around &lt;3<span class="htmltag">&lt;/p&gt;</span></p>
+            <p><span class="htmltag">&lt;section </span><span class="att">role</span><span class="htmltag">=</span><span class="cls">"studio"</span><span class="htmltag">&gt;</span></p>
+            <p><span class="htmltag">&lt;p&gt;</span>Umang Raval — building backend systems, full-stack web apps &amp; AI pipelines in Paderborn.<span class="htmltag">&lt;/p&gt;</span></p>
+            <p><span class="htmltag">&lt;p&gt;</span>Click the floor to walk or inspect any object.<span class="htmltag">&lt;/p&gt;</span></p>
           </div>
           <div class="wall-night-box">
             <p>&lt;p&gt;it's <span id="night-de-time">00:00</span> in paderborn,&lt;/p&gt;</p>
@@ -212,13 +138,13 @@
         <div class="rightwall">
           <div class="wall-status">
             <span id="de-clock" title="Live German Time (Europe/Berlin)">00:00 CET</span>
-            <button class="wall-chip" onclick="cycleMood()" id="mood-chip" title="click to change mood">mood: shipping</button>
+            <button class="wall-chip" onclick="cycleMood()" id="mood-chip" title="click to change status">status: building</button>
           </div>
-          <div class="wall-banner">umang's homepage ฅ^•ﻌ•^ฅ</div>
+          <div class="wall-banner">Umang Raval · Studio</div>
           <p class="wall-dns">
             loc: paderborn, de<br>
             git: DepresseDeeZ<br>
-            $ curl umang.sh
+            $ ./umang.sh
           </p>
           <p class="wall-sleep-face">
             (⸝⸝ᴗ.ᴗ⸝⸝)<br>
@@ -231,15 +157,15 @@
         <div class="iso-floor-wrap" id="walk-zone" title="Click anywhere on the floor to walk!">
           <svg width="400" height="250" viewBox="0 0 400 250" shape-rendering="crispEdges">
             <polygon points="200,242 20,148 200,56 380,148" fill="rgba(47,42,53,0.12)" />
-            <polygon points="24,132 200,224 200,238 24,146" fill="#d3c0d1" />
-            <polygon points="376,132 200,224 200,238 376,146" fill="#b9a5ba" />
-            <polygon id="svg-floor" points="200,40 376,132 200,224 24,132" fill="#faeef2" stroke="#dcc9dc" stroke-width="2"/>
-            <line x1="112" y1="86" x2="288" y2="178" stroke="rgba(180,155,185,0.28)" stroke-width="1.5"/>
-            <line x1="288" y1="86" x2="112" y2="178" stroke="rgba(180,155,185,0.28)" stroke-width="1.5"/>
-            <line x1="68" y1="109" x2="244" y2="201" stroke="rgba(180,155,185,0.2)" stroke-width="1"/>
-            <line x1="156" y1="63" x2="332" y2="155" stroke="rgba(180,155,185,0.2)" stroke-width="1"/>
-            <line x1="244" y1="63" x2="68" y2="155" stroke="rgba(180,155,185,0.2)" stroke-width="1"/>
-            <line x1="332" y1="109" x2="156" y2="201" stroke="rgba(180,155,185,0.2)" stroke-width="1"/>
+            <polygon id="svg-floor-left" points="24,132 200,224 200,238 24,146" fill="#ddd5c7" />
+            <polygon id="svg-floor-right" points="376,132 200,224 200,238 376,146" fill="#c5bcb0" />
+            <polygon id="svg-floor" points="200,40 376,132 200,224 24,132" fill="#fcfaf6" stroke="#ded6c8" stroke-width="2"/>
+            <line x1="112" y1="86" x2="288" y2="178" stroke="rgba(120,112,100,0.22)" stroke-width="1.5"/>
+            <line x1="288" y1="86" x2="112" y2="178" stroke="rgba(120,112,100,0.22)" stroke-width="1.5"/>
+            <line x1="68" y1="109" x2="244" y2="201" stroke="rgba(120,112,100,0.15)" stroke-width="1"/>
+            <line x1="156" y1="63" x2="332" y2="155" stroke="rgba(120,112,100,0.15)" stroke-width="1"/>
+            <line x1="244" y1="63" x2="68" y2="155" stroke="rgba(120,112,100,0.15)" stroke-width="1"/>
+            <line x1="332" y1="109" x2="156" y2="201" stroke="rgba(120,112,100,0.15)" stroke-width="1"/>
             <polygon points="294,158 346,185 294,212 242,185" fill="#9a8b9e" />
             <polygon points="242,185 294,212 294,224 242,197" fill="#77687b" />
             <polygon points="346,185 294,212 294,224 346,197" fill="#635567" />
@@ -304,7 +230,7 @@
 
         <!-- SOLID 3D ISOMETRIC BED + NIGHTTIME SLEEPING UMANG (Opens Skewed CV Pad) -->
         <button id="obj-bed" type="button" class="room-obj" onclick="toggleIsoPop('pop-journey', 'l', event)" aria-label="Open Experience and Education">
-          <span class="obj-tip">journey.log (CV)</span>
+          <span class="obj-tip">cv &amp; journey</span>
           <svg width="106" height="84" viewBox="0 0 56 44" shape-rendering="crispEdges">
             <polygon points="28,40 4,28 28,16 52,28" fill="rgba(47,42,53,0.16)"/>
             <polygon points="28,4 48,14 48,24 28,14" fill="#8b6f5c"/>
@@ -491,18 +417,18 @@
         <div id="pop-browser" class="iso-pop" onclick="event.stopPropagation()">
           <div class="mini-bar">
             <button class="mini-green" onclick="closeIsoPops(); openWindow('win-projects')" title="Expand full projects window">⤢</button>
-            <div class="mini-url">https://umang.dev/projects</div>
+            <div class="mini-url">https://umangraval.me/projects</div>
           </div>
           <div class="mini-page">
-            <h4>*౨ৎ umang's builds ౨ৎ*</h4>
+            <h4>Selected Builds</h4>
             <ul>
-              <li><strong>SPURFRAME</strong>: 523-tool privacy-first browser studio</li>
-              <li><strong>Arbeitslos</strong>: Next.js + Supabase</li>
-              <li><strong>NeuraNews</strong>: AI news platform</li>
-              <li><strong>InvoiceGuard AI</strong>: Azure + FastAPI</li>
-              <li><strong>ResuScan</strong>: LLM document pipeline</li>
-              <li><strong>VirtuConnect</strong>: WebRTC P2P chat</li>
-              <li><strong>Estate Hub</strong>: MERN + JWT</li>
+              <li><strong>SPURFRAME</strong>: 523+ privacy-first browser tools</li>
+              <li><strong>Arbeitslos</strong>: Germany job platform (Supabase RLS)</li>
+              <li><strong>InvoiceGuard AI</strong>: Azure DI + FastAPI + React</li>
+              <li><strong>NeuraNews</strong>: AI-powered news intelligence</li>
+              <li><strong>ResuScan</strong>: LLM document extraction pipeline</li>
+              <li><strong>VirtuConnect</strong>: WebRTC encrypted P2P chat</li>
+              <li><strong>Estate Hub</strong>: Secure MERN + JWT platform</li>
             </ul>
             <button type="button" class="mini-expand-link" onclick="closeIsoPops(); openWindow('win-projects')">open full window</button>
           </div>
@@ -546,12 +472,14 @@
 
         <!-- 6. SKEWED CV NOTEPAD -->
         <div id="pop-journey" class="iso-pop" onclick="event.stopPropagation()">
-          <strong>journey.log</strong><br>
+          <strong>CV &amp; Journey</strong><br>
           • <strong>Myriad Solutionz</strong> (Intern, -60% manual ops)<br>
           • <strong>Uni Paderborn</strong> M.Sc. CS<br>
           • <strong>Ganpat Uni</strong> B.Tech (1.4)
-          <br>
-          <button type="button" class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-journey')">full CV</button>
+          <div class="pop-actions">
+            <button type="button" class="pop-zoom-btn" onclick="closeIsoPops(); openWindow('win-journey')">open cv</button>
+            <a class="pop-zoom-btn pop-zoom-btn--cv" href="/Umang-Raval-CV.pdf" target="_blank" rel="noopener">pdf</a>
+          </div>
         </div>
 
       </div>
@@ -581,94 +509,115 @@
 
         <div class="card proj-item" data-cat="fullstack realtime">
           <div class="card-head">
-            <span class="card-title">SPURFRAME: 523-Tool Privacy Browser Studio</span>
+            <span class="card-title">SPURFRAME — Privacy-First Creative Web Studio</span>
             <span class="card-date">12/2026</span>
           </div>
-          <div class="card-tech">Next.js · TypeScript · Tailwind CSS · GSAP · PDF-lib · WebCrypto · FastAPI</div>
+          <div class="card-tech">Next.js · TypeScript · Browser APIs · IndexedDB · HTML5 Canvas</div>
           <ul>
-            <li>Statically exported Next.js creative toolbox shipping 523 image, PDF, CSV/JSON/SQL, dev, design, security, and audio/media tools running 100% in browser memory.</li>
-            <li>Paired with an optional local-only Python/FastAPI + yt-dlp + FFmpeg Link Studio companion for 480p-4K media inspection without public server proxying.</li>
+            <li>Engineered a statically exported Next.js platform shipping <strong>523+ browser-based tools</strong> across 12 disciplines (image, PDF, developer, security, and media).</li>
+            <li>Built zero-upload file-processing workflows with <strong>HTML5 Canvas, Web APIs, and IndexedDB</strong> so user files remain strictly in local browser memory.</li>
+            <li>Integrated a separate local <strong>Link Studio</strong> companion architecture for multi-platform media processing up to 4K without public server proxying.</li>
           </ul>
-          <a class="card-link" href="https://spurframe.umangraval.me/" target="_blank" rel="noopener">spurframe.umangraval.me</a>
+          <div class="card-links">
+            <a class="card-link" href="https://spurframe.umangraval.me/" target="_blank" rel="noopener">Live Demo</a>
+          </div>
         </div>
 
         <div class="card proj-item" data-cat="fullstack">
           <div class="card-head">
-            <span class="card-title">Arbeitslos: Job Discovery &amp; Application Tracker</span>
+            <span class="card-title">Arbeitslos — Germany Job Discovery &amp; Application Tracker</span>
             <span class="card-date">11/2026</span>
           </div>
           <div class="card-tech">Next.js · TypeScript · Supabase · PostgreSQL · GitHub Actions</div>
           <ul>
-            <li>Responsive job-discovery platform helping people find employment opportunities in Germany with keyword, location, language, and visa filters.</li>
-            <li>Automated 12-hour scraper pipeline publishing validated, compressed snapshots to Supabase Storage with API caching and stale-data fallback.</li>
-            <li>Google sign-in via Supabase Auth with private saved jobs and application tracking protected by PostgreSQL Row-Level Security (RLS).</li>
+            <li>Built a responsive job-discovery platform tailored for Germany with keyword, location, category, employment-type, language, and visa-related filters.</li>
+            <li>Automated a <strong>12-hour GitHub Actions pipeline</strong> that validates scraped job feeds and publishes compressed snapshots to Supabase Storage.</li>
+            <li>Implemented Google sign-in via <strong>Supabase Auth</strong> with private saved jobs and application tracking protected by <strong>PostgreSQL Row-Level Security (RLS)</strong>.</li>
           </ul>
-          <a class="card-link" href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a>
+          <div class="card-links">
+            <a class="card-link" href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">Live Demo</a>
+          </div>
         </div>
 
         <div class="card proj-item" data-cat="ai fullstack">
           <div class="card-head">
-            <span class="card-title">NeuraNews: AI News Aggregation &amp; Reader</span>
+            <span class="card-title">InvoiceGuard AI — Automated Invoice &amp; Receipt Review</span>
             <span class="card-date">09/2026</span>
           </div>
-          <div class="card-tech">Python · FastAPI · React · TypeScript · OpenAI API · PostgreSQL</div>
+          <div class="card-tech">Azure Document Intelligence · Azure OpenAI · FastAPI · React</div>
           <ul>
-            <li>Aggregates OpenAI RSS, Anthropic feeds (Docling/HTML markdown), and YouTube transcripts with profile-driven ranking.</li>
-            <li>Interactive broadsheet web reader with search, reader drawer, bookmarks, digest preview, and profile studio.</li>
+            <li>Built a hybrid document-review workbench pairing <strong>Azure AI Document Intelligence</strong> and <strong>Azure OpenAI</strong> with deterministic business-rule validation.</li>
+            <li>Developed a <strong>FastAPI backend and React frontend</strong> supporting document upload, structured extraction, policy checks, and human-in-the-loop review.</li>
+            <li>Architected for deployment on <strong>Azure Container Apps</strong> so finance teams can approve, reject, or request supplier corrections deterministically.</li>
           </ul>
-          <a class="card-link" href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a>
+          <div class="card-links">
+            <a class="card-link" href="/invoiceguard/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="card-link" href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
 
         <div class="card proj-item" data-cat="ai fullstack">
           <div class="card-head">
-            <span class="card-title">InvoiceGuard AI: Automated Invoice &amp; Receipt Review</span>
+            <span class="card-title">NeuraNews — AI-Powered News Intelligence Platform</span>
             <span class="card-date">09/2026</span>
           </div>
-          <div class="card-tech">Azure Document Intelligence · Azure OpenAI · FastAPI · React · SQLite</div>
+          <div class="card-tech">TypeScript · React.js · Node.js · AI APIs</div>
           <ul>
-            <li>Hybrid document review system pairing Azure AI Document Intelligence and Azure OpenAI with deterministic EU VAT and total validation.</li>
-            <li>Split-screen React workbench with PDF/PNG preview, field provenance, GL catalog assignment, and correction email drafting.</li>
+            <li>Built an AI-assisted news aggregation and reader platform that processes incoming articles into structured, scannable summaries and insights.</li>
+            <li>Implemented a modular <strong>TypeScript/React frontend and Node.js backend</strong> with search, bookmarking, digest workflows, and clean service boundaries.</li>
           </ul>
-          <a class="card-link" href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a>
+          <div class="card-links">
+            <a class="card-link" href="/neuranews/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="card-link" href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
 
         <div class="card proj-item" data-cat="ai">
           <div class="card-head">
-            <span class="card-title">ResuScan: Structured LLM Document Pipeline</span>
+            <span class="card-title">ResuScan — LLM-Powered Document Processing Pipeline</span>
             <span class="card-date">10/2025</span>
           </div>
           <div class="card-tech">React.js · Node.js · TypeScript · OpenAI API</div>
           <ul>
-            <li>Asynchronous LLM pipeline extracting validated, structured JSON from unstructured documents using prompt engineering and backend schema checks.</li>
-            <li>Engineered reusable modular components with thorough functional testing and defect analysis.</li>
+            <li>Built an asynchronous LLM pipeline extracting validated, structured <strong>JSON</strong> from unstructured documents using prompt engineering and backend schema checks.</li>
+            <li>Engineered reusable, testable backend components with structured validation and defect analysis.</li>
           </ul>
-          <a class="card-link" href="https://resuscan-nine.vercel.app/" target="_blank" rel="noopener">resuscan-nine.vercel.app</a>
+          <div class="card-links">
+            <a class="card-link" href="https://resuscan-nine.vercel.app/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="card-link" href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
 
         <div class="card proj-item" data-cat="realtime">
           <div class="card-head">
-            <span class="card-title">VirtuConnect: Real-Time Secure Communication Platform</span>
+            <span class="card-title">VirtuConnect — Real-Time Secure Communication Platform</span>
             <span class="card-date">05/2025</span>
           </div>
           <div class="card-tech">Next.js · TypeScript · WebRTC · Socket.io · Node.js</div>
           <ul>
-            <li>Encrypted peer-to-peer collaboration platform built with WebRTC and Socket.io featuring resilient synchronization.</li>
+            <li>Built an encrypted peer-to-peer collaboration platform using <strong>WebRTC, Socket.io, TypeScript, and Node.js</strong> with resilient state synchronization.</li>
             <li>Analyzed and documented system behavior under packet loss and unstable network conditions.</li>
           </ul>
-          <a class="card-link" href="https://virtu-connect-ivory.vercel.app/" target="_blank" rel="noopener">virtu-connect-ivory.vercel.app</a>
+          <div class="card-links">
+            <a class="card-link" href="https://virtu-connect-ivory.vercel.app/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="card-link" href="https://github.com/DepresseDeeZ/VirtuConnect" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
 
         <div class="card proj-item" data-cat="fullstack realtime">
           <div class="card-head">
-            <span class="card-title">Estate Hub: Full-Stack Property Platform</span>
+            <span class="card-title">Estate Hub — Secure Full-Stack Property Platform</span>
             <span class="card-date">07/2024 - 09/2024</span>
           </div>
           <div class="card-tech">React.js · Node.js · Express.js · MongoDB · JWT · HTTP-only Cookies</div>
           <ul>
-            <li>Architected RESTful property management services with role-based authorization, JWT auth via HTTP-only cookies, and strict backend input validation.</li>
-            <li>Optimized MongoDB access patterns and queries to speed up backend responses.</li>
+            <li>Architected a full-stack property platform with RESTful APIs, role-based authorization, <strong>JWT auth via HTTP-only cookies</strong>, and strict input validation.</li>
+            <li>Designed and optimized MongoDB access patterns and queries for low-latency backend responses.</li>
           </ul>
-          <a class="card-link" href="https://real-estate-omega-five-23.vercel.app/" target="_blank" rel="noopener">real-estate-omega-five-23.vercel.app</a>
+          <div class="card-links">
+            <a class="card-link" href="https://real-estate-omega-five-23.vercel.app/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="card-link" href="https://github.com/DepresseDeeZ/realEstate" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
         <p id="proj-empty" class="empty-note" hidden>No projects match this filter yet.</p>
       </div>
@@ -682,9 +631,16 @@
           <button class="mac-dot min" onclick="closeWindow('win-journey')" aria-label="Minimize">−</button>
           <button class="mac-dot expand" onclick="toggleExpand('win-journey')" aria-label="Expand">+</button>
         </div>
-        <div class="win-title">journey.log (experience &amp; education)</div>
+        <div class="win-title">umang-raval-cv.pdf (experience &amp; education)</div>
       </div>
       <div class="win-body">
+        <div class="cv-banner">
+          <div class="cv-banner-info">
+            <strong>Umang Arvindbhai Raval</strong>
+            <span>Software Engineer &amp; AI Developer · M.Sc. Computer Science, Uni Paderborn · EN C1 · DE B1</span>
+          </div>
+          <a class="cv-download-btn" href="/Umang-Raval-CV.pdf" target="_blank" rel="noopener" download="Umang-Raval-CV.pdf">Download CV (PDF)</a>
+        </div>
         <div class="card">
           <div class="card-head">
             <span class="card-title">Web Developer Intern, Myriad Solutionz</span>
@@ -692,9 +648,9 @@
           </div>
           <div class="card-tech">Ahmedabad, India · 20-person Agile Engineering Team</div>
           <ul>
-            <li>Built and maintained backend features across <strong>two production systems</strong> (Stars HRMS payroll and Track &amp; Trace logistics) in 2-week Agile sprints.</li>
-            <li>Designed REST APIs, role-based access control (RBAC), and PostgreSQL schemas for employee and attendance records, <strong>cutting manual processing time by 60%</strong>.</li>
-            <li>Optimized SQL queries, resolved production defects, and contributed to Git workflows and code reviews.</li>
+            <li>Developed and maintained backend features across <strong>two production systems</strong> (Stars HRMS payroll and Track &amp; Trace logistics) in 2-week Agile sprints.</li>
+            <li>Designed REST APIs, role-based access control (RBAC), and PostgreSQL schemas for payroll and attendance records, <strong>reducing manual processing time by 60%</strong>.</li>
+            <li>Built backend features, resolved production defects, optimized SQL queries, and conducted root-cause debugging and peer code reviews.</li>
           </ul>
         </div>
 
@@ -740,11 +696,11 @@
           </div>
           <div class="skill-box">
             <h4>Frontend</h4>
-            <div class="tags"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div>
+            <div class="tags"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">HTML5 Canvas</span><span class="tag">IndexedDB</span></div>
           </div>
           <div class="skill-box">
             <h4>Databases</h4>
-            <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">Supabase</span><span class="tag">Query Optimization</span></div>
+            <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">Supabase</span><span class="tag">Data Modeling</span><span class="tag">Query Optimization</span></div>
           </div>
           <div class="skill-box">
             <h4>AI / ML</h4>
@@ -752,11 +708,11 @@
           </div>
           <div class="skill-box">
             <h4>Security &amp; Real-Time</h4>
-            <div class="tags"><span class="tag">Web Security</span><span class="tag">HTTPS/TLS</span><span class="tag">HTTP-only Cookies</span><span class="tag">XSS/CSRF</span><span class="tag">WebRTC</span><span class="tag">Socket.io</span></div>
+            <div class="tags"><span class="tag">Web Security</span><span class="tag">HTTPS/TLS</span><span class="tag">HTTP-only Cookies</span><span class="tag">XSS/CSRF</span><span class="tag">Input Validation</span><span class="tag">WebRTC</span><span class="tag">Socket.io</span></div>
           </div>
           <div class="skill-box">
             <h4>Tools &amp; SE</h4>
-            <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">Burp Suite</span><span class="tag">Agile/Scrum</span></div>
+            <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">Burp Suite</span><span class="tag">GitHub Actions</span><span class="tag">Azure Container Apps</span><span class="tag">System Design</span><span class="tag">Testing &amp; Debugging</span><span class="tag">Agile/Scrum</span></div>
           </div>
           <div class="skill-box">
             <h4>Languages</h4>
@@ -845,7 +801,7 @@
       <form class="term-input-row" onsubmit="runTermCmd(event)">
         <label for="term-input" class="sr-only">Terminal command</label>
         <span class="term-prompt" aria-hidden="true">umang@paderborn:~$</span>
-        <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="try: whoami, armory, codex..." />
+        <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="try: whoami, cv, projects, skills..." />
       </form>
     </section>
 
@@ -861,11 +817,11 @@
       </div>
       <div class="win-body">
         <div class="contact-row">
-          <span>Email: <strong>umangaraval@gmail.com</strong></span>
+          <span>Email: <a class="card-link" href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a></span>
           <button type="button" class="copy-btn" onclick="copyText('umangaraval@gmail.com')">Copy</button>
         </div>
         <div class="contact-row">
-          <span>Phone: <strong>+49 1551 0572164</strong></span>
+          <span>Phone: <a class="card-link" href="tel:+4915510572164">+49 1551 0572164</a></span>
           <button type="button" class="copy-btn" onclick="copyText('+49 1551 0572164')">Copy</button>
         </div>
         <div class="contact-row">
@@ -873,8 +829,9 @@
           <span>LinkedIn: <a class="card-link" href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">linkedin.com/in/umangraval365</a></span>
         </div>
 
-        <hr style="border:none; border-top:1.5px dashed #c8bcd9; margin:14px 0;">
-        <strong style="font-family:var(--pixel-font); font-size:0.92rem;">Leave a note in the room guestbook:</strong>
+        <hr style="border:none; border-top:1.5px dashed var(--win-border); opacity:0.4; margin:14px 0;">
+        <strong style="font-family:var(--pixel-font); font-size:0.92rem;">Local room guestbook:</strong>
+        <p class="gb-note">Saved locally in your browser — use email or LinkedIn above to reach me directly.</p>
         <form class="gb-form" onsubmit="addGuestNote(event)">
           <label for="gb-name" class="sr-only">Your name or handle</label>
           <input id="gb-name" class="gb-input" type="text" maxlength="28" placeholder="Your name or handle" required />
@@ -974,7 +931,7 @@
          ========================================================================= -->
     <nav id="dock" aria-label="Quick Apps">
       <button type="button" class="dock-btn" onclick="openWindow('win-projects')">projects</button>
-      <button type="button" class="dock-btn" onclick="openWindow('win-journey')">journey</button>
+      <button type="button" class="dock-btn" onclick="openWindow('win-journey')" aria-label="Open CV and Experience">cv</button>
       <button type="button" class="dock-btn" onclick="openWindow('win-skills')">skills</button>
       <button type="button" class="dock-btn" onclick="openWindow('win-closet')">closet</button>
       <button type="button" class="dock-btn" onclick="openWindow('win-terminal')">umang.sh</button>
@@ -1047,7 +1004,10 @@
     <div id="flatlands-view" role="region" aria-label="Umang's Pages">
       <div class="flat-inner">
         <header class="flat-header">
-          <h1>*౨ৎ umang's homepage ౨ৎ*</h1>
+          <div class="flat-top-row">
+            <p class="flat-brand">Umang Raval</p>
+            <a class="flat-back-btn" href="/page" onclick="navigateRoute('page', event)">← Quest Room</a>
+          </div>
           <nav class="flat-nav" aria-label="Page sections">
             <a href="/page/now" data-route="page/now" onclick="navigateRoute('page/now', event)">now</a>
             <a href="/page/about" data-route="page/about" onclick="navigateRoute('page/about', event)">about</a>
@@ -1059,7 +1019,7 @@
         <article class="flat-content" id="flat-content"></article>
 
         <footer class="flat-footer">
-          <span>ฅ^•ﻌ•^ฅ</span>
+          <span>umangraval.me</span>
           <span>|</span>
           <a href="/page" onclick="navigateRoute('page', event)">Quest Room (/page)</a>
           <span>|</span>
