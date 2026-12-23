@@ -219,8 +219,8 @@
           <li><strong>LinkedIn</strong><br><a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></li>
           <li><strong>Email</strong><br><a href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a></li>
           <li><strong>DentalFlow (Live)</strong><br><a href="https://dentalflow.umangraval.me/" target="_blank" rel="noopener">dentalflow.umangraval.me</a> · <a href="https://github.com/DepresseDeeZ/dentalflow" target="_blank" rel="noopener">GitHub</a></li>
-          <li><strong>SPURFRAME (Live)</strong><br><a href="https://spurframe.umangraval.me/" target="_blank" rel="noopener">spurframe.umangraval.me</a></li>
-          <li><strong>Arbeitslos (Live)</strong><br><a href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a></li>
+          <li><strong>SPURFRAME (Live)</strong><br><a href="https://spurframe.umangraval.me/" target="_blank" rel="noopener">spurframe.umangraval.me</a> · <a href="https://github.com/DepresseDeeZ/spurframe" target="_blank" rel="noopener">GitHub</a></li>
+          <li><strong>Arbeitslos (Live)</strong><br><a href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a> · <a href="https://github.com/DepresseDeeZ/arbeitslos" target="_blank" rel="noopener">GitHub</a></li>
           <li><strong>InvoiceGuard AI (Live)</strong><br><a href="/invoiceguard/" target="_blank" rel="noopener">umangraval.me/invoiceguard</a> · <a href="https://github.com/DepresseDeeZ/InvoiceGuard" target="_blank" rel="noopener">GitHub</a></li>
           <li><strong>NeuraNews (Live)</strong><br><a href="/neuranews/" target="_blank" rel="noopener">umangraval.me/neuranews</a> · <a href="https://github.com/DepresseDeeZ/neuranews" target="_blank" rel="noopener">GitHub</a></li>
           <li><strong>ResuScan (Live)</strong><br><a href="https://resuscan-nine.vercel.app/" target="_blank" rel="noopener">resuscan-nine.vercel.app</a> · <a href="https://github.com/DepresseDeeZ/ResumeAnalyser" target="_blank" rel="noopener">GitHub</a></li>
