@@ -422,6 +422,7 @@
           <div class="mini-page">
             <h4>Selected Builds</h4>
             <ul>
+              <li><strong>DentalFlow</strong>: n8n + Gemini + Notion inquiry automation</li>
               <li><strong>SPURFRAME</strong>: 523+ privacy-first browser tools</li>
               <li><strong>Arbeitslos</strong>: Germany job platform (Supabase RLS)</li>
               <li><strong>InvoiceGuard AI</strong>: Azure DI + FastAPI + React</li>
@@ -501,10 +502,27 @@
       </div>
       <div class="win-body">
         <div class="filter-row">
-          <button type="button" class="pill-btn active" onclick="filterProjects('all', this)">All (7)</button>
+          <button type="button" class="pill-btn active" onclick="filterProjects('all', this)">All (8)</button>
           <button type="button" class="pill-btn" onclick="filterProjects('ai', this)">AI &amp; LLMs</button>
           <button type="button" class="pill-btn" onclick="filterProjects('fullstack', this)">Full-Stack</button>
           <button type="button" class="pill-btn" onclick="filterProjects('realtime', this)">Real-Time / Security</button>
+        </div>
+
+        <div class="card proj-item" data-cat="ai fullstack realtime">
+          <div class="card-head">
+            <span class="card-title">DentalFlow — AI Operations Automation (n8n, Gemini, Notion)</span>
+            <span class="card-date">12/2026</span>
+          </div>
+          <div class="card-tech">n8n · Gemini 3.6 Flash · Notion · Docker · Next.js 15 · TypeScript</div>
+          <ul>
+            <li>Built an end-to-end contact-form automation and operations console with <strong>100% synthetic demo data</strong> for a fictional German dental practice.</li>
+            <li>Implemented self-hosted <strong>n8n workflows</strong> with FNV-1a deduplication, <strong>Gemini 3.6 Flash</strong> triage (0.70 confidence gate), double-checked German reply drafts (never auto-sent), centralized Notion Error Logs, and Monday reports.</li>
+            <li>Added SSRF-safe website research backed by exact quotes, a universal <code>POST /api/intake</code> endpoint, and a live interactive workflow console in Next.js 15.</li>
+          </ul>
+          <div class="card-links">
+            <a class="card-link" href="https://dentalflow.umangraval.me/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="card-link" href="https://github.com/DepresseDeeZ/dentalflow" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
 
         <div class="card proj-item" data-cat="fullstack realtime">
@@ -704,7 +722,7 @@
           </div>
           <div class="skill-box">
             <h4>AI / ML</h4>
-            <div class="tags"><span class="tag">OpenAI API</span><span class="tag">Azure OpenAI</span><span class="tag">Azure Doc Intelligence</span><span class="tag">Prompt Engineering</span><span class="tag">Structured Extraction</span></div>
+            <div class="tags"><span class="tag">n8n</span><span class="tag">Gemini API</span><span class="tag">Notion API</span><span class="tag">OpenAI API</span><span class="tag">Azure OpenAI</span><span class="tag">Azure Doc Intelligence</span><span class="tag">Prompt Engineering</span><span class="tag">Structured Extraction</span></div>
           </div>
           <div class="skill-box">
             <h4>Security &amp; Real-Time</h4>
