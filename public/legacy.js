@@ -126,6 +126,7 @@
         <p><em>Updated December 2026</em></p>
         <p>I am currently studying for my <strong>M.Sc. in Informatik (Computer Science)</strong> at the <strong>University of Paderborn</strong>, focusing on Web Security, Software Engineering, and AI/ML.</p>
         <ul>
+          <li>Built and shipped <strong>IronFlow</strong>, an AI-assisted 3D gym planner built with Next.js 16, Three.js, Supabase, and Gemini API featuring interactive form guidance, live set logging, recovery tracking, and allergy-safe macros.</li>
           <li>Built and shipped <strong>DentalFlow</strong>, a self-hosted n8n, Gemini 3.6 Flash, Notion, and Next.js 15 automation console for dental practice inquiries (using 100% synthetic demo data).</li>
           <li>Shipped <strong>SPURFRAME</strong>, a privacy-first browser studio with 523+ client-side tools across 12 disciplines plus a local Link Studio companion.</li>
           <li>Working on <strong>Arbeitslos</strong>, a job search and application tracker for Germany that runs a 12-hour automated snapshot pipeline on Supabase with PostgreSQL RLS.</li>
@@ -184,7 +185,7 @@
           </figure>
           <div class="flat-about-intro">
             <p>Hi, I'm <strong>Umang Arvindbhai Raval</strong>, a software engineer and M.Sc. Computer Science student at the University of Paderborn, originally from Gujarat, India.</p>
-            <p>I enjoy building dependable backend services, full-stack web apps, and practical AI automation pipelines. Right now I am building <strong>DentalFlow</strong> (self-hosted n8n, Gemini 3.6 Flash, Notion, and Next.js 15 with 100% synthetic demo data), focusing on clean database design, solid web security, and deterministic validation rather than quick wrappers.</p>
+            <p>I enjoy building dependable backend services, full-stack web apps, and practical AI automation pipelines. Right now I am shipping <strong>IronFlow</strong> (Next.js 16, Three.js, Supabase, and Gemini AI 3D gym planner) and <strong>DentalFlow</strong> (self-hosted n8n, Gemini 3.6 Flash, Notion, and Next.js 15 with 100% synthetic demo data), focusing on clean database design, solid web security, and deterministic validation rather than quick wrappers.</p>
             <p><a class="cv-download-btn" href="/Umang-Raval-CV.pdf" target="_blank" rel="noopener" download="Umang-Raval-CV.pdf">Download CV (PDF)</a></p>
           </div>
         </div>
@@ -218,6 +219,7 @@
           <li><strong>GitHub</strong><br><a href="https://github.com/DepresseDeeZ" target="_blank" rel="noopener">github.com/DepresseDeeZ</a></li>
           <li><strong>LinkedIn</strong><br><a href="https://linkedin.com/in/umangraval365" target="_blank" rel="noopener">in/umangraval365</a></li>
           <li><strong>Email</strong><br><a href="mailto:umangaraval@gmail.com">umangaraval@gmail.com</a></li>
+          <li><strong>IronFlow (Live)</strong><br><a href="https://ironflow.umangraval.me/" target="_blank" rel="noopener">ironflow.umangraval.me</a> · <a href="https://github.com/DepresseDeeZ/IronFlow" target="_blank" rel="noopener">GitHub</a></li>
           <li><strong>DentalFlow (Live)</strong><br><a href="https://dentalflow.umangraval.me/" target="_blank" rel="noopener">dentalflow.umangraval.me</a> · <a href="https://github.com/DepresseDeeZ/dentalflow" target="_blank" rel="noopener">GitHub</a></li>
           <li><strong>SPURFRAME (Live)</strong><br><a href="https://spurframe.umangraval.me/" target="_blank" rel="noopener">spurframe.umangraval.me</a> · <a href="https://github.com/DepresseDeeZ/spurframe" target="_blank" rel="noopener">GitHub</a></li>
           <li><strong>Arbeitslos (Live)</strong><br><a href="https://arbeitslos.netlify.app/" target="_blank" rel="noopener">arbeitslos.netlify.app</a> · <a href="https://github.com/DepresseDeeZ/arbeitslos" target="_blank" rel="noopener">GitHub</a></li>
@@ -749,7 +751,7 @@
       },
       {
         subject: "[02] WHAT HE BUILDS",
-        text: "He builds full-stack web apps, backend systems, and AI automations using n8n, Gemini, TypeScript, Node.js, FastAPI, Next.js, and PostgreSQL. His newest project is DentalFlow, an n8n + Notion + Gemini inquiry console using 100% synthetic demo data."
+        text: "He builds full-stack web apps, backend systems, and AI automations using n8n, Gemini, TypeScript, Node.js, FastAPI, Next.js, Three.js, and PostgreSQL. His newest project is IronFlow, an AI-assisted 3D gym planner with live set logging and allergy-safe macros."
       },
       {
         subject: "[03] EXPLORE THE REALMS",
@@ -1095,7 +1097,7 @@
       } else if (cmd === 'whoami') {
         appendTerm('Umang Arvindbhai Raval | Software Engineer & AI Developer | M.Sc. Computer Science, University of Paderborn.');
       } else if (cmd === 'projects') {
-        appendTerm('1. DentalFlow (n8n/Gemini/Notion/Next.js 15)\n2. SPURFRAME (Next.js/WebCrypto/523+ Tools)\n3. Arbeitslos (Next.js/Supabase RLS)\n4. InvoiceGuard AI (Azure DI/FastAPI/React)\n5. NeuraNews (TypeScript/React/Node.js)\n6. ResuScan (LLM JSON Pipeline)\n7. VirtuConnect (WebRTC/Socket.io)\n8. Estate Hub (MERN/JWT)');
+        appendTerm('1. IronFlow (Next.js 16/Three.js/Supabase/Gemini)\n2. DentalFlow (n8n/Gemini/Notion/Next.js 15)\n3. SPURFRAME (Next.js/WebCrypto/523+ Tools)\n4. Arbeitslos (Next.js/Supabase RLS)\n5. InvoiceGuard AI (Azure DI/FastAPI/React)\n6. NeuraNews (TypeScript/React/Node.js)\n7. ResuScan (LLM JSON Pipeline)\n8. VirtuConnect (WebRTC/Socket.io)\n9. Estate Hub (MERN/JWT)');
       } else if (cmd === 'skills') {
         appendTerm('Langs: TS, JS, Python, Java, C/C++, SQL | Stack: Node.js, FastAPI, React, Next.js, PostgreSQL, MongoDB, Docker, Linux, Web Security, Azure OpenAI.');
       } else if (cmd === 'experience') {

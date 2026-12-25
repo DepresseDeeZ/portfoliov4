@@ -502,10 +502,27 @@
       </div>
       <div class="win-body">
         <div class="filter-row">
-          <button type="button" class="pill-btn active" onclick="filterProjects('all', this)">All (8)</button>
+          <button type="button" class="pill-btn active" onclick="filterProjects('all', this)">All (9)</button>
           <button type="button" class="pill-btn" onclick="filterProjects('ai', this)">AI &amp; LLMs</button>
           <button type="button" class="pill-btn" onclick="filterProjects('fullstack', this)">Full-Stack</button>
           <button type="button" class="pill-btn" onclick="filterProjects('realtime', this)">Real-Time / Security</button>
+        </div>
+
+        <div class="card proj-item" data-cat="ai fullstack realtime">
+          <div class="card-head">
+            <span class="card-title">IronFlow — 3D AI Gym Planner &amp; Recovery Studio</span>
+            <span class="card-date">12/2026</span>
+          </div>
+          <div class="card-tech">Next.js 16 · React 19 · TypeScript · Three.js · Supabase · Gemini API</div>
+          <ul>
+            <li>Built a full-stack fitness studio featuring <strong>interactive 3D form guidance</strong> (360° orbit, speed controls, mistake comparison) across 30 exercises and 16 gym equipment guides.</li>
+            <li>Implemented live set logging, <strong>voice cues &amp; Web Audio ambient soundscapes</strong>, muscle recovery readiness tracking, 7-day planning with <code>.ics</code> export, and allergy-safe daily macro targets.</li>
+            <li>Integrated optional <strong>Gemini AI</strong> coaching, routine building, and soreness-safe swaps with deterministic NSCA/ACSM fallback logic and Supabase auth/storage.</li>
+          </ul>
+          <div class="card-links">
+            <a class="card-link" href="https://ironflow.umangraval.me/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="card-link" href="https://github.com/DepresseDeeZ/IronFlow" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
 
         <div class="card proj-item" data-cat="ai fullstack realtime">
